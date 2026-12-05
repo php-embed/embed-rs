@@ -1,0 +1,35 @@
+[package]
+name = "laravel-embed"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Embed para Laravel Rust: obtiene la información de cualquier página web (oEmbed, Open Graph, Twitter Cards, JSON-LD). Port de php-embed/Embed 4.8.0."
+license = "MIT"
+readme = "README.md"
+keywords = ["laravel", "oembed", "opengraph", "embed", "json-ld"]
+categories = ["web-programming"]
+include = ["src/**", "resources/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[lib]
+name = "embed"
+
+[dependencies]
+async-trait = "0.1"
+encoding_rs = "0.8"
+html-escape = "0.2"
+html5ever = "0.40"
+indexmap = { version = "2", features = ["serde"] }
+laravel-rust = { version = "0.2", default-features = false }
+quick-xml = "0.38"
+regex = "1"
+scraper = { version = "0.29", default-features = false, features = ["atomic"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+tokio = { version = "1", features = ["net"] }
+url = "2"
+
+[dev-dependencies]
+base64 = "0.22"
+md-5 = "0.10"
+tokio = { version = "1", features = ["io-util", "time"] }

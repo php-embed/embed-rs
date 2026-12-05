@@ -1,0 +1,2704 @@
+[
+    {
+        "endpoint": "http://www.23hq.com/23/oembed",
+        "patterns": [
+            "|^https?://www\\.23hq\\.com/.*/photo/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://playout.3qsdn.com/oembed",
+        "patterns": [
+            "|^https?://playout\\.3qsdn\\.com/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.abraia.me/oembed",
+        "patterns": [
+            "|^https?://store\\.abraia\\.me/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://oembed.acast.com/v1/embed-player",
+        "patterns": [
+            "|^https?://play\\.acast\\.com/s/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://secure.actblue.com/cf/oembed",
+        "patterns": [
+            "|^https?://secure\\.actblue\\.com/donate/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://adilo.bigcommand.com/web/oembed",
+        "patterns": [
+            "|^https?://adilo\\.bigcommand\\.com/watch/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://openapi.afreecatv.com/oembed/embedinfo",
+        "patterns": [
+            "|^https?://vod\\.afreecatv\\.com/player/$|i",
+            "|^https?://v\\.afree\\.ca/ST/$|i",
+            "|^https?://vod\\.afreecatv\\.com/ST/$|i",
+            "|^https?://vod\\.afreecatv\\.com/PLAYER/STATION/$|i",
+            "|^https?://play\\.afreecatv\\.com/$|i"
+        ]
+    },
+    {
+        "endpoint": "https://viewer.altium.com/shell/oembed",
+        "patterns": [
+            "|^https?://altium\\.com/viewer/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.altrulabs.com/api/v1/social/oembed",
+        "patterns": [
+            "|^https?://app\\.altrulabs\\.com/.*/.*\\?answer_id\\=.*$|i",
+            "|^https?://app\\.altrulabs\\.com/player/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://live.amcharts.com/oembed",
+        "patterns": [
+            "|^https?://live\\.amcharts\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.amtraker.com/v3/oembed",
+        "patterns": [
+            "|^https?://amtraker\\.com/trains/.*$|i",
+            "|^https?://amtraker\\.com/trains/.*/.*$|i",
+            "|^https?://.*\\.amtraker\\.com/trains/.*$|i",
+            "|^https?://.*\\.amtraker\\.com/trains/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://animatron.com/oembed/json",
+        "patterns": [
+            "|^https?://www\\.animatron\\.com/project/.*$|i",
+            "|^https?://animatron\\.com/project/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://animoto.com/oembeds/create",
+        "patterns": [
+            "|^https?://animoto\\.com/play/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.anniemusic.app/api/v1/oembed",
+        "patterns": [
+            "|^https?://anniemusic\\.app/t/.*$|i",
+            "|^https?://anniemusic\\.app/p/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://us-central1-themerax-cc903.cloudfunctions.net/playgroundApi/oembed",
+        "patterns": [
+            "|^https?://appforcestudio\\.com/playground/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://podcasts.apple.com/api/oembed",
+        "patterns": [
+            "|^https?://podcasts\\.apple\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://storymaps.arcgis.com/oembed",
+        "patterns": [
+            "|^https?://storymaps\\.arcgis\\.com/stories/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.archivos.digital/oembed/",
+        "patterns": [
+            "|^https?://app\\.archivos\\.digital/app/view/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://studio.assemblrworld.com/api/oembed",
+        "patterns": [
+            "|^https?://.*\\.studio\\.assemblrworld\\.com/creation/.*$|i",
+            "|^https?://studio\\.assemblrworld\\.com/creation/.*$|i",
+            "|^https?://.*\\.app\\-edu\\.assemblrworld\\.com/Creation/.*$|i",
+            "|^https?://app\\-edu\\.assemblrworld\\.com/Creation/.*$|i",
+            "|^https?://assemblr\\.world/.*$|i",
+            "|^https?://editor\\.assemblrworld\\.com/.*$|i",
+            "|^https?://.*\\.assemblrworld\\.com/creation/.*$|i",
+            "|^https?://.*\\.assemblrworld\\.com/Creation/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.audio.com/oembed",
+        "patterns": [
+            "|^https?://audio\\.com/.*$|i",
+            "|^https?://www\\.audio\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://audioboom.com/publishing/oembed.json",
+        "patterns": [
+            "|^https?://audioboom\\.com/channels/.*$|i",
+            "|^https?://audioboom\\.com/channel/.*$|i",
+            "|^https?://audioboom\\.com/playlists/.*$|i",
+            "|^https?://audioboom\\.com/podcasts/.*$|i",
+            "|^https?://audioboom\\.com/podcast/.*$|i",
+            "|^https?://audioboom\\.com/posts/.*$|i",
+            "|^https?://audioboom\\.com/episodes/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://audioclip.naver.com/oembed",
+        "patterns": [
+            "|^https?://audioclip\\.naver\\.com/channels/.*/clips/.*$|i",
+            "|^https?://audioclip\\.naver\\.com/audiobooks/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://audiomack.com/oembed",
+        "patterns": [
+            "|^https?://audiomack\\.com/.*/song/.*$|i",
+            "|^https?://audiomack\\.com/.*/album/.*$|i",
+            "|^https?://audiomack\\.com/.*/playlist/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://podcasts.audiomeans.fr/services/oembed",
+        "patterns": [
+            "|^https?://podcasts\\.audiomeans\\.fr/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://audius.co/oembed",
+        "patterns": [
+            "|^https?://audius\\.co/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://backtracks.fm/oembed",
+        "patterns": [
+            "|^https?://backtracks\\.fm/.*/.*/e/.*$|i",
+            "|^https?://backtracks\\.fm/.*/s/.*/.*$|i",
+            "|^https?://backtracks\\.fm/.*/.*/.*/.*/e/.*/.*$|i",
+            "|^https?://backtracks\\.fm/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://balsamiq.cloud/oembed",
+        "patterns": [
+            "|^https?://balsamiq\\.cloud/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.beams.fm/oEmbed",
+        "patterns": [
+            "|^https?://beams\\.fm/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.beautiful.ai/api/oembed",
+        "patterns": [
+            "|^https?://www\\.beautiful\\.ai/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.behance.net/services/oembed",
+        "patterns": [
+            "|^https?://www\\.behance\\.net/gallery/.*/.*$|i",
+            "|^https?://www\\.behance\\.net/.*/services/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://beta.quellensuche.de/api/oembed",
+        "patterns": [
+            "|^https?://beta\\.quellensuche\\.de/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://biqapp.net/api/oembed",
+        "patterns": [
+            "|^https?://biqapp\\.net/f/.*$|i",
+            "|^https?://www\\.biqapp\\.net/f/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.bitchute.com/oembed/",
+        "patterns": [
+            "|^https?://bitchute\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://blackfire.io/oembed",
+        "patterns": [
+            "|^https?://blackfire\\.io/profiles/.*/graph$|i",
+            "|^https?://blackfire\\.io/profiles/compare/.*/graph$|i"
+        ]
+    },
+    {
+        "endpoint": "https://blogcast.host/oembed",
+        "patterns": [
+            "|^https?://blogcast\\.host/embed/.*$|i",
+            "|^https?://blogcast\\.host/embedly/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://embed.bsky.app/oembed",
+        "patterns": [
+            "|^https?://bsky\\.app/profile/.*/post/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://bookingmood.com/api/oembed",
+        "patterns": [
+            "|^https?://www\\.bookingmood\\.com/embed/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.bornetube.dk/media/lasync/oembed/",
+        "patterns": [
+            "|^https?://www\\.bornetube\\.dk/media/.*$|i",
+            "|^https?://www\\.bornetube\\.dk/video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.boxofficebuz.com/v2/oembed",
+        "patterns": [
+            "|^https?://boxofficebuz\\.com/embed/video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://oembed.brightcove.com/",
+        "patterns": [
+            "|^https?://players\\.brightcove\\.net/.*/.*/index\\.html\\?videoId\\=.*$|i",
+            "|^https?://players\\.brightcove\\.net/.*/.*/index\\.html\\?playlistId\\=.*$|i",
+            "|^https?://bcove\\.video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://view.briovr.com/api/v1/worlds/oembed/",
+        "patterns": [
+            "|^https?://view\\.briovr\\.com/api/v1/worlds/oembed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.bumper.com/oembed/bumper",
+        "patterns": [
+            "|^https?://www\\.bumper\\.com/oembed/bumper$|i",
+            "|^https?://www\\.bumper\\.com/oembed\\-s/bumper$|i"
+        ]
+    },
+    {
+        "endpoint": "https://video.bunnycdn.com/OEmbed",
+        "patterns": [
+            "|^https?://player\\.mediadelivery\\.net/.*$|i",
+            "|^https?://iframe\\.mediadelivery\\.net/.*$|i",
+            "|^https?://video\\.bunnycdn\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://buttondown.email/embed",
+        "patterns": [
+            "|^https?://buttondown\\.email/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://cmc.byzart.eu/oembed/",
+        "patterns": [
+            "|^https?://cmc\\.byzart\\.eu/files/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://cacoo.com/oembed.json",
+        "patterns": [
+            "|^https?://cacoo\\.com/diagrams/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.canva.com/_oembed",
+        "patterns": [
+            "|^https?://www\\.canva\\.com/design/.*/view$|i"
+        ]
+    },
+    {
+        "endpoint": "https://carbon.music/oembed",
+        "patterns": [
+            "|^https?://carbon\\.music/.*$|i",
+            "|^https?://www\\.carbon\\.music/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://minesweeper.today/api/oembed",
+        "patterns": [
+            "|^https?://minesweeper\\.today/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://castmake-ai.com/api/embed",
+        "patterns": [
+            "|^https?://www\\.castmake\\-ai\\.com/c/.*/episodes/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://img.catbo.at/oembed.json",
+        "patterns": [
+            "|^https?://img\\.catbo\\.at/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.celero.io/api/oembed",
+        "patterns": [
+            "|^https?://embeds\\.celero\\.io/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://view.ceros.com/oembed",
+        "patterns": [
+            "|^https?://view\\.ceros\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.chainflix.net/video/oembed",
+        "patterns": [
+            "|^https?://chainflix\\.net/video/.*$|i",
+            "|^https?://chainflix\\.net/video/embed/.*$|i",
+            "|^https?://.*\\.chainflix\\.net/video/.*$|i",
+            "|^https?://.*\\.chainflix\\.net/video/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://embed.chartblocks.com/1.0/oembed",
+        "patterns": [
+            "|^https?://public\\.chartblocks\\.com/c/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://chroco.ooo/embed",
+        "patterns": [
+            "|^https?://chroco\\.ooo/mypage/.*$|i",
+            "|^https?://chroco\\.ooo/story/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.circlezeroeight.com/api/oembed",
+        "patterns": [
+            "|^https?://www\\.circlezeroeight\\.com/features/.*$|i",
+            "|^https?://www\\.circlezeroeight\\.com/news/.*$|i",
+            "|^https?://www\\.circlezeroeight\\.com/sport/.*$|i",
+            "|^https?://www\\.circlezeroeight\\.com/style/.*$|i",
+            "|^https?://www\\.circlezeroeight\\.com/culture/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.circuitlab.com/circuit/oembed/",
+        "patterns": [
+            "|^https?://www\\.circuitlab\\.com/circuit/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.clipland.com/api/oembed",
+        "patterns": [
+            "|^https?://www\\.clipland\\.com/v/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://clueso.site/api/oembed",
+        "patterns": [
+            "|^https?://clueso\\.site/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://api.clyp.it/oembed/",
+        "patterns": [
+            "|^https?://clyp\\.it/.*$|i",
+            "|^https?://clyp\\.it/playlist/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.ilovecoco.video/api/oembed.json",
+        "patterns": [
+            "|^https?://app\\.ilovecoco\\.video/.*/embed$|i"
+        ]
+    },
+    {
+        "endpoint": "https://codehs.com/api/sharedprogram/1/oembed/",
+        "patterns": [
+            "|^https?://codehs\\.com/editor/share_abacus/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://codepen.io/api/oembed",
+        "patterns": [
+            "|^https?://codepen\\.io/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://codepoints.net/api/v1/oembed",
+        "patterns": [
+            "|^https?://codepoints\\.net/.*$|i",
+            "|^https?://www\\.codepoints\\.net/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://codesandbox.io/oembed",
+        "patterns": [
+            "|^https?://codesandbox\\.io/s/.*$|i",
+            "|^https?://codesandbox\\.io/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.collegehumor.com/oembed.json",
+        "patterns": [
+            "|^https?://www\\.collegehumor\\.com/video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://commaful.com/api/oembed/",
+        "patterns": [
+            "|^https?://commaful\\.com/play/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://coub.com/api/oembed.json",
+        "patterns": [
+            "|^https?://coub\\.com/view/.*$|i",
+            "|^https?://coub\\.com/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://crowdranking.com/api/oembed.json",
+        "patterns": [
+            "|^https?://crowdranking\\.com/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://crumb.sh/oembed/",
+        "patterns": [
+            "|^https?://crumb\\.sh/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://gql.cueup.io/oembed",
+        "patterns": [
+            "|^https?://cueup\\.io/user/.*/sounds/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.curated.co/oembed",
+        "patterns": [
+            "|^https?://.*\\.curated\\.co/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.customerdb.com/embed",
+        "patterns": [
+            "|^https?://app\\.customerdb\\.com/share/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.dadan.io/api/video/oembed",
+        "patterns": [
+            "|^https?://app\\.dadan\\.io/.*$|i",
+            "|^https?://stage\\.dadan\\.io/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.dailymotion.com/services/oembed",
+        "patterns": [
+            "|^https?://www\\.dailymotion\\.com/video/.*$|i",
+            "|^https?://geo\\.dailymotion\\.com/player\\.html\\?video\\=.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://dalexni.com/oembed/",
+        "patterns": [
+            "|^https?://dalexni\\.com/i/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.datawrapper.de/v3/oembed/",
+        "patterns": [
+            "|^https?://datawrapper\\.dwcdn\\.net/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.demofly.ai/api/oembed",
+        "patterns": [
+            "|^https?://app\\.demofly\\.ai/s/.*$|i",
+            "|^https?://demofly\\.ai/s/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://embed.deseret.com/",
+        "patterns": [
+            "|^https?://.*\\.deseret\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://backend.deviantart.com/oembed",
+        "patterns": [
+            "|^https?://.*\\.deviantart\\.com/art/.*$|i",
+            "|^https?://.*\\.deviantart\\.com/.*\\#/d.*$|i",
+            "|^https?://fav\\.me/.*$|i",
+            "|^https?://sta\\.sh/.*$|i",
+            "|^https?://.*\\.deviantart\\.com/.*/art/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.ultimedia.com/api/search/oembed",
+        "patterns": [
+            "|^https?://www\\.ultimedia\\.com/central/video/edit/id/.*/topic_id/.*/$|i",
+            "|^https?://www\\.ultimedia\\.com/default/index/videogeneric/id/.*/showtitle/1/viewnc/1$|i",
+            "|^https?://www\\.ultimedia\\.com/default/index/videogeneric/id/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.docdroid.net/api/oembed",
+        "patterns": [
+            "|^https?://.*\\.docdroid\\.net/.*$|i",
+            "|^https?://docdro\\.id/.*$|i",
+            "|^https?://.*\\.docdroid\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.docswell.com/service/oembed",
+        "patterns": [
+            "|^https?://docswell\\.com/s/.*/.*$|i",
+            "|^https?://www\\.docswell\\.com/s/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.www.documentcloud.org/api/oembed",
+        "patterns": [
+            "|^https?://www\\.documentcloud\\.org/documents/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://dotsub.com/services/oembed",
+        "patterns": [
+            "|^https?://dotsub\\.com/view/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://dreambroker.com/channel/oembed",
+        "patterns": [
+            "|^https?://www\\.dreambroker\\.com/channel/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.d.tube/oembed",
+        "patterns": [
+            "|^https?://d\\.tube/v/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.echoeshq.com/oembed",
+        "patterns": [
+            "|^https?://app\\.echoeshq\\.com/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.edumedia-sciences.com/oembed.json",
+        "patterns": [
+            "|^https?://www\\.edumedia\\-sciences\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.edumedia-sciences.com/oembed.xml",
+        "patterns": [
+            "|^https?://www\\.edumedia\\-sciences\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://egliseinfo.catholique.fr/api/oembed",
+        "patterns": [
+            "|^https?://egliseinfo\\.catholique\\.fr/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://elevenlabs.io/next/oembed",
+        "patterns": [
+            "|^https?://elevenlabs\\.io/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.embases.com/api/oembed",
+        "patterns": [
+            "|^https?://www\\.embases\\.com/e/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://embedery.com/api/oembed",
+        "patterns": [
+            "|^https?://embedery\\.com/widget/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://ethfiddle.com/services/oembed/",
+        "patterns": [
+            "|^https?://ethfiddle\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://evt.live/api/oembed",
+        "patterns": [
+            "|^https?://evt\\.live/.*$|i",
+            "|^https?://evt\\.live/.*/.*$|i",
+            "|^https?://live\\.eventlive\\.pro/.*$|i",
+            "|^https?://live\\.eventlive\\.pro/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.everviz.com/oembed",
+        "patterns": [
+            "|^https?://app\\.everviz\\.com/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://cdn.everwall.com/hubs/oembed",
+        "patterns": [
+            "|^https?://cdn\\.everwall\\.com/hubs/iframe/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://oembed.ex.co/item",
+        "patterns": [
+            "|^https?://app\\.ex\\.co/stories/.*$|i",
+            "|^https?://www\\.playbuzz\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://eyrie.io/v1/oembed",
+        "patterns": [
+            "|^https?://eyrie\\.io/board/.*$|i",
+            "|^https?://eyrie\\.io/sparkfun/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://graph.facebook.com/v16.0/oembed_post",
+        "patterns": [
+            "|^https?://www\\.facebook\\.com/.*/posts/.*$|i",
+            "|^https?://www\\.facebook\\.com/.*/activity/.*$|i",
+            "|^https?://www\\.facebook\\.com/.*/photos/.*$|i",
+            "|^https?://www\\.facebook\\.com/photo\\.php\\?fbid\\=.*$|i",
+            "|^https?://www\\.facebook\\.com/photos/.*$|i",
+            "|^https?://www\\.facebook\\.com/permalink\\.php\\?story_fbid\\=.*$|i",
+            "|^https?://www\\.facebook\\.com/media/set\\?set\\=.*$|i",
+            "|^https?://www\\.facebook\\.com/questions/.*$|i",
+            "|^https?://www\\.facebook\\.com/notes/.*/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://graph.facebook.com/v16.0/oembed_video",
+        "patterns": [
+            "|^https?://www\\.facebook\\.com/.*/videos/.*$|i",
+            "|^https?://www\\.facebook\\.com/video\\.php\\?id\\=.*$|i",
+            "|^https?://www\\.facebook\\.com/video\\.php\\?v\\=.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://graph.facebook.com/v16.0/oembed_page",
+        "patterns": [
+            "|^https?://www\\.facebook\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.getfader.com/api/oembed",
+        "patterns": [
+            "|^https?://app\\.getfader\\.com/projects/.*/publish$|i"
+        ]
+    },
+    {
+        "endpoint": "https://faithlifetv.com/api/oembed",
+        "patterns": [
+            "|^https?://faithlifetv\\.com/items/.*$|i",
+            "|^https?://faithlifetv\\.com/items/resource/.*/.*$|i",
+            "|^https?://faithlifetv\\.com/media/.*$|i",
+            "|^https?://faithlifetv\\.com/media/assets/.*$|i",
+            "|^https?://faithlifetv\\.com/media/resource/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://haus.fazen.co/api/oembed",
+        "patterns": [
+            "|^https?://haus\\.fazen\\.co/embed/music/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.figma.com/api/oembed",
+        "patterns": [
+            "|^https?://www\\.figma\\.com/file/.*$|i",
+            "|^https?://www\\.figma\\.com/design/.*$|i",
+            "|^https?://www\\.figma\\.com/board/.*$|i",
+            "|^https?://www\\.figma\\.com/slides/.*$|i",
+            "|^https?://www\\.figma\\.com/buzz/.*$|i",
+            "|^https?://www\\.figma\\.com/site/.*$|i",
+            "|^https?://www\\.figma\\.com/make/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.filestage.io/oembed",
+        "patterns": [
+            "|^https?://app\\.filestage\\.io/step/.*.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.fireworktv.com/oembed",
+        "patterns": [
+            "|^https?://.*\\.fireworktv\\.com/.*$|i",
+            "|^https?://.*\\.fireworktv\\.com/embed/.*/v/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.fite.tv/oembed",
+        "patterns": [
+            "|^https?://www\\.fite\\.tv/watch/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://flat.io/services/oembed",
+        "patterns": [
+            "|^https?://flat\\.io/score/.*$|i",
+            "|^https?://.*\\.flat\\.io/score/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.flickr.com/services/oembed/",
+        "patterns": [
+            "|^https?://.*\\.flickr\\.com/photos/.*$|i",
+            "|^https?://flic\\.kr/p/.*$|i",
+            "|^https?://flic\\.kr/s/.*$|i",
+            "|^https?://.*\\..*\\.flickr\\.com/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.flourish.studio/api/v1/oembed",
+        "patterns": [
+            "|^https?://public\\.flourish\\.studio/visualisation/.*$|i",
+            "|^https?://public\\.flourish\\.studio/story/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://flowhub.org/o/embed",
+        "patterns": [
+            "|^https?://flowhub\\.org/f/.*$|i",
+            "|^https?://flowhub\\.org/s/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://fooday.app/oembed",
+        "patterns": [
+            "|^https?://fooday\\.app/.*/reviews/.*$|i",
+            "|^https?://fooday\\.app/.*/spots/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://forms.form-data.com/api/oembed",
+        "patterns": [
+            "|^https?://forms\\.form\\-data\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://fiso.foxsports.com.au/oembed",
+        "patterns": [
+            "|^https?://fiso\\.foxsports\\.com\\.au/isomorphic\\-widget/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://framatube.org/services/oembed",
+        "patterns": [
+            "|^https?://framatube\\.org/w/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://framebuzz.com/oembed/",
+        "patterns": [
+            "|^https?://framebuzz\\.com/v/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.framer.com/web/oembed",
+        "patterns": [
+            "|^https?://framer\\.com/share/.*$|i",
+            "|^https?://framer\\.com/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://api.geograph.org.uk/api/oembed",
+        "patterns": [
+            "|^https?://.*\\.geograph\\.org\\.uk/.*$|i",
+            "|^https?://.*\\.geograph\\.co\\.uk/.*$|i",
+            "|^https?://.*\\.geograph\\.ie/.*$|i",
+            "|^https?://.*\\.wikimedia\\.org/.*_geograph\\.org\\.uk_.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.geograph.org.gg/api/oembed",
+        "patterns": [
+            "|^https?://.*\\.geograph\\.org\\.gg/.*$|i",
+            "|^https?://.*\\.geograph\\.org\\.je/.*$|i",
+            "|^https?://channel\\-islands\\.geograph\\.org/.*$|i",
+            "|^https?://channel\\-islands\\.geographs\\.org/.*$|i",
+            "|^https?://.*\\.channel\\.geographs\\.org/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://geo.hlipp.de/restapi.php/api/oembed",
+        "patterns": [
+            "|^https?://geo\\-en\\.hlipp\\.de/.*$|i",
+            "|^https?://geo\\.hlipp\\.de/.*$|i",
+            "|^https?://germany\\.geograph\\.org/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://geometryviewer.com/oembed",
+        "patterns": [
+            "|^https?://geometryviewer\\.com/v/.*$|i",
+            "|^https?://www\\.geometryviewer\\.com/v/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://embed.gettyimages.com/oembed",
+        "patterns": [
+            "|^https?://gty\\.im/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.gifnote.com/services/oembed",
+        "patterns": [
+            "|^https?://www\\.gifnote\\.com/play/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://giphy.com/services/oembed",
+        "patterns": [
+            "|^https?://giphy\\.com/gifs/.*$|i",
+            "|^https?://giphy\\.com/clips/.*$|i",
+            "|^https?://gph\\.is/.*$|i",
+            "|^https?://media\\.giphy\\.com/media/.*/giphy\\.gif$|i"
+        ]
+    },
+    {
+        "endpoint": "https://gloria.tv/oembed/",
+        "patterns": [
+            "|^https?://gloria\\.tv/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://embed.gmetri.com/oembed/",
+        "patterns": [
+            "|^https?://view\\.gmetri\\.com/.*$|i",
+            "|^https?://.*\\.gmetri\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.gong.io/oembed",
+        "patterns": [
+            "|^https?://app\\.gong\\.io/call\\?id\\=.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.good-for-job.jp/api/oembed",
+        "patterns": [
+            "|^https?://www\\.good\\-for\\-job\\.jp/slides/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.grain.com/_/api/oembed",
+        "patterns": [
+            "|^https?://grain\\.co/highlight/.*$|i",
+            "|^https?://grain\\.co/share/.*$|i",
+            "|^https?://grain\\.com/share/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.luminery.com/oembed",
+        "patterns": [
+            "|^https?://gtchannel\\.com/watch/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.gumlet.com/v1/oembed",
+        "patterns": [
+            "|^https?://gumlet\\.tv/watch/.*$|i",
+            "|^https?://play\\.gumlet\\.io/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://gw2fashions.com/fashion/oembed",
+        "patterns": [
+            "|^https?://gw2fashions\\.com/fashion/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.gyazo.com/api/oembed",
+        "patterns": [
+            "|^https?://gyazo\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.hash.ai/oembed",
+        "patterns": [
+            "|^https?://core\\.hash\\.ai/@.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://hearthis.at/oembed/?format=json",
+        "patterns": [
+            "|^https?://hearthis\\.at/.*/.*/$|i",
+            "|^https?://hearthis\\.at/.*/set/.*/$|i"
+        ]
+    },
+    {
+        "endpoint": "https://helenenglish.education/embed",
+        "patterns": [
+            "|^https?://helenenglish\\.education/widget.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://heyzine.com/api1/oembed",
+        "patterns": [
+            "|^https?://heyzine\\.com/flip\\-book/.*$|i",
+            "|^https?://.*\\.hflip\\.co/.*$|i",
+            "|^https?://.*\\.aflip\\.in/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://player.hihaho.com/services/oembed",
+        "patterns": [
+            "|^https?://player\\.hihaho\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.hippovideo.io/services/oembed",
+        "patterns": [
+            "|^https?://.*\\.hippovideo\\.io/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.hivo.com.au/api/drupal/oembed",
+        "patterns": [
+            "|^https?://cdn\\.hivo\\.com\\.au/.*$|i",
+            "|^https?://cdn\\.digital\\-assets\\.uq\\.edu\\.au/.*$|i",
+            "|^https?://cdn\\.southerndesigngroup\\.com/.*$|i",
+            "|^https?://freedom\\.hivocdn\\.com/.*$|i",
+            "|^https?://cdn\\.cockburn\\.wa\\.gov\\.au/.*$|i",
+            "|^https?://cdn\\.somnomed\\.com/.*$|i",
+            "|^https?://cdn\\.snowtunnel\\.com/.*$|i",
+            "|^https?://cdn\\.brenclosures\\.com\\.au/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://homey.app/api/oembed/flow",
+        "patterns": [
+            "|^https?://homey\\.app/f/.*$|i",
+            "|^https?://homey\\.app/.*/flow/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://portal.hopvue.com/api/oembed/",
+        "patterns": [
+            "|^https?://.*\\.hopvue\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://huffduffer.com/oembed",
+        "patterns": [
+            "|^https?://huffduffer\\.com/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.hulu.com/api/oembed.json",
+        "patterns": [
+            "|^https?://www\\.hulu\\.com/watch/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.icosa.gallery/v1/oembed",
+        "patterns": [
+            "|^https?://icosa\\.gallery/view/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://oembed.ideamapper.com/oembed",
+        "patterns": [
+            "|^https?://oembed\\.ideamapper\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://oembed.idomoo.com/oembed",
+        "patterns": [
+            "|^https?://.*\\.idomoo\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.ifixit.com/Embed",
+        "patterns": [
+            "|^https?://www\\.ifixit\\.com/Guide/View/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.ifttt.com/oembed/",
+        "patterns": [
+            "|^https?://ifttt\\.com/recipes/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.ignitevideo.cloud/api/oembed",
+        "patterns": [
+            "|^https?://.*\\.videocdn\\.net/player/.*$|i",
+            "|^https?://.*\\.euvideocdn\\.com/player/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.iheart.com/oembed",
+        "patterns": [
+            "|^https?://www\\.iheart\\.com/podcast/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://qr.imenupro.com/api/oembed",
+        "patterns": [
+            "|^https?://qr\\.imenupro\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://oembed.incredible.dev/oembed",
+        "patterns": [
+            "|^https?://incredible\\.dev/watch/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://player.indacolive.com/services/oembed",
+        "patterns": [
+            "|^https?://player\\.indacolive\\.com/player/jwp/clients/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://infogram.com/oembed",
+        "patterns": [
+            "|^https?://infogram\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://infoveave.net/services/oembed/",
+        "patterns": [
+            "|^https?://.*\\.infoveave\\.net/E/.*$|i",
+            "|^https?://.*\\.infoveave\\.net/P/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.injurymap.com/services/oembed",
+        "patterns": [
+            "|^https?://www\\.injurymap\\.com/exercises/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.inoreader.com/oembed/api/",
+        "patterns": [
+            "|^https?://www\\.inoreader\\.com/oembed/$|i"
+        ]
+    },
+    {
+        "endpoint": "http://api.inphood.com/oembed",
+        "patterns": [
+            "|^https?://.*\\.inphood\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://widgets.insighttimer.com/services/oembed",
+        "patterns": [
+            "|^https?://insighttimer\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://graph.facebook.com/v16.0/instagram_oembed",
+        "patterns": [
+            "|^https?://instagram\\.com/.*/p/.*$|i",
+            "|^https?://www\\.instagram\\.com/.*/p/.*$|i",
+            "|^https?://instagram\\.com/p/.*$|i",
+            "|^https?://instagr\\.am/p/.*$|i",
+            "|^https?://www\\.instagram\\.com/p/.*$|i",
+            "|^https?://www\\.instagr\\.am/p/.*$|i",
+            "|^https?://instagram\\.com/tv/.*$|i",
+            "|^https?://instagr\\.am/tv/.*$|i",
+            "|^https?://www\\.instagram\\.com/tv/.*$|i",
+            "|^https?://www\\.instagr\\.am/tv/.*$|i",
+            "|^https?://www\\.instagram\\.com/reel/.*$|i",
+            "|^https?://instagram\\.com/reel/.*$|i",
+            "|^https?://instagr\\.am/reel/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.insticator.com/oembed",
+        "patterns": [
+            "|^https?://ppa\\.insticator\\.com/embed\\-unit/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://issuu.com/oembed",
+        "patterns": [
+            "|^https?://issuu\\.com/.*/docs/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://samay.itabtechinfosys.com/oembed/",
+        "patterns": [
+            "|^https?://samay\\.itabtechinfosys\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://create.storage.api.itemis.io/api/embed",
+        "patterns": [
+            "|^https?://play\\.itemis\\.io/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.jawafdehi.org/oembed/",
+        "patterns": [
+            "|^https?://jawafdehi\\.org/case/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.jovian.com/oembed.json",
+        "patterns": [
+            "|^https?://jovian\\.ml/.*$|i",
+            "|^https?://jovian\\.ml/viewer.*$|i",
+            "|^https?://.*\\.jovian\\.ml/.*$|i",
+            "|^https?://jovian\\.ai/.*$|i",
+            "|^https?://jovian\\.ai/viewer.*$|i",
+            "|^https?://.*\\.jovian\\.ai/.*$|i",
+            "|^https?://jovian\\.com/.*$|i",
+            "|^https?://jovian\\.com/viewer.*$|i",
+            "|^https?://.*\\.jovian\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://play.juntos.live/api/oembed",
+        "patterns": [
+            "|^https?://play\\.juntos\\.live/solo/.*$|i",
+            "|^https?://play\\.juntos\\.live/host/quiz/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.justspin.cc/api/oembed",
+        "patterns": [
+            "|^https?://www\\.justspin\\.cc/workouts/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://tv.kakao.com/oembed",
+        "patterns": [
+            "|^https?://tv\\.kakao\\.com/channel/.*/cliplink/.*$|i",
+            "|^https?://tv\\.kakao\\.com/m/channel/.*/cliplink/.*$|i",
+            "|^https?://tv\\.kakao\\.com/channel/v/.*$|i",
+            "|^https?://tv\\.kakao\\.com/channel/.*/livelink/.*$|i",
+            "|^https?://tv\\.kakao\\.com/m/channel/.*/livelink/.*$|i",
+            "|^https?://tv\\.kakao\\.com/channel/l/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.kickstarter.com/services/oembed",
+        "patterns": [
+            "|^https?://www\\.kickstarter\\.com/projects/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.kidoju.com/api/oembed",
+        "patterns": [
+            "|^https?://www\\.kidoju\\.com/en/x/.*/.*$|i",
+            "|^https?://www\\.kidoju\\.com/fr/x/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://halaman.email/service/oembed",
+        "patterns": [
+            "|^https?://halaman\\.email/form/.*$|i",
+            "|^https?://aplikasi\\.kirim\\.email/form/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://embed.kit.co/oembed",
+        "patterns": [
+            "|^https?://kit\\.co/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.kitchenbowl.com/oembed",
+        "patterns": [
+            "|^https?://www\\.kitchenbowl\\.com/recipe/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.kmdr.sh/services/oembed",
+        "patterns": [
+            "|^https?://app\\.kmdr\\.sh/h/.*$|i",
+            "|^https?://app\\.kmdr\\.sh/history/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://jdr.knacki.info/oembed",
+        "patterns": [
+            "|^https?://jdr\\.knacki\\.info/meuh/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.spoonacular.com/knowledge/oembed",
+        "patterns": [
+            "|^https?://knowledgepad\\.co/\\#/knowledge/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://kommodo.ai/api/oembed",
+        "patterns": [
+            "|^https?://kommodo\\.ai/recordings/.*$|i",
+            "|^https?://kommodo\\.ai/guides/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://embed.kooapp.com/services/oembed",
+        "patterns": [
+            "|^https?://.*\\.kooapp\\.com/koo/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://kubit.ai/services/oembed",
+        "patterns": [
+            "|^https?://kubit\\.ai/.*$|i",
+            "|^https?://.*\\.kubit\\.ai/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://kurozora.app/oembed",
+        "patterns": [
+            "|^https?://kurozora\\.app/episodes/.*$|i",
+            "|^https?://kurozora\\.app/songs/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.landofassets.com/oembed",
+        "patterns": [
+            "|^https?://landofassets\\.com/.*$|i",
+            "|^https?://landofassets\\.com/.*/assets$|i",
+            "|^https?://landofassets\\.com/.*/assets/.*$|i",
+            "|^https?://landofassets\\.com/.*/assets/.*/embed$|i"
+        ]
+    },
+    {
+        "endpoint": "http://laude.org/api/oembed",
+        "patterns": [
+            "|^https?://laude\\.org/impact/.*$|i",
+            "|^https?://laude\\.org/im/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://learningapps.org/oembed.php",
+        "patterns": [
+            "|^https?://learningapps\\.org/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://umotion-test.univ-lemans.fr/oembed",
+        "patterns": [
+            "|^https?://umotion\\-test\\.univ\\-lemans\\.fr/video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://pod.univ-lille.fr/video/oembed",
+        "patterns": [
+            "|^https?://pod\\.univ\\-lille\\.fr/video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://place.line.me/oembed",
+        "patterns": [
+            "|^https?://place\\.line\\.me/businesses/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.linkstackz.com/oembed",
+        "patterns": [
+            "|^https?://linkstackz\\.com/irf/.*$|i",
+            "|^https?://linkstackz\\.com/post/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://livid.com/oembed",
+        "patterns": [
+            "|^https?://livid\\.com/watch/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.loom.com/v1/oembed",
+        "patterns": [
+            "|^https?://loom\\.com/i/.*$|i",
+            "|^https?://loom\\.com/share/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://embed.lottiefiles.com/oembed",
+        "patterns": [
+            "|^https?://lottiefiles\\.com/.*$|i",
+            "|^https?://.*\\.lottiefiles\\.com/.*$|i",
+            "|^https?://.*\\.lottie\\.host/.*$|i",
+            "|^https?://lottie\\.host/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.ludus.one/oembed",
+        "patterns": [
+            "|^https?://app\\.ludus\\.one/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://admin.lumiere.is/api/services/oembed",
+        "patterns": [
+            "|^https?://.*\\.lumiere\\.is/v/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://marimo.app/oembed",
+        "patterns": [
+            "|^https?://marimo\\.app/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://mathembed.com/oembed",
+        "patterns": [
+            "|^https?://mathembed\\.com/latex\\?inputText\\=.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://my.matterport.com/api/v1/models/oembed/",
+        "patterns": [
+            "|^https?://matterport\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://me.me/oembed",
+        "patterns": [
+            "|^https?://me\\.me/i/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://mdstrm.com/oembed",
+        "patterns": [
+            "|^https?://mdstrm\\.com/embed/.*$|i",
+            "|^https?://mdstrm\\.com/live\\-stream/.*$|i",
+            "|^https?://mdstrm\\.com/image/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://medienarchiv.zhdk.ch/oembed.json",
+        "patterns": [
+            "|^https?://medienarchiv\\.zhdk\\.ch/entries/.*$|i",
+            "|^https?://zhdk\\.medienarchiv\\.ch/entries/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://mermaid.ink/services/oembed",
+        "patterns": [
+            "|^https?://mermaid\\.ink/img/.*$|i",
+            "|^https?://mermaid\\.ink/svg/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://web.microsoftstream.com/oembed",
+        "patterns": [
+            "|^https?://.*\\.microsoftstream\\.com/video/.*$|i",
+            "|^https?://.*\\.microsoftstream\\.com/channel/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://oembed.minervaknows.com",
+        "patterns": [
+            "|^https?://www\\.minervaknows\\.com/featured\\-recipes/.*$|i",
+            "|^https?://www\\.minervaknows\\.com/themes/.*$|i",
+            "|^https?://www\\.minervaknows\\.com/themes/.*/recipes/.*$|i",
+            "|^https?://app\\.minervaknows\\.com/recipes/.*$|i",
+            "|^https?://app\\.minervaknows\\.com/recipes/.*/follow$|i"
+        ]
+    },
+    {
+        "endpoint": "https://miro.com/api/v1/oembed",
+        "patterns": [
+            "|^https?://miro\\.com/app/board/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://miro.com/video-player/oembed",
+        "patterns": [
+            "|^https?://miro\\.com/video\\-player/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.mixcloud.com/oembed/",
+        "patterns": [
+            "|^https?://www\\.mixcloud\\.com/.*/.*/$|i"
+        ]
+    },
+    {
+        "endpoint": "https://mixpanel.com/api/app/embed/oembed/",
+        "patterns": [
+            "|^https?://mixpanel\\.com/.*$|i",
+            "|^https?://.*\\.mixpanel\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://api.mobypicture.com/oEmbed",
+        "patterns": [
+            "|^https?://www\\.mobypicture\\.com/user/.*/view/.*$|i",
+            "|^https?://moby\\.to/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://musicboxmaniacs.com/embed/",
+        "patterns": [
+            "|^https?://musicboxmaniacs\\.com/explore/melody/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://mybeweeg.com/services/oembed",
+        "patterns": [
+            "|^https?://mybeweeg\\.com/w/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.mysqlexplain.com/v2/oembed.json",
+        "patterns": [
+            "|^https?://mysqlexplain\\.com/explain/.*$|i",
+            "|^https?://embed\\.mysqlexplain\\.com/explain/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://namchey.com/api/oembed",
+        "patterns": [
+            "|^https?://namchey\\.com/embeds/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.nanoo.tv/services/oembed",
+        "patterns": [
+            "|^https?://.*\\.nanoo\\.tv/link/.*$|i",
+            "|^https?://nanoo\\.tv/link/.*$|i",
+            "|^https?://.*\\.nanoo\\.pro/link/.*$|i",
+            "|^https?://nanoo\\.pro/link/.*$|i",
+            "|^https?://media\\.zhdk\\.ch/signatur/.*$|i",
+            "|^https?://new\\.media\\.zhdk\\.ch/signatur/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.nb.no/catalog/v1/oembed",
+        "patterns": [
+            "|^https?://www\\.nb\\.no/items/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://naturalatlas.com/oembed.json",
+        "patterns": [
+            "|^https?://naturalatlas\\.com/.*$|i",
+            "|^https?://naturalatlas\\.com/.*/.*$|i",
+            "|^https?://naturalatlas\\.com/.*/.*/.*$|i",
+            "|^https?://naturalatlas\\.com/.*/.*/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://m.naver.com/shorts/oEmbed",
+        "patterns": [
+            "|^https?://naver\\.me/.*$|i",
+            "|^https?://m\\.naver\\.com/shorts/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://ndla.no/oembed",
+        "patterns": [
+            "|^https?://ndla\\.no/.*$|i",
+            "|^https?://ndla\\.no/article/.*$|i",
+            "|^https?://ndla\\.no/audio/.*$|i",
+            "|^https?://ndla\\.no/concept/.*$|i",
+            "|^https?://ndla\\.no/image/.*$|i",
+            "|^https?://ndla\\.no/video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://nebula.tv/api/oembed",
+        "patterns": [
+            "|^https?://nebula\\.tv/videos/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://beta.nebula.tv/api/oembed",
+        "patterns": [
+            "|^https?://beta\\.nebula\\.tv/videos/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://cloud.needle.tools/oembed",
+        "patterns": [
+            "|^https?://cloud\\.needle\\.tools/\\-/assets/.*/file$|i",
+            "|^https?://cloud\\.needle\\.tools/view\\?file\\=.*$|i",
+            "|^https?://.*\\.needle\\.run/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.neetorecord.com/api/v1/oembed",
+        "patterns": [
+            "|^https?://.*\\.neetorecord\\.com/watch/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.nfb.ca/remote/services/oembed/",
+        "patterns": [
+            "|^https?://.*\\.nfb\\.ca/film/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://oembed.nopaste.ml",
+        "patterns": [
+            "|^https?://nopaste\\.ml/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.observablehq.com/oembed",
+        "patterns": [
+            "|^https?://observablehq\\.com/@.*/.*$|i",
+            "|^https?://observablehq\\.com/d/.*$|i",
+            "|^https?://observablehq\\.com/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.odds.com.au/api/oembed/",
+        "patterns": [
+            "|^https?://www\\.odds\\.com\\.au/.*$|i",
+            "|^https?://odds\\.com\\.au/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://song.link/oembed",
+        "patterns": [
+            "|^https?://song\\.link/.*$|i",
+            "|^https?://album\\.link/.*$|i",
+            "|^https?://artist\\.link/.*$|i",
+            "|^https?://playlist\\.link/.*$|i",
+            "|^https?://pods\\.link/.*$|i",
+            "|^https?://mylink\\.page/.*$|i",
+            "|^https?://odesli\\.co/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://odysee.com/$/oembed",
+        "patterns": [
+            "|^https?://odysee\\.com/.*/.*$|i",
+            "|^https?://odysee\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://official.fm/services/oembed.json",
+        "patterns": [
+            "|^https?://official\\.fm/tracks/.*$|i",
+            "|^https?://official\\.fm/playlists/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://omniscope.me/_global_/oembed/json",
+        "patterns": [
+            "|^https?://omniscope\\.me/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://omny.fm/oembed",
+        "patterns": [
+            "|^https?://omny\\.fm/shows/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://orbitvu.co/service/oembed",
+        "patterns": [
+            "|^https?://orbitvu\\.co/001/.*/ov3601/view$|i",
+            "|^https?://orbitvu\\.co/001/.*/ov3601/.*/view$|i",
+            "|^https?://orbitvu\\.co/001/.*/ov3602/.*/view$|i",
+            "|^https?://orbitvu\\.co/001/.*/2/orbittour/.*/view$|i",
+            "|^https?://orbitvu\\.co/001/.*/1/2/orbittour/.*/view$|i"
+        ]
+    },
+    {
+        "endpoint": "https://origits.net/oembed",
+        "patterns": [
+            "|^https?://origits\\.com/v/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://origits.com/oembed",
+        "patterns": [
+            "|^https?://origits\\.com/v/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://outplayed.tv/oembed",
+        "patterns": [
+            "|^https?://outplayed\\.tv/media/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://overflow.io/services/oembed",
+        "patterns": [
+            "|^https?://overflow\\.io/s/.*$|i",
+            "|^https?://overflow\\.io/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://core.oz.com/oembed",
+        "patterns": [
+            "|^https?://www\\.oz\\.com/.*/video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://padlet.com/oembed/",
+        "patterns": [
+            "|^https?://padlet\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api-v2.pandavideo.com.br/oembed",
+        "patterns": [
+            "|^https?://.*\\.tv\\.pandavideo\\.com\\.br/embed/\\?v\\=.*$|i",
+            "|^https?://.*\\.tv\\.pandavideo\\.com\\.br/.*/playlist\\.m3u8$|i",
+            "|^https?://dashboard\\.pandavideo\\.com\\.br/\\#/videos/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.parta.io/core/oembed",
+        "patterns": [
+            "|^https?://app\\.parta\\.io/core/embed/.*$|i",
+            "|^https?://.*\\.parta\\.io/core/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.pastery.net/oembed",
+        "patterns": [
+            "|^https?://pastery\\.net/.*$|i",
+            "|^https?://www\\.pastery\\.net/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://peertube.tv/services/oembed",
+        "patterns": [
+            "|^https?://peertube\\.tv/w/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.picturelfy.com/service/oembed/",
+        "patterns": [
+            "|^https?://www\\.picturelfy\\.com/p/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://piggy.to/oembed",
+        "patterns": [
+            "|^https?://piggy\\.to/@.*/.*$|i",
+            "|^https?://piggy\\.to/view/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://builder.pikasso.xyz/api/oembed",
+        "patterns": [
+            "|^https?://.*\\.builder\\.pikasso\\.xyz/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://beta.pingvp.com.kpnis.nl/p/oembed.php",
+        "patterns": [
+            "|^https?://www\\.pingvp\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://tools.pinpoll.com/oembed",
+        "patterns": [
+            "|^https?://tools\\.pinpoll\\.com/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.pinterest.com/oembed.json",
+        "patterns": [
+            "|^https?://www\\.pinterest\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://player.pitchhub.com/en/public/oembed",
+        "patterns": [
+            "|^https?://player\\.pitchhub\\.com/en/public/player/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://store.pixdor.com/oembed",
+        "patterns": [
+            "|^https?://store\\.pixdor\\.com/place\\-marker\\-widget/.*/show$|i",
+            "|^https?://store\\.pixdor\\.com/map/.*/show$|i"
+        ]
+    },
+    {
+        "endpoint": "https://plinth.it/model-viewer/oembed",
+        "patterns": [
+            "|^https?://plinth\\.it/model\\-viewer/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.plusdocs.com/oembed",
+        "patterns": [
+            "|^https?://app\\.plusdocs\\.com/.*/snapshots/.*$|i",
+            "|^https?://app\\.plusdocs\\.com/.*/pages/edit/.*$|i",
+            "|^https?://app\\.plusdocs\\.com/.*/pages/share/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.podbean.com/v1/oembed",
+        "patterns": [
+            "|^https?://.*\\.podbean\\.com/e/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://polldaddy.com/oembed/",
+        "patterns": [
+            "|^https?://.*\\.polldaddy\\.com/s/.*$|i",
+            "|^https?://.*\\.polldaddy\\.com/poll/.*$|i",
+            "|^https?://.*\\.polldaddy\\.com/ratings/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.portfolium.com/oembed",
+        "patterns": [
+            "|^https?://portfolium\\.com/entry/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://gateway.cobalt.run/present/decks/oembed",
+        "patterns": [
+            "|^https?://present\\.do/decks/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://prezi.com/v/oembed",
+        "patterns": [
+            "|^https?://prezi\\.com/v/.*$|i",
+            "|^https?://.*\\.prezi\\.com/v/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://programmingly.dev/api/oembed",
+        "patterns": [
+            "|^https?://programmingly\\.dev/snippets/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://qtpi.gg/fashion/oembed",
+        "patterns": [
+            "|^https?://qtpi\\.gg/fashion/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://web.quartr.com/api/oembed",
+        "patterns": [
+            "|^https?://quartr\\.com/.*$|i",
+            "|^https?://web\\.quartr\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://quellensuche.de/api/oembed",
+        "patterns": [
+            "|^https?://quellensuche\\.de/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.quiz.biz/api/oembed",
+        "patterns": [
+            "|^https?://www\\.quiz\\.biz/quizz\\-.*\\.html$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.quizz.biz/api/oembed",
+        "patterns": [
+            "|^https?://www\\.quizz\\.biz/quizz\\-.*\\.html$|i"
+        ]
+    },
+    {
+        "endpoint": "https://oembed.radiopublic.com/oembed",
+        "patterns": [
+            "|^https?://play\\.radiopublic\\.com/.*$|i",
+            "|^https?://radiopublic\\.com/.*$|i",
+            "|^https?://www\\.radiopublic\\.com/.*$|i",
+            "|^https?://.*\\.radiopublic\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://pub.raindrop.io/api/oembed",
+        "patterns": [
+            "|^https?://raindrop\\.io/.*$|i",
+            "|^https?://raindrop\\.io/.*/.*$|i",
+            "|^https?://raindrop\\.io/.*/.*/.*$|i",
+            "|^https?://raindrop\\.io/.*/.*/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://animatron.com/oembed",
+        "patterns": [
+            "|^https?://www\\.rcvis\\.com/v/.*$|i",
+            "|^https?://www\\.rcvis\\.com/visualize\\=.*$|i",
+            "|^https?://www\\.rcvis\\.com/ve/.*$|i",
+            "|^https?://www\\.rcvis\\.com/visualizeEmbedded\\=.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.reddit.com/oembed",
+        "patterns": [
+            "|^https?://reddit\\.com/r/.*/comments/.*/.*$|i",
+            "|^https?://www\\.reddit\\.com/r/.*/comments/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://redlof-medien.de/wp-json/oembed/1.0/embed",
+        "patterns": [
+            "|^https?://redlof\\-medien\\.de/.*$|i",
+            "|^https?://www\\.redlof\\-medien\\.de/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.wexcreator.com/oembed/",
+        "patterns": [
+            "|^https?://show\\.wexcreator\\.com/.*$|i",
+            "|^https?://showroom\\.redlof\\-medien\\.de/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://publisher.releasewire.com/oembed/",
+        "patterns": [
+            "|^https?://rwire\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://replit.com/data/oembed",
+        "patterns": [
+            "|^https?://repl\\.it/@.*/.*$|i",
+            "|^https?://replit\\.com/@.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.reverbnation.com/oembed",
+        "patterns": [
+            "|^https?://www\\.reverbnation\\.com/.*$|i",
+            "|^https?://www\\.reverbnation\\.com/.*/songs/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://risky.biz/oembed",
+        "patterns": [
+            "|^https?://risky\\.biz/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://roomshare.jp/en/oembed.json",
+        "patterns": [
+            "|^https?://roomshare\\.jp/post/.*$|i",
+            "|^https?://roomshare\\.jp/en/post/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://roosterteeth.com/oembed",
+        "patterns": [
+            "|^https?://roosterteeth\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://rumble.com/api/Media/oembed.json",
+        "patterns": [
+            "|^https?://rumble\\.com/.*$|i",
+            "|^https?://rumble\\.com/shorts/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://embed.runkit.com/oembed",
+        "patterns": [
+            "|^https?://embed\\.runkit\\.com/.*,$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.rushes.cc/oembed",
+        "patterns": [
+            "|^https?://www\\.rushes\\.cc/video/.*$|i",
+            "|^https?://www\\.rushes\\.cc/embed/.*$|i",
+            "|^https?://rushes\\.cc/video/.*$|i",
+            "|^https?://rushes\\.cc/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app2.sagenverse.com/oembed",
+        "patterns": [
+            "|^https?://app2\\.sagenverse\\.com/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://octopus.saooti.com/oembed",
+        "patterns": [
+            "|^https?://octopus\\.saooti\\.com/main/pub/podcast/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://videos.sapo.pt/oembed",
+        "patterns": [
+            "|^https?://videos\\.sapo\\.pt/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.satcat.com/api/sats/oembed",
+        "patterns": [
+            "|^https?://www\\.satcat\\.com/sats/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.satoplayer.com/players/oembed",
+        "patterns": [
+            "|^https?://api\\.satoplayer\\.com/players/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://sbedit.net/oembed/",
+        "patterns": [
+            "|^https?://sbedit\\.net/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://getscenes.com/oembed",
+        "patterns": [
+            "|^https?://getscenes\\.com/e/.*$|i",
+            "|^https?://getscenes\\.com/event/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.screen9.com/oembed",
+        "patterns": [
+            "|^https?://console\\.screen9\\.com/.*$|i",
+            "|^https?://.*\\.screen9\\.tv/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.screencast.com/external/oembed",
+        "patterns": [
+            "|^https?://www\\.screencast\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.screenr.com/api/oembed.json",
+        "patterns": [
+            "|^https?://www\\.screenr\\.com/.*/$|i"
+        ]
+    },
+    {
+        "endpoint": "https://scribblemaps.com/api/services/oembed.json",
+        "patterns": [
+            "|^https?://www\\.scribblemaps\\.com/maps/view/.*$|i",
+            "|^https?://scribblemaps\\.com/maps/view/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.scribd.com/services/oembed/",
+        "patterns": [
+            "|^https?://www\\.scribd\\.com/doc/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://embed.sendtonews.com/services/oembed",
+        "patterns": [
+            "|^https?://embed\\.sendtonews\\.com/oembed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://shared-file-kappa.vercel.app/file/api/oembed",
+        "patterns": [
+            "|^https?://shared\\-file\\-kappa\\.vercel\\.app/file/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://shopshare.tv/api/shopcast/oembed",
+        "patterns": [
+            "|^https?://shopshare\\.tv/shopboard/.*$|i",
+            "|^https?://shopshare\\.tv/shopcast/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.shortnote.jp/oembed/",
+        "patterns": [
+            "|^https?://www\\.shortnote\\.jp/view/notes/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://shoudio.com/api/oembed",
+        "patterns": [
+            "|^https?://shoudio\\.com/.*$|i",
+            "|^https?://shoud\\.io/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.getshow.io/oembed.json",
+        "patterns": [
+            "|^https?://app\\.getshow\\.io/iframe/.*$|i",
+            "|^https?://.*\\.getshow\\.io/share/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://showtheway.io/oembed",
+        "patterns": [
+            "|^https?://showtheway\\.io/to/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://simplecast.com/oembed",
+        "patterns": [
+            "|^https?://simplecast\\.com/s/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://onsizzle.com/oembed",
+        "patterns": [
+            "|^https?://onsizzle\\.com/i/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://graphql.sketch.cloud/embed/oembed",
+        "patterns": [
+            "|^https?://www\\.sketch\\.com/s/.*$|i",
+            "|^https?://www\\.sketch\\.com/preview/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://sketchfab.com/oembed",
+        "patterns": [
+            "|^https?://sketchfab\\.com/.*models/.*$|i",
+            "|^https?://sketchfab\\.com/.*/folders/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.skoletube.dk/media/lasync/oembed/",
+        "patterns": [
+            "|^https?://www\\.skoletube\\.dk/media/.*$|i",
+            "|^https?://www\\.skoletube\\.dk/video/.*$|i",
+            "|^https?://www\\.studietube\\.dk/media/.*$|i",
+            "|^https?://www\\.studietube\\.dk/video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.slideshare.net/api/oembed/2",
+        "patterns": [
+            "|^https?://www\\.slideshare\\.net/.*/.*$|i",
+            "|^https?://fr\\.slideshare\\.net/.*/.*$|i",
+            "|^https?://de\\.slideshare\\.net/.*/.*$|i",
+            "|^https?://es\\.slideshare\\.net/.*/.*$|i",
+            "|^https?://pt\\.slideshare\\.net/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://smashnotes.com/services/oembed",
+        "patterns": [
+            "|^https?://smashnotes\\.com/p/.*$|i",
+            "|^https?://smashnotes\\.com/p/.*/e/.* \\- smashnotes\\.com/p/.*/e/.*/s/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://open.smeme.com/api/oembed",
+        "patterns": [
+            "|^https?://open\\.smeme\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.smrthi.com/api/oembed",
+        "patterns": [
+            "|^https?://www\\.smrthi\\.com/book/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.smugmug.com/services/oembed/",
+        "patterns": [
+            "|^https?://.*\\.smugmug\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.socialexplorer.com/services/oembed/",
+        "patterns": [
+            "|^https?://www\\.socialexplorer\\.com/.*/explore$|i",
+            "|^https?://www\\.socialexplorer\\.com/.*/view$|i",
+            "|^https?://www\\.socialexplorer\\.com/.*/edit$|i",
+            "|^https?://www\\.socialexplorer\\.com/.*/embed$|i"
+        ]
+    },
+    {
+        "endpoint": "https://openapi.sooplive.com/oembed/embedinfo",
+        "patterns": [
+            "|^https?://vod\\.sooplive\\.com/player/$|i",
+            "|^https?://v\\.afree\\.ca/ST/$|i",
+            "|^https?://vod\\.sooplive\\.com/ST/$|i",
+            "|^https?://vod\\.sooplive\\.com/PLAYER/STATION/$|i",
+            "|^https?://play\\.sooplive\\.com/$|i"
+        ]
+    },
+    {
+        "endpoint": "https://soundcloud.com/oembed",
+        "patterns": [
+            "|^https?://soundcloud\\.com/.*$|i",
+            "|^https?://on\\.soundcloud\\.com/.*$|i",
+            "|^https?://soundcloud\\.app\\.goog\\.gl/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://speakerdeck.com/oembed.json",
+        "patterns": [
+            "|^https?://speakerdeck\\.com/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://open.spotify.com/oembed",
+        "patterns": [
+            "|^https?://open\\.spotify\\.com/.*$|i",
+            "|^https?://spotify\\:.*$|i",
+            "|^https?://spotify\\.link/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.spotlightr.com/getOEmbed",
+        "patterns": [
+            "|^https?://.*\\.spotlightr\\.com/watch/.*$|i",
+            "|^https?://.*\\.spotlightr\\.com/publish/.*$|i",
+            "|^https?://.*\\.cdn\\.spotlightr\\.com/watch/.*$|i",
+            "|^https?://.*\\.cdn\\.spotlightr\\.com/publish/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.spreaker.com/oembed",
+        "patterns": [
+            "|^https?://.*\\.spreaker\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://sproutvideo.com/oembed.json",
+        "patterns": [
+            "|^https?://sproutvideo\\.com/videos/.*$|i",
+            "|^https?://.*\\.vids\\.io/videos/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.spyke.social/embed/oembed",
+        "patterns": [
+            "|^https?://spyke\\.social/p/.*$|i",
+            "|^https?://spyke\\.social/u/.*$|i",
+            "|^https?://spyke\\.social/g/.*$|i",
+            "|^https?://spyke\\.social/c/.*$|i",
+            "|^https?://www\\.spyke\\.social/p/.*$|i",
+            "|^https?://www\\.spyke\\.social/u/.*$|i",
+            "|^https?://www\\.spyke\\.social/g/.*$|i",
+            "|^https?://www\\.spyke\\.social/c/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://purl.stanford.edu/embed.json",
+        "patterns": [
+            "|^https?://purl\\.stanford\\.edu/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.streamable.com/oembed.json",
+        "patterns": [
+            "|^https?://streamable\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://streamio.com/api/v1/oembed",
+        "patterns": [
+            "|^https?://s3m\\.io/.*$|i",
+            "|^https?://23m\\.io/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://subscribi.io/api/oembed",
+        "patterns": [
+            "|^https?://subscribi\\.io/api/oembed.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.sudomemo.net/oembed",
+        "patterns": [
+            "|^https?://www\\.sudomemo\\.net/watch/.*$|i",
+            "|^https?://archive\\.sudomemo\\.net/watch/.*$|i",
+            "|^https?://flipnot\\.es/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://supercut.ai/oembed",
+        "patterns": [
+            "|^https?://supercut\\.ai/share/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.sutori.com/api/oembed",
+        "patterns": [
+            "|^https?://www\\.sutori\\.com/story/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://sway.com/api/v1.0/oembed",
+        "patterns": [
+            "|^https?://sway\\.com/.*$|i",
+            "|^https?://www\\.sway\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://sway.office.com/api/v1.0/oembed",
+        "patterns": [
+            "|^https?://sway\\.office\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://69jr5v75rc.execute-api.eu-west-1.amazonaws.com/prod/v2/oembed",
+        "patterns": [
+            "|^https?://share\\.synthesia\\.io/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://techpostcast.com/oembed/",
+        "patterns": [
+            "|^https?://techpostcast\\.com/headline\\-topic\\-programs/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.ted.com/services/v1/oembed.json",
+        "patterns": [
+            "|^https?://ted\\.com/talks/.*$|i",
+            "|^https?://www\\.ted\\.com/talks/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.tella.tv/api/oembed",
+        "patterns": [
+            "|^https?://www\\.tella\\.tv/video/.*$|i",
+            "|^https?://tella\\.video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://hubspot-media-bridge.thedamconsultants.com/oembed/",
+        "patterns": [
+            "|^https?://hubspot\\-media\\-bridge\\.thedamconsultants\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.nytimes.com/svc/oembed/json/",
+        "patterns": [
+            "|^https?://www\\.nytimes\\.com/svc/oembed$|i",
+            "|^https?://nytimes\\.com/.*$|i",
+            "|^https?://.*\\.nytimes\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://theysaidso.com/extensions/oembed/",
+        "patterns": [
+            "|^https?://theysaidso\\.com/image/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.tickcounter.com/oembed",
+        "patterns": [
+            "|^https?://www\\.tickcounter\\.com/widget/.*$|i",
+            "|^https?://www\\.tickcounter\\.com/countdown/.*$|i",
+            "|^https?://www\\.tickcounter\\.com/countup/.*$|i",
+            "|^https?://www\\.tickcounter\\.com/ticker/.*$|i",
+            "|^https?://www\\.tickcounter\\.com/clock/.*$|i",
+            "|^https?://www\\.tickcounter\\.com/worldclock/.*$|i",
+            "|^https?://www\\.tickcounter\\.com/embed/.*$|i",
+            "|^https?://www\\.tickcounter\\.com/full/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.tiktok.com/oembed",
+        "patterns": [
+            "|^https?://www\\.tiktok\\.com/.*$|i",
+            "|^https?://www\\.tiktok\\.com/.*/video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://tksn.me/api/oembed/",
+        "patterns": [
+            "|^https?://tksn\\.me/.*$|i",
+            "|^https?://.*\\.tksn\\.me/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://tonicaudio.com/oembed",
+        "patterns": [
+            "|^https?://tonicaudio\\.com/take/.*$|i",
+            "|^https?://tonicaudio\\.com/song/.*$|i",
+            "|^https?://tnic\\.io/song/.*$|i",
+            "|^https?://tnic\\.io/take/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://widget.toornament.com/oembed",
+        "patterns": [
+            "|^https?://www\\.toornament\\.com/tournaments/.*/information$|i",
+            "|^https?://www\\.toornament\\.com/tournaments/.*/registration/$|i",
+            "|^https?://www\\.toornament\\.com/tournaments/.*/matches/schedule$|i",
+            "|^https?://www\\.toornament\\.com/tournaments/.*/stages/.*/$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.topy.se/oembed/",
+        "patterns": [
+            "|^https?://www\\.topy\\.se/image/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app-test.totango.com/oembed",
+        "patterns": [
+            "|^https?://app\\-test\\.totango\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://trackspace.upitup.com/oembed",
+        "patterns": [
+            "|^https?://trackspace\\.upitup\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://trinitymedia.ai/services/oembed",
+        "patterns": [
+            "|^https?://trinitymedia\\.ai/player/.*$|i",
+            "|^https?://trinitymedia\\.ai/player/.*/.*$|i",
+            "|^https?://trinitymedia\\.ai/player/.*/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://trycli.com/api/oembed",
+        "patterns": [
+            "|^https?://trycli\\.com/e/.*$|i",
+            "|^https?://trycli\\.com/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.tumblr.com/oembed/1.0",
+        "patterns": [
+            "|^https?://.*\\.tumblr\\.com/post/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.tuxx.be/services/oembed",
+        "patterns": [
+            "|^https?://www\\.tuxx\\.be/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://play.tvcf.co.kr/rest/oembed",
+        "patterns": [
+            "|^https?://play\\.tvcf\\.co\\.kr/.*$|i",
+            "|^https?://.*\\.tvcf\\.co\\.kr/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://twinmotion.unrealengine.com/oembed",
+        "patterns": [
+            "|^https?://twinmotion\\.unrealengine\\.com/presentation/.*$|i",
+            "|^https?://twinmotion\\.unrealengine\\.com/panorama/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://publish.twitter.com/oembed",
+        "patterns": [
+            "|^https?://twitter\\.com/.*$|i",
+            "|^https?://twitter\\.com/.*/status/.*$|i",
+            "|^https?://.*\\.twitter\\.com/.*/status/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://play.typecast.ai/oembed",
+        "patterns": [
+            "|^https?://play\\.typecast\\.ai/s/.*$|i",
+            "|^https?://play\\.typecast\\.ai/e/.*$|i",
+            "|^https?://play\\.typecast\\.ai/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://typlog.com/oembed",
+        "patterns": [
+            "|^https?://typlog\\.com.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://uapod.univ-antilles.fr/oembed",
+        "patterns": [
+            "|^https?://uapod\\.univ\\-antilles\\.fr/video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://map.cam.ac.uk/oembed/",
+        "patterns": [
+            "|^https?://map\\.cam\\.ac\\.uk/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://mediatheque.univ-paris1.fr/oembed",
+        "patterns": [
+            "|^https?://mediatheque\\.univ\\-paris1\\.fr/video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://pod.u-pec.fr/oembed",
+        "patterns": [
+            "|^https?://pod\\.u\\-pec\\.fr/video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://www.ustream.tv/oembed",
+        "patterns": [
+            "|^https?://.*\\.ustream\\.tv/.*$|i",
+            "|^https?://.*\\.ustream\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.ustudio.com/api/v2/oembed",
+        "patterns": [
+            "|^https?://.*\\.ustudio\\.com/embed/.*$|i",
+            "|^https?://.*\\.ustudio\\.com/embed/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.veer.tv/oembed",
+        "patterns": [
+            "|^https?://veer\\.tv/videos/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.veervr.tv/oembed",
+        "patterns": [
+            "|^https?://veervr\\.tv/videos/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.vevo.com/oembed",
+        "patterns": [
+            "|^https?://www\\.vevo\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://videfit.com/oembed",
+        "patterns": [
+            "|^https?://videfit\\.com/videos/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://vidmount.com/oembed",
+        "patterns": [
+            "|^https?://vidmount\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.vidyard.com/dashboard/v1.1/oembed",
+        "patterns": [
+            "|^https?://.*\\.vidyard\\.com/.*$|i",
+            "|^https?://.*\\.hubs\\.vidyard\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://vimeo.com/api/oembed.json",
+        "patterns": [
+            "|^https?://vimeo\\.com/.*$|i",
+            "|^https?://vimeo\\.com/album/.*/video/.*$|i",
+            "|^https?://vimeo\\.com/channels/.*/.*$|i",
+            "|^https?://vimeo\\.com/groups/.*/videos/.*$|i",
+            "|^https?://vimeo\\.com/ondemand/.*/.*$|i",
+            "|^https?://player\\.vimeo\\.com/video/.*$|i",
+            "|^https?://vimeo\\.com/event/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://play.viostream.com/oembed",
+        "patterns": [
+            "|^https?://share\\.viostream\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.viously.com/oembed",
+        "patterns": [
+            "|^https?://www\\.viously\\.com/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://vizdom.dev/api/v1/oembed",
+        "patterns": [
+            "|^https?://vizdom\\.dev/link/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://vizydrop.com/oembed",
+        "patterns": [
+            "|^https?://vizydrop\\.com/shared/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://vlipsy.com/oembed",
+        "patterns": [
+            "|^https?://vlipsy\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.vlive.tv/oembed",
+        "patterns": [
+            "|^https?://www\\.vlive\\.tv/video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://embed.vouchfor.com/v1/oembed",
+        "patterns": [
+            "|^https?://.*\\.vouchfor\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://data.voxsnap.com/oembed",
+        "patterns": [
+            "|^https?://article\\.voxsnap\\.com/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://waltrack.net/oembed",
+        "patterns": [
+            "|^https?://waltrack\\.net/product/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://embed.wave.video/oembed",
+        "patterns": [
+            "|^https?://watch\\.wave\\.video/.*$|i",
+            "|^https?://embed\\.wave\\.video/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.web3isgoinggreat.com/api/oembed",
+        "patterns": [
+            "|^https?://www\\.web3isgoinggreat\\.com/\\?id\\=.*$|i",
+            "|^https?://www\\.web3isgoinggreat\\.com/single/.*$|i",
+            "|^https?://www\\.web3isgoinggreat\\.com/embed/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://webcrumbs.dev/oembed",
+        "patterns": [
+            "|^https?://plugins\\.webcrumbs\\.dev/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://play.wecandeo.com/oembed/",
+        "patterns": [
+            "|^https?://play\\.wecandeo\\.com/video/v/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.wewtalk.com/api/oembed",
+        "patterns": [
+            "|^https?://www\\.wewtalk\\.com/voice/.*$|i",
+            "|^https?://wewtalk\\.com/voice/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://whimsical.com/api/oembed",
+        "patterns": [
+            "|^https?://whimsical\\.com/.*$|i",
+            "|^https?://whimsical\\.com/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://fast.wistia.com/oembed.json",
+        "patterns": [
+            "|^https?://fast\\.wistia\\.com/embed/iframe/.*$|i",
+            "|^https?://fast\\.wistia\\.com/embed/playlists/.*$|i",
+            "|^https?://.*\\.wistia\\.com/medias/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.wizer.me/api/oembed.json",
+        "patterns": [
+            "|^https?://.*\\.wizer\\.me/learn/.*$|i",
+            "|^https?://.*\\.wizer\\.me/preview/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://wokwi.com/api/oembed",
+        "patterns": [
+            "|^https?://wokwi\\.com/share/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.wolframcloud.com/oembed",
+        "patterns": [
+            "|^https?://.*\\.wolframcloud\\.com/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "http://public-api.wordpress.com/oembed/",
+        "patterns": [
+            "|^https?://wordpress\\.com/.*$|i",
+            "|^https?://.*\\.wordpress\\.com/.*$|i",
+            "|^https?://.*\\..*\\.wordpress\\.com/.*$|i",
+            "|^https?://wp\\.me/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://publish.x.com/oembed",
+        "patterns": [
+            "|^https?://x\\.com/.*$|i",
+            "|^https?://x\\.com/.*/status/.*$|i",
+            "|^https?://.*\\.x\\.com/.*/status/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.youtube.com/oembed",
+        "patterns": [
+            "|^https?://.*\\.youtube\\.com/watch.*$|i",
+            "|^https?://.*\\.youtube\\.com/v/.*$|i",
+            "|^https?://youtu\\.be/.*$|i",
+            "|^https?://.*\\.youtube\\.com/playlist\\?list\\=.*$|i",
+            "|^https?://youtube\\.com/playlist\\?list\\=.*$|i",
+            "|^https?://.*\\.youtube\\.com/shorts.*$|i",
+            "|^https?://youtube\\.com/shorts.*$|i",
+            "|^https?://.*\\.youtube\\.com/embed/.*$|i",
+            "|^https?://.*\\.youtube\\.com/live.*$|i",
+            "|^https?://youtube\\.com/live.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://www.yumpu.com/services/oembed",
+        "patterns": [
+            "|^https?://www\\.yumpu\\.com/.*/document/view/.*/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.zeplin.io/embed",
+        "patterns": [
+            "|^https?://app\\.zeplin\\.io/project/.*/screen/.*$|i",
+            "|^https?://app\\.zeplin\\.io/project/.*/screen/.*/version/.*$|i",
+            "|^https?://app\\.zeplin\\.io/project/.*/styleguide/components\\?coid\\=.*$|i",
+            "|^https?://app\\.zeplin\\.io/styleguide/.*/components\\?coid\\=.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://app.zingsoft.com/oembed",
+        "patterns": [
+            "|^https?://app\\.zingsoft\\.com/embed/.*$|i",
+            "|^https?://app\\.zingsoft\\.com/view/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://api.znipe.tv/v3/oembed/",
+        "patterns": [
+            "|^https?://.*\\.znipe\\.tv/.*$|i"
+        ]
+    },
+    {
+        "endpoint": "https://srv2.zoomable.ca/oembed",
+        "patterns": [
+            "|^https?://srv2\\.zoomable\\.ca/viewer\\.php.*$|i"
+        ]
+    }
+]
