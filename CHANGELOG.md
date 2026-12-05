@@ -1,18 +1,21 @@
 # Changelog
 
-Todos los cambios de `laravel-embed`, por día.
+Todos los cambios de `embed-rs`, por día.
 
 ## [0.1.0] - 2026-12-05
 
-Primera versión: port de [php-embed/Embed](https://github.com/php-embed/Embed) 4.8.0 a un paquete de Laravel Rust 0.2.
+Primera versión: port de [php-embed/Embed](https://github.com/php-embed/Embed) 4.8.0 a Rust. Funciona solo y, con la feature `laravel`, como paquete de Laravel Rust 0.2.
 
 ### Añadido
 
-- `EmbedServiceProvider`, con la sección de configuración `EmbedConfig` (variables `EMBED_*`), el servicio `Embed` como singleton y el comando `embed:get`.
-- La fachada `embed::get(url)` y `embed::get_multi(urls)`.
+- El paquete `embed-rs`, que se importa como `embed`.
+- Un núcleo sin Laravel Rust, activo por defecto: `Embed::new()` y `Embed::with_config(&EmbedConfig)`, con métodos para el tiempo límite, la conexión, el `User-Agent`, las redirecciones, TLS, la política, las cabeceras y los ajustes, más `get` y `get_multi`.
+- El trait `Transport` para mandar las peticiones como quieras, con `ReqwestTransport` (por defecto, sobre `reqwest` y rustls) y `Fake` para tests sin red.
+- La feature `laravel`: `EmbedServiceProvider`, con la sección de configuración `EmbedConfig` (variables `EMBED_*`), el servicio `Embed` como singleton y el comando `embed:get`; la fachada `embed::get(url)` y `embed::get_multi(urls)`; los estados 422 y 502 de `EmbedError`; y `LaravelTransport`, que se usa solo dentro de una aplicación para que `client::fake()` intercepte las peticiones.
+- El ejemplo `examples/standalone.rs`, sin Laravel.
 - `Extractor` con las 19 propiedades de PHP en el mismo orden y caché, detectores propios, `Serialize` y `to_json()`.
 - Las fuentes `Metas`, `OEmbed` (con los 742 proveedores de `oembed.json`), `LinkedData` con el expansor JSON-LD y el vocabulario de schema.org sin red, `Document` y `QueryResult`.
 - Los 19 detectores genéricos y los 24 adaptadores de PHP para 26 hosts.
-- `UrlPolicy` e `IpClassifier` contra SSRF: validación en cada redirección, conexión fijada a la dirección comprobada, bloqueo de credenciales, puertos y formas alternativas de escribir direcciones privadas.
-- `Crawler` sobre el cliente HTTP de Laravel Rust, con redirecciones manuales, tiempo límite total, cookies por cadena y la regla de `Referer` de PHP.
-- La suite de PHP portada a Rust, sin red: 87 páginas grabadas comparadas con los snapshots de PHP y los tests de política, cliente, adaptadores y paquete.
+- `UrlPolicy` e `IpClassifier` contra SSRF: validación en cada redirección, conexión fijada a la dirección comprobada con cualquier transporte, bloqueo de credenciales, puertos y formas alternativas de escribir direcciones privadas.
+- `Crawler` con redirecciones manuales, tiempo límite total, cookies por cadena y la regla de `Referer` de PHP.
+- La suite de PHP portada a Rust, sin red y sin Laravel Rust: 87 páginas grabadas comparadas con los snapshots de PHP y los tests de política, cliente y adaptadores; con la feature, también los del paquete en una aplicación.
