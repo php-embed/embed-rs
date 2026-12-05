@@ -1,0 +1,48 @@
+{
+    "headers": {
+        "content-type": [
+            "application/json"
+        ],
+        "vary": [
+            "Origin",
+            "X-Origin",
+            "Referer"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "date": [
+            "Sun, 04 Apr 2021 15:22:40 GMT"
+        ],
+        "server": [
+            "scaffolding on HTTPServer2"
+        ],
+        "cache-control": [
+            "private"
+        ],
+        "content-length": [
+            "408"
+        ],
+        "x-xss-protection": [
+            "0"
+        ],
+        "x-frame-options": [
+            "SAMEORIGIN"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "alt-svc": [
+            "h3-29=\":443\"; ma=2592000,h3-T051=\":443\"; ma=2592000,h3-Q050=\":443\"; ma=2592000,h3-Q046=\":443\"; ma=2592000,h3-Q043=\":443\"; ma=2592000,quic=\":443\"; ma=2592000; v=\"46,43\""
+        ],
+        "Content-Location": [
+            "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fplaylist%3Flist%3DPL4qTakKkQATKOyZPJG_cAMnRtF7fAIdST&format=json"
+        ],
+        "X-Request-Time": [
+            "0.136 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ0aXRsZSI6IkRlIGVzcGFsZGFzIGFsIHBhdHJpYXJjYWRvIiwiYXV0aG9yX25hbWUiOiJTY2FkcmVpNSIsImF1dGhvcl91cmwiOiIvdXNlci9TY2FkcmVpNSIsInR5cGUiOiJ2aWRlbyIsImhlaWdodCI6MTEzLCJ3aWR0aCI6MjAwLCJ2ZXJzaW9uIjoiMS4wIiwicHJvdmlkZXJfbmFtZSI6IllvdVR1YmUiLCJwcm92aWRlcl91cmwiOiJodHRwczovL3d3dy55b3V0dWJlLmNvbS8iLCJ0aHVtYm5haWxfaGVpZ2h0IjozNjAsInRodW1ibmFpbF93aWR0aCI6NDgwLCJ0aHVtYm5haWxfdXJsIjoiaHR0cHM6Ly9pLnl0aW1nLmNvbS92aS9DZGJuVndvdDZsYy9ocWRlZmF1bHQuanBnIiwiaHRtbCI6Ilx1MDAzY2lmcmFtZSB3aWR0aD1cdTAwMjIyMDBcdTAwMjIgaGVpZ2h0PVx1MDAyMjExM1x1MDAyMiBzcmM9XHUwMDIyaHR0cHM6Ly93d3cueW91dHViZS5jb20vZW1iZWQvdmlkZW9zZXJpZXM/bGlzdD1QTDRxVGFrS2tRQVRLT3laUEpHX2NBTW5SdEY3ZkFJZFNUXHUwMDIyIGZyYW1lYm9yZGVyPVx1MDAyMjBcdTAwMjIgYWxsb3c9XHUwMDIyYWNjZWxlcm9tZXRlcjsgYXV0b3BsYXk7IGNsaXBib2FyZC13cml0ZTsgZW5jcnlwdGVkLW1lZGlhOyBneXJvc2NvcGU7IHBpY3R1cmUtaW4tcGljdHVyZVx1MDAyMiBhbGxvd2Z1bGxzY3JlZW5cdTAwM2VcdTAwM2MvaWZyYW1lXHUwMDNlIn0="
+}

@@ -1,0 +1,58 @@
+{
+    "headers": {
+        "content-encoding": [
+            "gzip"
+        ],
+        "content-type": [
+            "application/json"
+        ],
+        "accept-ranges": [
+            "bytes"
+        ],
+        "date": [
+            "Mon, 10 Jun 2024 15:57:25 GMT"
+        ],
+        "via": [
+            "1.1 varnish"
+        ],
+        "vary": [
+            "Accept-Encoding"
+        ],
+        "strict-transport-security": [
+            "max-age=31536000; includeSubdomains"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "x-frame-options": [
+            "SAMEORIGIN"
+        ],
+        "x-xss-protection": [
+            "1; mode=block"
+        ],
+        "cache-control": [
+            "private, max-age=3600"
+        ],
+        "server": [
+            "snooserv"
+        ],
+        "report-to": [
+            "{\"group\": \"w3-reporting-nel\", \"max_age\": 14400, \"include_subdomains\": true,  \"endpoints\": [{ \"url\": \"https://w3-reporting-nel.reddit.com/reports\" }]}, {\"group\": \"w3-reporting\", \"max_age\": 14400, \"include_subdomains\": true, \"endpoints\": [{ \"url\": \"https://w3-reporting.reddit.com/reports\" }]}, {\"group\": \"w3-reporting-csp\", \"max_age\": 14400, \"include_subdomains\": true, \"endpoints\": [{ \"url\": \"https://w3-reporting-csp.reddit.com/reports\" }]}"
+        ],
+        "nel": [
+            "{\"report_to\": \"w3-reporting-nel\", \"max_age\": 14400, \"include_subdomains\": false, \"success_fraction\": 1.0, \"failure_fraction\": 1.0}"
+        ],
+        "content-length": [
+            "398"
+        ],
+        "Content-Location": [
+            "https://www.reddit.com/oembed?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Finvesting%2Fcomments%2F7pfpeq%2Fbuffett_on_cyrptocurrencies_i_can_say_almost_with%2F%3Frdt%3D59640&format=json"
+        ],
+        "X-Request-Time": [
+            "0.468 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJhdXRob3JfbmFtZSI6ImRlbm5pc3JpZXZlcyIsImh0bWwiOiJcdTAwM2NibG9ja3F1b3RlIGNsYXNzPVwicmVkZGl0LWVtYmVkLWJxXCIgc3R5bGU9XCJoZWlnaHQ6MzE2cHhcIiBcdTAwM2Vcblx1MDAzY2EgaHJlZj1cImh0dHBzOi8vd3d3LnJlZGRpdC5jb20vci9pbnZlc3RpbmcvY29tbWVudHMvN3BmcGVxL2J1ZmZldHRfb25fY3lycHRvY3VycmVuY2llc19pX2Nhbl9zYXlfYWxtb3N0X3dpdGgvXCJcdTAwM2VCdWZmZXR0IG9uIGN5cnB0b2N1cnJlbmNpZXM6ICdJIGNhbiBzYXkgYWxtb3N0IHdpdGggY2VydGFpbnR5IHRoYXQgdGhleSB3aWxsIGNvbWUgdG8gYSBiYWQgZW5kaW5nJ1x1MDAzYy9hXHUwMDNlXHUwMDNjYnJcdTAwM2UgYnlcblx1MDAzY2EgaHJlZj1cImh0dHBzOi8vd3d3LnJlZGRpdC5jb20vdXNlci9kZW5uaXNyaWV2ZXMvXCJcdTAwM2V1L2Rlbm5pc3JpZXZlc1x1MDAzYy9hXHUwMDNlIGluXG5cdTAwM2NhIGhyZWY9XCJodHRwczovL3d3dy5yZWRkaXQuY29tL3IvaW52ZXN0aW5nL1wiXHUwMDNlaW52ZXN0aW5nXHUwMDNjL2FcdTAwM2Vcblx1MDAzYy9ibG9ja3F1b3RlXHUwMDNlXG5cdTAwM2NzY3JpcHQgYXN5bmMgc3JjPVwiaHR0cHM6Ly9lbWJlZC5yZWRkaXQuY29tL3dpZGdldHMuanNcIiBjaGFyc2V0PVwiVVRGLThcIlx1MDAzZVx1MDAzYy9zY3JpcHRcdTAwM2UiLCJwcm92aWRlcl9uYW1lIjoicmVkZGl0IiwicHJvdmlkZXJfdXJsIjoiaHR0cHM6Ly93d3cucmVkZGl0LmNvbSIsInRpdGxlIjoiQnVmZmV0dCBvbiBjeXJwdG9jdXJyZW5jaWVzOiAnSSBjYW4gc2F5IGFsbW9zdCB3aXRoIGNlcnRhaW50eSB0aGF0IHRoZXkgd2lsbCBjb21lIHRvIGEgYmFkIGVuZGluZyciLCJ0eXBlIjoicmljaCIsImhlaWdodCI6MzE2fQ=="
+}

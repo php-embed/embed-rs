@@ -1,0 +1,34 @@
+{
+    "headers": {
+        "server": [
+            "nginx"
+        ],
+        "date": [
+            "Sun, 04 Apr 2021 15:27:37 GMT"
+        ],
+        "content-type": [
+            "application/json"
+        ],
+        "vary": [
+            "Accept-Encoding"
+        ],
+        "content-language": [
+            "en"
+        ],
+        "strict-transport-security": [
+            "max-age=31536000"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "Content-Location": [
+            "https://api.crowdsignal.com/oembed?url=https%3A%2F%2Fpoll.fm%2F7012505&format=json"
+        ],
+        "X-Request-Time": [
+            "0.697 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ0eXBlIjoicmljaCIsInZlcnNpb24iOiIxLjAiLCJwcm92aWRlcl9uYW1lIjoiQ3Jvd2RzaWduYWwiLCJwcm92aWRlcl91cmwiOiJodHRwczpcL1wvY3Jvd2RzaWduYWwuY29tIiwidGl0bGUiOiJXaGljaCBkZXNpZ24gZG8geW91IHByZWZlcj8iLCJodG1sIjoiPHNjcmlwdCB0eXBlPVwidGV4dFwvamF2YXNjcmlwdFwiIGNoYXJzZXQ9XCJ1dGYtOFwiIHNyYz1cImh0dHBzOlwvXC9zZWN1cmUucG9sbGRhZGR5LmNvbVwvcFwvNzAxMjUwNS5qc1wiPjxcL3NjcmlwdD48bm9zY3JpcHQ+PGlmcmFtZSBzcmM9XCJodHRwczpcL1wvcG9sbC5mbVwvNzAxMjUwNVwvZW1iZWRcIiBmcmFtZWJvcmRlcj1cIjBcIiBjbGFzcz1cImNzLWlmcmFtZS1lbWJlZFwiPjxcL2lmcmFtZT48XC9ub3NjcmlwdD4ifQ=="
+}

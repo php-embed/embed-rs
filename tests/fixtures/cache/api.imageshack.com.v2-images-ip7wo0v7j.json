@@ -1,0 +1,37 @@
+{
+    "headers": {
+        "server": [
+            "nginx/1.2.8"
+        ],
+        "date": [
+            "Mon, 10 Jun 2024 15:59:10 GMT"
+        ],
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "transfer-encoding": [
+            "chunked"
+        ],
+        "connection": [
+            "keep-alive"
+        ],
+        "x-powered-by": [
+            "PHP/5.2.9"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "vary": [
+            "Accept-Encoding"
+        ],
+        "Content-Location": [
+            "https://api.imageshack.com/v2/images/ip7wO0v7j"
+        ],
+        "X-Request-Time": [
+            "0.954 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJzdWNjZXNzIjp0cnVlLCJwcm9jZXNzX3RpbWUiOjI3LCJyZXN1bHQiOnsiaWQiOiJpcDd3TzB2N2oiLCJzZXJ2ZXIiOjY3MywiYnVja2V0Ijo5NjQzLCJmaWxlbmFtZSI6Ijd3TzB2Ny5qcGciLCJvcmlnaW5hbF9maWxlbmFtZSI6IjI0OTczOGY4ZWVhZDZhOWZhMGNkNGExNzI0NGJhNDE4LmpwZyIsImRpcmVjdF9saW5rIjoiaW1hZ2l6ZXIuaW1hZ2VzaGFjay5jb21cL2ltZzY3M1wvOTY0M1wvN3dPMHY3LmpwZyIsInRpdGxlIjoiS2lzc2VzIiwiZGVzY3JpcHRpb24iOiIiLCJ0YWdzIjpbXSwibGlrZXMiOjAsImxpa2VkIjpmYWxzZSwidmlld3MiOjAsIm1vZGVyYXRlZCI6ZmFsc2UsImFkdWx0X2NvbnRlbnQiOmZhbHNlLCJhbGJ1bSI6eyJpZCI6IiIsInRpdGxlIjoiIiwicHVibGljIjpmYWxzZX0sImNvbW1lbnRzX2NvdW50IjowLCJjb21tZW50c19kaXNhYmxlZCI6dHJ1ZSwiZmlsdGVyIjowLCJmaWxlc2l6ZSI6NTQsImNyZWF0aW9uX2RhdGUiOjE0MzU2MTYwMTYsIndpZHRoIjo1MDAsImhlaWdodCI6NTAwLCJwdWJsaWMiOnRydWUsImJsb2NrX2Rvd25sb2FkaW5nIjpmYWxzZSwiZmVhdHVyZWQiOmZhbHNlLCJjb3B5cmlnaHQiOiIiLCJpc19vd25lciI6ZmFsc2UsIm93bmVyIjp7InVzZXJuYW1lIjoiVG9kZEdpbGJlcnQiLCJhdmF0YXIiOnsiaWQiOiI1OXVybHNpaiIsImZpbGVuYW1lIjoidXJsc2kuanBnIiwic2VydmVyIjoxODksImNyb3BwZWQiOmZhbHNlLCJ4X3BvcyI6MCwieV9wb3MiOjAsInhfbGVuZ3RoIjowLCJ5X2xlbmd0aCI6MH0sIm1lbWJlcnNoaXAiOiJmcmVlIiwiZmVhdHVyZWRfcGhvdG9ncmFwaGVyIjpmYWxzZSwiYWxsb3dfZm9sbG93aW5nIjpmYWxzZX0sIm5leHRfaW1hZ2VzIjpbXSwicHJldl9pbWFnZXMiOltdfX0K"
+}

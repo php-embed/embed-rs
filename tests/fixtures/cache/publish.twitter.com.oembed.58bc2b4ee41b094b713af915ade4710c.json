@@ -1,0 +1,10 @@
+{
+    "headers": {
+        "content-type": [
+            "application/json"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ1cmwiOiJodHRwczovL3guY29tL21pc3Rlcm9vbSJ9"
+}

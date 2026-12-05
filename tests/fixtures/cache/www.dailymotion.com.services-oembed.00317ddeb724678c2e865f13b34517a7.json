@@ -1,0 +1,52 @@
+{
+    "headers": {
+        "cache-control": [
+            "no-cache"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "content-length": [
+            "339"
+        ],
+        "content-security-policy": [
+            "upgrade-insecure-requests"
+        ],
+        "content-security-policy-report-only": [
+            "default-src https: blob: wss: data: android-webview-video-poster: android-webview: chrome-extension: safari-extension: 'unsafe-eval' 'unsafe-inline'; report-uri https://www.dailymotion.com/content_security_policy_report_uri"
+        ],
+        "content-type": [
+            "application/json"
+        ],
+        "date": [
+            "Mon, 10 Jun 2024 15:58:43 GMT"
+        ],
+        "referrer-policy": [
+            "no-referrer-when-downgrade"
+        ],
+        "server": [
+            "DMS/1.0.42"
+        ],
+        "server-timing": [
+            "total;dur=16, dc;desc=\"dc3\""
+        ],
+        "strict-transport-security": [
+            "max-age=31708800; includeSubDomains; preload"
+        ],
+        "timing-allow-origin": [
+            "*"
+        ],
+        "vary": [
+            "X-DM-SSL,Accept-Encoding"
+        ],
+        "Content-Location": [
+            "https://www.dailymotion.com/services/oembed?url=https%3A%2F%2Fwww.dailymotion.com%2Fvideo%2Fxy0wd&format=json"
+        ],
+        "X-Request-Time": [
+            "0.127 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ0eXBlIjoidmlkZW8iLCJ2ZXJzaW9uIjoiMS4wIiwicHJvdmlkZXJfbmFtZSI6IkRhaWx5bW90aW9uIiwicHJvdmlkZXJfdXJsIjoiaHR0cHM6XC9cL3d3dy5kYWlseW1vdGlvbi5jb20iLCJ0aXRsZSI6IkNoYXRzIHBhcmVzc2V1eCIsImRlc2NyaXB0aW9uIjoiIiwiYXV0aG9yX25hbWUiOiJqZWFuYmFtaW4iLCJhdXRob3JfdXJsIjoiaHR0cHM6XC9cL3d3dy5kYWlseW1vdGlvbi5jb21cL2plYW5iYW1pbiIsIndpZHRoIjo0ODAsImhlaWdodCI6MzYwLCJodG1sIjoiPGlmcmFtZSBmcmFtZWJvcmRlcj1cIjBcIiB3aWR0aD1cIjQ4MFwiIGhlaWdodD1cIjM2MFwiIHNyYz1cImh0dHBzOlwvXC9nZW8uZGFpbHltb3Rpb24uY29tXC9wbGF5ZXIuaHRtbD92aWRlbz14eTB3ZCZcIiBhbGxvd2Z1bGxzY3JlZW4gYWxsb3c9XCJhdXRvcGxheTsgZnVsbHNjcmVlbjsgcGljdHVyZS1pbi1waWN0dXJlOyB3ZWItc2hhcmVcIj48XC9pZnJhbWU+IiwidGh1bWJuYWlsX3VybCI6Imh0dHBzOlwvXC9zMi5kbWNkbi5uZXRcL3ZcLzYzYUQxYXUydGpEZjlyVEdcL3gyNDAiLCJ0aHVtYm5haWxfd2lkdGgiOjMyMCwidGh1bWJuYWlsX2hlaWdodCI6MjQwfQ=="
+}

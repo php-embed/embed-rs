@@ -1,0 +1,70 @@
+{
+    "headers": {
+        "date": [
+            "Sat, 09 Oct 2021 00:05:39 GMT",
+            "Sat, 09 Oct 2021 00:05:39 GMT"
+        ],
+        "content-type": [
+            "text/html",
+            "application/json; charset=utf-8"
+        ],
+        "location": [
+            "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F7s66wU1XJ2NsUuWM2NKiUV&format=json"
+        ],
+        "x-join-the-band": [
+            "https://www.spotify.com/jobs/",
+            "https://www.spotify.com/jobs/"
+        ],
+        "sp-trace-id": [
+            "ae7fcbf65d5d32ea",
+            "2e93a1393f853e6d"
+        ],
+        "strict-transport-security": [
+            "max-age=31536000",
+            "max-age=31536000"
+        ],
+        "x-content-type-options": [
+            "nosniff",
+            "nosniff"
+        ],
+        "content-encoding": [
+            "gzip",
+            "gzip"
+        ],
+        "vary": [
+            "Accept-Encoding",
+            "Accept-Encoding,Accept-Encoding"
+        ],
+        "server": [
+            "envoy",
+            "envoy"
+        ],
+        "via": [
+            "HTTP/2 edgeproxy, 1.1 google",
+            "HTTP/2 edgeproxy, 1.1 google"
+        ],
+        "alt-svc": [
+            "clear  HTTP/2 200",
+            "clear"
+        ],
+        "spotify-request-id": [
+            "3b567c15-4dec-445f-9b0d-5cba748f5f58"
+        ],
+        "set-cookie": [
+            "sp_t=e9883fac927b45f20ee37e64c7d823e7; path=/; expires=Sun, 09 Oct 2022 00:05:39 GMT; domain=.spotify.com; samesite=none; secure",
+            "sp_landing=https%3A%2F%2Fopen.spotify.com%2Foembed; path=/; expires=Sun, 10 Oct 2021 00:05:39 GMT; domain=.spotify.com; samesite=none; secure; httponly"
+        ],
+        "access-control-allow-origin": [
+            "*"
+        ],
+        "Content-Location": [
+            "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F7s66wU1XJ2NsUuWM2NKiUV&format=json"
+        ],
+        "X-Request-Time": [
+            "0.140 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJodG1sIjoiPGlmcmFtZSB3aWR0aD1cIjEwMCVcIiBoZWlnaHQ9XCIzODBcIiB0aXRsZT1cIlNwb3RpZnkgRW1iZWQ6IEEgQ2FudGFyIGNvbiBYYWJhcmluIChWb2wuIEkgJmFtcDsgSUkpXCIgZnJhbWVib3JkZXI9XCIwXCIgYWxsb3dmdWxsc2NyZWVuIGFsbG93PVwiYXV0b3BsYXk7IGNsaXBib2FyZC13cml0ZTsgZW5jcnlwdGVkLW1lZGlhOyBmdWxsc2NyZWVuOyBwaWN0dXJlLWluLXBpY3R1cmVcIiBzcmM9XCJodHRwczovL29wZW4uc3BvdGlmeS5jb20vZW1iZWQvYWxidW0vN3M2NndVMVhKMk5zVXVXTTJOS2lVVlwiPjwvaWZyYW1lPiIsIndpZHRoIjo0NTYsImhlaWdodCI6MzgwLCJ2ZXJzaW9uIjoiMS4wIiwicHJvdmlkZXJfbmFtZSI6IlNwb3RpZnkiLCJwcm92aWRlcl91cmwiOiJodHRwczovL3Nwb3RpZnkuY29tIiwidHlwZSI6InJpY2giLCJ0aXRsZSI6IkEgQ2FudGFyIGNvbiBYYWJhcmluIChWb2wuIEkgJiBJSSkiLCJ0aHVtYm5haWxfdXJsIjoiaHR0cHM6Ly9pLnNjZG4uY28vaW1hZ2UvYWI2NzYxNmQwMDAwMWUwMjAyMmFjYTA1N2YwOGExZDQwYzFmMDczMyIsInRodW1ibmFpbF93aWR0aCI6MzAwLCJ0aHVtYm5haWxfaGVpZ2h0IjozMDB9"
+}

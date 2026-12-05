@@ -1,0 +1,83 @@
+{
+    "headers": {
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "x-tt-logid": [
+            "2024061015593069332DF90B98E956EB3E"
+        ],
+        "x-xss-protection": [
+            "1; mode=block"
+        ],
+        "x-frame-options": [
+            "SAMEORIGIN"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "x-download-options": [
+            "noopen"
+        ],
+        "x-tt-trace-host": [
+            "017cfddef21a18b6b0cd798804968dc965f877c995c35dcf874c2202d69a8908eeebb4e2f87ba4ba048cc68cf8c5fb9a8a79fd479e917deeb9040c39919715a622b322fa62feeaa713b1b25990f5dbd7eec6c8d770fe1b0f27b5d0a11795c6cbb0dc22c4407475d9a4c1b176f2daba109c"
+        ],
+        "x-tt-trace-id": [
+            "00-24061015593069332DF90B98E956EB3E-097BE6D33889413E-00"
+        ],
+        "server": [
+            "TLB"
+        ],
+        "access-control-allow-origin": [
+            "*"
+        ],
+        "content-encoding": [
+            "br"
+        ],
+        "content-length": [
+            "659"
+        ],
+        "x-origin-response-time": [
+            "149,23.46.15.38"
+        ],
+        "x-akamai-request-id": [
+            "6a10d4b.2b38b36d"
+        ],
+        "expires": [
+            "Mon, 10 Jun 2024 15:59:31 GMT"
+        ],
+        "cache-control": [
+            "max-age=0, no-cache, no-store"
+        ],
+        "pragma": [
+            "no-cache"
+        ],
+        "date": [
+            "Mon, 10 Jun 2024 15:59:31 GMT"
+        ],
+        "x-cache": [
+            "TCP_MISS from a96-16-85-139.deploy.akamaitechnologies.com (AkamaiGHost/11.5.1-56337083) (-)"
+        ],
+        "x-cache-remote": [
+            "TCP_MISS from a23-46-15-38.deploy.akamaitechnologies.com (AkamaiGHost/11.5.1-56337083) (-)"
+        ],
+        "x-tt-trace-tag": [
+            "id=16;cdn-cache=miss;type=dyn"
+        ],
+        "server-timing": [
+            "cdn-cache; desc=MISS, edge; dur=100, origin; dur=149",
+            "inner; dur=139"
+        ],
+        "x-parent-response-time": [
+            "248,96.16.85.139"
+        ],
+        "Content-Location": [
+            "https://www.tiktok.com/oembed?url=https%3A%2F%2Fwww.tiktok.com%2F%40a3noticias%2Fvideo%2F6806030056956251397&format=json"
+        ],
+        "X-Request-Time": [
+            "0.316 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ2ZXJzaW9uIjoiMS4wIiwidHlwZSI6InZpZGVvIiwidGl0bGUiOiJOdWVzdHJvICNBcGxhdXNvU2FuaXRhcmlvIG3DoXMgc2luY2Vyby4gUGFyYSB0b2Rvcy4gWSByZWN1ZXJkYSwgI1F1w6lkYXRlRW5DYXNhIiwiYXV0aG9yX3VybCI6Imh0dHBzOi8vd3d3LnRpa3Rvay5jb20vQGEzbm90aWNpYXMiLCJhdXRob3JfbmFtZSI6IkFudGVuYSAzIE5vdGljaWFzIiwid2lkdGgiOiIxMDAlIiwiaGVpZ2h0IjoiMTAwJSIsImh0bWwiOiI8YmxvY2txdW90ZSBjbGFzcz1cInRpa3Rvay1lbWJlZFwiIGNpdGU9XCJodHRwczovL3d3dy50aWt0b2suY29tL0BhM25vdGljaWFzL3ZpZGVvLzY4MDYwMzAwNTY5NTYyNTEzOTdcIiBkYXRhLXZpZGVvLWlkPVwiNjgwNjAzMDA1Njk1NjI1MTM5N1wiIGRhdGEtZW1iZWQtZnJvbT1cIm9lbWJlZFwiIHN0eWxlPVwibWF4LXdpZHRoOjYwNXB4OyBtaW4td2lkdGg6MzI1cHg7XCI+IDxzZWN0aW9uPiA8YSB0YXJnZXQ9XCJfYmxhbmtcIiB0aXRsZT1cIkBhM25vdGljaWFzXCIgaHJlZj1cImh0dHBzOi8vd3d3LnRpa3Rvay5jb20vQGEzbm90aWNpYXM/cmVmZXI9ZW1iZWRcIj5AYTNub3RpY2lhczwvYT4gPHA+TnVlc3RybyA8YSB0aXRsZT1cImFwbGF1c29zYW5pdGFyaW9cIiB0YXJnZXQ9XCJfYmxhbmtcIiBocmVmPVwiaHR0cHM6Ly93d3cudGlrdG9rLmNvbS90YWcvYXBsYXVzb3Nhbml0YXJpbz9yZWZlcj1lbWJlZFwiPiNBcGxhdXNvU2FuaXRhcmlvPC9hPiBtw6FzIHNpbmNlcm8uIFBhcmEgdG9kb3MuIFkgcmVjdWVyZGEsIDxhIHRpdGxlPVwicXXDqWRhdGVlbmNhc2FcIiB0YXJnZXQ9XCJfYmxhbmtcIiBocmVmPVwiaHR0cHM6Ly93d3cudGlrdG9rLmNvbS90YWcvcXUlQzMlQTlkYXRlZW5jYXNhP3JlZmVyPWVtYmVkXCI+I1F1w6lkYXRlRW5DYXNhPC9hPjwvcD4gPGEgdGFyZ2V0PVwiX2JsYW5rXCIgdGl0bGU9XCLimawgUmVzaXN0aXLDqSAtIER1byBEaW5hbWljb1wiIGhyZWY9XCJodHRwczovL3d3dy50aWt0b2suY29tL211c2ljL1Jlc2lzdGlyw6ktMjUwODI0MTY5OTY4MjQ2Nzg0P3JlZmVyPWVtYmVkXCI+4pmsIFJlc2lzdGlyw6kgLSBEdW8gRGluYW1pY288L2E+IDwvc2VjdGlvbj4gPC9ibG9ja3F1b3RlPiA8c2NyaXB0IGFzeW5jIHNyYz1cImh0dHBzOi8vd3d3LnRpa3Rvay5jb20vZW1iZWQuanNcIj48L3NjcmlwdD4iLCJ0aHVtYm5haWxfd2lkdGgiOjQ4MCwidGh1bWJuYWlsX2hlaWdodCI6ODQ4LCJ0aHVtYm5haWxfdXJsIjoiaHR0cHM6Ly9wNzctc2lnbi12YS50aWt0b2tjZG4uY29tL29iai90b3MtbWFsaXZhLXAtMDA2OC8xNjUxNzVlMDA2MzU0ZDgzODUwMTM3OGNmYjMyNWI3OV8xNTg0NjUyMzY3P3gtZXhwaXJlcz0xNzE4MjA0NDAwJngtc2lnbmF0dXJlPXdlQU56WThBWHpYOTNjNWo3am0zNG5lTWhXWSUzRCIsInByb3ZpZGVyX3VybCI6Imh0dHBzOi8vd3d3LnRpa3Rvay5jb20iLCJwcm92aWRlcl9uYW1lIjoiVGlrVG9rIiwiYXV0aG9yX3VuaXF1ZV9pZCI6ImEzbm90aWNpYXMiLCJlbWJlZF9wcm9kdWN0X2lkIjoiNjgwNjAzMDA1Njk1NjI1MTM5NyIsImVtYmVkX3R5cGUiOiJ2aWRlbyJ9"
+}

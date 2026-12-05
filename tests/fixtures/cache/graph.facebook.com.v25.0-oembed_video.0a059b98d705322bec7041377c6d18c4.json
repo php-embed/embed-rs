@@ -1,0 +1,68 @@
+{
+    "headers": {
+        "content-encoding": [
+            "zstd"
+        ],
+        "etag": [
+            "\"bd650aa0901bde7a6d482b290b7f76836ac627e4\""
+        ],
+        "content-type": [
+            "application/json; charset=UTF-8"
+        ],
+        "vary": [
+            "Origin",
+            "Accept-Encoding"
+        ],
+        "access-control-allow-origin": [
+            "*"
+        ],
+        "facebook-api-version": [
+            "v25.0"
+        ],
+        "strict-transport-security": [
+            "max-age=15552000; preload"
+        ],
+        "pragma": [
+            "no-cache"
+        ],
+        "cache-control": [
+            "private, no-cache, no-store, must-revalidate"
+        ],
+        "expires": [
+            "Sat, 01 Jan 2000 00:00:00 GMT"
+        ],
+        "x-fb-request-id": [
+            "AD2Z2SlqALziBtqoQQn2b8w"
+        ],
+        "x-fb-trace-id": [
+            "CWLfnd98ceh"
+        ],
+        "x-fb-rev": [
+            "1042843636"
+        ],
+        "x-fb-debug": [
+            "LgdZEsLdeNVqxFRYXyMSiBAfcLGWCtkWEX8fXys046ZHkCesh8iwb9q1xvo5shuleqhs3yCrYLyXtzBRnFJ/5w=="
+        ],
+        "content-length": [
+            "458"
+        ],
+        "date": [
+            "Wed, 08 Jul 2026 19:13:24 GMT"
+        ],
+        "x-fb-connection-quality": [
+            "EXCELLENT; q=0.9, rtt=15, rtx=0, c=10, mss=1380, tbw=4665, tp=-1, tpl=-1, uplat=259, ullat=0"
+        ],
+        "alt-svc": [
+            "h3=\":443\"; ma=86400"
+        ],
+        "Content-Location": [
+            "https://graph.facebook.com/v25.0/oembed_video?url=https%3A%2F%2Fwww.facebook.com%2Facolono%2Fvideos%2F10154107990797381%2F&format=json"
+        ],
+        "X-Request-Time": [
+            "0.310 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "ewogICAicHJvdmlkZXJfdXJsIjogImh0dHBzOi8vd3d3LmZhY2Vib29rLmNvbSIsCiAgICJwcm92aWRlcl9uYW1lIjogIkZhY2Vib29rIiwKICAgImh0bWwiOiAiXHUwMDNDZGl2IGlkPVwiZmItcm9vdFwiPlx1MDAzQy9kaXY+XG5cdTAwM0NzY3JpcHQgYXN5bmM9XCIxXCIgZGVmZXI9XCIxXCIgY3Jvc3NvcmlnaW49XCJhbm9ueW1vdXNcIiBzcmM9XCJodHRwczovL2Nvbm5lY3QuZmFjZWJvb2submV0L2VzX0VTL3Nkay5qcyN4ZmJtbD0xJmFtcDt2ZXJzaW9uPXYyNS4wXCI+XHUwMDNDL3NjcmlwdD5cdTAwM0NkaXYgY2xhc3M9XCJmYi12aWRlb1wiIGRhdGEtaHJlZj1cImh0dHBzOi8vd3d3LmZhY2Vib29rLmNvbS9hY29sb25vL3ZpZGVvcy8xMDE1NDEwNzk5MDc5NzM4MS9cIj5cdTAwM0NibG9ja3F1b3RlIGNpdGU9XCJodHRwczovL3d3dy5mYWNlYm9vay5jb20vYWNvbG9uby92aWRlb3MvMTAxNTQxMDc5OTA3OTczODEvXCIgY2xhc3M9XCJmYi14ZmJtbC1wYXJzZS1pZ25vcmVcIj5cdTAwM0NhIGhyZWY9XCJodHRwczovL3d3dy5mYWNlYm9vay5jb20vYWNvbG9uby92aWRlb3MvMTAxNTQxMDc5OTA3OTczODEvXCI+XHUwMDNDL2E+XHUwMDNDcD5FaW5kclx1MDBmY2NrZSB2b20gZ2VzdHJpZ2VuIERydXBhbCBBdXN0cmlhIE1lZXR1cCBiZWkgdW5zIGltIEJcdTAwZmNybyA6KSBXaXIgaGFiZW4gZGllIGJlc3RlIENvbW11bml0eSFcdTAwM0MvcD5Qb3N0ZWQgYnkgXHUwMDNDYSBocmVmPVwiaHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL2Fjb2xvbm9cIj5BY29sb25vIEdtYkhcdTAwM0MvYT4gb24gVGh1cnNkYXksIE1heSAxMiwgMjAxNlx1MDAzQy9ibG9ja3F1b3RlPlx1MDAzQy9kaXY+IiwKICAgInR5cGUiOiAidmlkZW8iLAogICAidmVyc2lvbiI6ICIxLjAiLAogICAid2lkdGgiOiA1MDAKfQ=="
+}

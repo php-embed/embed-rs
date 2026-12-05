@@ -1,0 +1,76 @@
+{
+    "headers": {
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "transfer-encoding": [
+            "chunked"
+        ],
+        "connection": [
+            "keep-alive"
+        ],
+        "status": [
+            "200 OK"
+        ],
+        "access-control-allow-headers": [
+            "Accept, Authorization, Content-Type, Origin"
+        ],
+        "cache-control": [
+            "max-age=0, private, must-revalidate"
+        ],
+        "access-control-allow-origin": [
+            "*"
+        ],
+        "access-control-allow-methods": [
+            "GET, PUT, POST, DELETE"
+        ],
+        "access-control-expose-headers": [
+            "Date"
+        ],
+        "x-ua-compatible": [
+            "IE=Edge,chrome=1"
+        ],
+        "date": [
+            "Sun, 04 Apr 2021 15:21:58 GMT"
+        ],
+        "x-frame-options": [
+            "SAMEORIGIN"
+        ],
+        "strict-transport-security": [
+            "max-age=63072000; includeSubdomains; preload"
+        ],
+        "server": [
+            "am/2"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "etag": [
+            "W/\"67bfde4180ceb866773f62a24342d449\""
+        ],
+        "vary": [
+            "Accept-Encoding"
+        ],
+        "x-cache": [
+            "Miss from cloudfront"
+        ],
+        "via": [
+            "1.1 2bfefa9edba21d94426d6e53f8ee4516.cloudfront.net (CloudFront)"
+        ],
+        "x-amz-cf-pop": [
+            "MAD51-C1"
+        ],
+        "x-amz-cf-id": [
+            "xiIrS8d9iGlsV2glyKvNC_Pm3cmx7nbT5m7hhnQErBQMBeu1LT8ztA=="
+        ],
+        "Content-Location": [
+            "https://soundcloud.com/oembed?url=https%3A%2F%2Fsoundcloud.com%2Fbruceneilmusic&format=json"
+        ],
+        "X-Request-Time": [
+            "0.125 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ2ZXJzaW9uIjoxLjAsInR5cGUiOiJyaWNoIiwicHJvdmlkZXJfbmFtZSI6IlNvdW5kQ2xvdWQiLCJwcm92aWRlcl91cmwiOiJodHRwczovL3NvdW5kY2xvdWQuY29tIiwiaGVpZ2h0Ijo0NTAsIndpZHRoIjoiMTAwJSIsInRpdGxlIjoiQnJ1Y2UgTmVpbCIsImRlc2NyaXB0aW9uIjoiQnJ1Y2UgTmVpbCBmcm9tIFdva2luZ2hhbSBpcyBhIHNpbmdlci9zb25nd3JpdGVyIHdpdGggYSBmb2xrIGluc3BpcmVkIHNvdW5kLCBwcm9kdWNpbmcgc29uZ3Mgd2l0aCBoZWFydGZlbHQgZGVwdGggYW5kIGx5cmljcyB0aGF0IGNhcHRpdmF0ZSB0aGUgbGlzdGVuZXIsIHRha2luZyB0aGVtIG9uIGFuIGluc2lnaHRmdWwgYW5kIHRob3VnaHQtcHJvdm9raW5nIGpvdXJuZXkuIEFzIGEgd2lubmVyIG9mIEJCQyBJbnRyb2R1Y2luZywgcmVzdWx0aW5nIGluIGFpciBwbGF5IG5hdGlvbmFsbHksIGhlIGhhcyByZWNlbnRseSBhY2hpZXZlZCB3aWRlc3ByZWFkIHB1YmxpYyBhdHRlbnRpb24gZm9sbG93aW5nIHRoZSB2aWRlbyByZWxlYXNlIG9mIGhpcyBwZXJjdXNzaXZlIGZvbGsgcmVuZGl0aW9uIG9mIEd1bnMgTuKAmSBSb3NlcyB0cmFjayBQYXJhZGlzZSBDaXR5LiBOb3Qgb25seSBkaWQgdGhpcyBnbyB2aXJhbCBvbiBzb2NpYWwgbWVkaWEsIGl0IHdhcyBlbmRvcnNlZCBieSB0aGUgYmFuZCB0aGVtc2VsdmVzIGFuZCBoYXMgYWNoaWV2ZWQgcmVjb2duaXRpb24gYW5kIGFpciBwbGF5IGZyb20gc2V2ZXJhbCBVUyByYWRpbyBzdGF0aW9ucy4gSGUgdGFrZXMgaGlzIG11c2ljYWwgaW5zcGlyYXRpb24gYW5kIGd1aXRhci1wbGF5aW5nIHN0eWxlIGZyb20gdGhlIGxpa2VzIG9mIFBhc3NlbmdlciBhbmQgTWljayBGbGFubmVyeS4iLCJ0aHVtYm5haWxfdXJsIjoiaHR0cHM6Ly9pMS5zbmRjZG4uY29tL2F2YXRhcnMtMDAwMTM3ODYzNTA5LWg5aDdkci10NTAweDUwMC5qcGciLCJodG1sIjoiPGlmcmFtZSB3aWR0aD1cIjEwMCVcIiBoZWlnaHQ9XCI0NTBcIiBzY3JvbGxpbmc9XCJub1wiIGZyYW1lYm9yZGVyPVwibm9cIiBzcmM9XCJodHRwczovL3cuc291bmRjbG91ZC5jb20vcGxheWVyLz92aXN1YWw9dHJ1ZSZ1cmw9aHR0cHMlM0ElMkYlMkZhcGkuc291bmRjbG91ZC5jb20lMkZ1c2VycyUyRjY1Mzg2MDMmc2hvd19hcnR3b3JrPXRydWVcIj48L2lmcmFtZT4iLCJhdXRob3JfbmFtZSI6IkJydWNlIE5laWwiLCJhdXRob3JfdXJsIjoiaHR0cHM6Ly9zb3VuZGNsb3VkLmNvbS9icnVjZW5laWxtdXNpYyJ9"
+}

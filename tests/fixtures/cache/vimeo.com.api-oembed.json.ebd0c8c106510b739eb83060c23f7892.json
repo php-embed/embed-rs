@@ -1,0 +1,100 @@
+{
+    "headers": {
+        "connection": [
+            "keep-alive"
+        ],
+        "content-length": [
+            "520"
+        ],
+        "server": [
+            "nginx"
+        ],
+        "content-type": [
+            "application/json"
+        ],
+        "access-control-allow-origin": [
+            "*"
+        ],
+        "access-control-allow-headers": [
+            "X-Requested-With"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "x-frame-options": [
+            "sameorigin"
+        ],
+        "last-modified": [
+            "Sun, 04 Apr 2021 12:57:58 GMT"
+        ],
+        "etag": [
+            "\"eb50e21b3200b67e088938d768ef7fbaef31745a\""
+        ],
+        "x-ua-compatible": [
+            "IE=edge"
+        ],
+        "x-xss-protection": [
+            "1; mode=block"
+        ],
+        "strict-transport-security": [
+            "max-age=31536000; includeSubDomains; preload"
+        ],
+        "content-security-policy-report-only": [
+            "default-src https: data: blob: wss: 'unsafe-inline' 'unsafe-eval'; report-uri /_csp"
+        ],
+        "x-bapp-server": [
+            "pweb-v9483-kn24c"
+        ],
+        "via": [
+            "1.1 varnish, 1.1 varnish, 1.1 varnish"
+        ],
+        "cache-control": [
+            "no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
+        ],
+        "x-varnish-cache": [
+            "0"
+        ],
+        "x-vserver": [
+            "infra-webproxy-a-11"
+        ],
+        "x-vimeo-dc": [
+            "ge"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "accept-ranges": [
+            "bytes"
+        ],
+        "date": [
+            "Sun, 04 Apr 2021 15:20:38 GMT"
+        ],
+        "age": [
+            "0"
+        ],
+        "x-served-by": [
+            "cache-bwi5127-BWI, cache-mad22025-MAD"
+        ],
+        "x-cache": [
+            "MISS, MISS"
+        ],
+        "x-cache-hits": [
+            "0, 0"
+        ],
+        "x-timer": [
+            "S1617549639.850999,VS0,VE129"
+        ],
+        "vary": [
+            "Accept-Encoding"
+        ],
+        "Content-Location": [
+            "https://vimeo.com/api/oembed.json?url=https%3A%2F%2Fvimeo.com%2F235352744"
+        ],
+        "X-Request-Time": [
+            "0.241 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ0eXBlIjoidmlkZW8iLCJ2ZXJzaW9uIjoiMS4wIiwicHJvdmlkZXJfbmFtZSI6IlZpbWVvIiwicHJvdmlkZXJfdXJsIjoiaHR0cHM6XC9cL3ZpbWVvLmNvbVwvIiwidGl0bGUiOiJWaW1lbyBMaXZlIGlzIGhlcmUiLCJhdXRob3JfbmFtZSI6IlZpbWVvIiwiYXV0aG9yX3VybCI6Imh0dHBzOlwvXC92aW1lby5jb21cL3ZpbWVvbWFya2V0aW5nIiwiaXNfcGx1cyI6IjAiLCJhY2NvdW50X3R5cGUiOiJsaXZlX3ByZW1pdW0iLCJodG1sIjoiPGlmcmFtZSBzcmM9XCJodHRwczpcL1wvcGxheWVyLnZpbWVvLmNvbVwvdmlkZW9cLzIzNTM1Mjc0ND9hcHBfaWQ9MTIyOTYzXCIgd2lkdGg9XCI2NDBcIiBoZWlnaHQ9XCIzNjBcIiBmcmFtZWJvcmRlcj1cIjBcIiBhbGxvdz1cImF1dG9wbGF5OyBmdWxsc2NyZWVuOyBwaWN0dXJlLWluLXBpY3R1cmVcIiBhbGxvd2Z1bGxzY3JlZW4gdGl0bGU9XCJWaW1lbyBMaXZlIGlzIGhlcmVcIj48XC9pZnJhbWU+Iiwid2lkdGgiOjY0MCwiaGVpZ2h0IjozNjAsImR1cmF0aW9uIjo3NSwiZGVzY3JpcHRpb24iOiJQcm9mZXNzaW9uYWwgbGl2ZSBzdHJlYW1pbmcgaXMgaGVyZS4gXG5cbkxlYXJuIG1vcmUgYXQgdmltZW8uY29tXC9saXZlIiwidGh1bWJuYWlsX3VybCI6Imh0dHBzOlwvXC9pLnZpbWVvY2RuLmNvbVwvdmlkZW9cLzY1NzE2MjQyNF82NDAuanBnIiwidGh1bWJuYWlsX3dpZHRoIjo2NDAsInRodW1ibmFpbF9oZWlnaHQiOjM2MCwidGh1bWJuYWlsX3VybF93aXRoX3BsYXlfYnV0dG9uIjoiaHR0cHM6XC9cL2kudmltZW9jZG4uY29tXC9maWx0ZXJcL292ZXJsYXk/c3JjMD1odHRwcyUzQSUyRiUyRmkudmltZW9jZG4uY29tJTJGdmlkZW8lMkY2NTcxNjI0MjRfNjQwLmpwZyZzcmMxPWh0dHAlM0ElMkYlMkZmLnZpbWVvY2RuLmNvbSUyRnAlMkZpbWFnZXMlMkZjcmF3bGVyX3BsYXkucG5nIiwidXBsb2FkX2RhdGUiOiIyMDE3LTA5LTI1IDEwOjM2OjU2IiwidmlkZW9faWQiOjIzNTM1Mjc0NCwidXJpIjoiXC92aWRlb3NcLzIzNTM1Mjc0NCJ9"
+}

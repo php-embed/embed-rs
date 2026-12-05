@@ -1,0 +1,88 @@
+{
+    "headers": {
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "server": [
+            "Mastodon"
+        ],
+        "x-frame-options": [
+            "DENY"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "x-xss-protection": [
+            "0"
+        ],
+        "referrer-policy": [
+            "same-origin"
+        ],
+        "x-ratelimit-limit": [
+            "300"
+        ],
+        "x-ratelimit-remaining": [
+            "299"
+        ],
+        "x-ratelimit-reset": [
+            "2026-10-27T20:40:00.760935Z"
+        ],
+        "cache-control": [
+            "private, no-store"
+        ],
+        "etag": [
+            "W/\"f116ad9d23610952fe0471714c782914\""
+        ],
+        "content-security-policy": [
+            "default-src 'none'; frame-ancestors 'none'; form-action 'none'"
+        ],
+        "x-request-id": [
+            "d6a897c3-6f14-49ac-95b7-405a9e1ec60f"
+        ],
+        "x-runtime": [
+            "0.006543"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "accept-ranges": [
+            "bytes"
+        ],
+        "via": [
+            "1.1 varnish, 1.1 varnish"
+        ],
+        "date": [
+            "Tue, 27 Oct 2026 20:37:00 GMT"
+        ],
+        "x-served-by": [
+            "cache-par-lfpb1150023-PAR, cache-chi-klot8100098-CHI"
+        ],
+        "x-cache": [
+            "MISS, MISS"
+        ],
+        "x-cache-hits": [
+            "0, 0"
+        ],
+        "x-timer": [
+            "S1793133421.707686,VS0,VE120"
+        ],
+        "vary": [
+            "Accept-Encoding, Authorization, Origin"
+        ],
+        "strict-transport-security": [
+            "max-age=300"
+        ],
+        "alt-svc": [
+            "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400"
+        ],
+        "Content-Location": [
+            "https://fosstodon.org/api/oembed?format=json&url=https%3A%2F%2Ffosstodon.org%2F%40AkaSci%2F117514634840174369"
+        ],
+        "X-Request-Time": [
+            "0.385 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ0eXBlIjoicmljaCIsInZlcnNpb24iOiIxLjAiLCJhdXRob3JfbmFtZSI6IkFrYVNjaSDwn5uw77iPIiwiYXV0aG9yX3VybCI6Imh0dHBzOi8vZm9zc3RvZG9uLm9yZy9AQWthU2NpIiwicHJvdmlkZXJfbmFtZSI6ImZvc3N0b2Rvbi5vcmciLCJwcm92aWRlcl91cmwiOiJodHRwczovL2Zvc3N0b2Rvbi5vcmcvIiwiY2FjaGVfYWdlIjo4NjQwMCwiaHRtbCI6IjxibG9ja3F1b3RlIGNsYXNzPVwibWFzdG9kb24tZW1iZWRcIiBkYXRhLWVtYmVkLXVybD1cImh0dHBzOi8vZm9zc3RvZG9uLm9yZy9AQWthU2NpLzExNzUxNDYzNDg0MDE3NDM2OS9lbWJlZFwiIHN0eWxlPVwiYmFja2dyb3VuZDogI0ZDRjhGRjsgYm9yZGVyLXJhZGl1czogOHB4OyBib3JkZXI6IDFweCBzb2xpZCAjQzlDNERBOyBtYXJnaW46IDA7IG1heC13aWR0aDogNTQwcHg7IG1pbi13aWR0aDogMjcwcHg7IG92ZXJmbG93OiBoaWRkZW47IHBhZGRpbmc6IDA7XCI+IDxhIGhyZWY9XCJodHRwczovL2Zvc3N0b2Rvbi5vcmcvQEFrYVNjaS8xMTc1MTQ2MzQ4NDAxNzQzNjlcIiB0YXJnZXQ9XCJfYmxhbmtcIiBzdHlsZT1cImFsaWduLWl0ZW1zOiBjZW50ZXI7IGNvbG9yOiAjMUMxQTI1OyBkaXNwbGF5OiBmbGV4OyBmbGV4LWRpcmVjdGlvbjogY29sdW1uOyBmb250LWZhbWlseTogc3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIE94eWdlbiwgVWJ1bnR1LCBDYW50YXJlbGwsICdGaXJhIFNhbnMnLCAnRHJvaWQgU2FucycsICdIZWx2ZXRpY2EgTmV1ZScsIFJvYm90bywgc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxNHB4OyBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjsgbGV0dGVyLXNwYWNpbmc6IDAuMjVweDsgbGluZS1oZWlnaHQ6IDIwcHg7IHBhZGRpbmc6IDI0cHg7IHRleHQtZGVjb3JhdGlvbjogbm9uZTtcIj4gPHN2ZyB4bWxucz1cImh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnXCIgeG1sbnM6eGxpbms9XCJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rXCIgd2lkdGg9XCIzMlwiIGhlaWdodD1cIjMyXCIgdmlld0JveD1cIjAgMCA3OSA3NVwiPjxwYXRoIGQ9XCJNNjMgNDUuM3YtMjBjMC00LjEtMS03LjMtMy4yLTkuNy0yLjEtMi40LTUtMy43LTguNS0zLjctNC4xIDAtNy4yIDEuNi05LjMgNC43bC0yIDMuMy0yLTMuM2MtMi0zLjEtNS4xLTQuNy05LjItNC43LTMuNSAwLTYuNCAxLjMtOC42IDMuNy0yLjEgMi40LTMuMSA1LjYtMy4xIDkuN3YyMGg4VjI1LjljMC00LjEgMS43LTYuMiA1LjItNi4yIDMuOCAwIDUuOCAyLjUgNS44IDcuNFYzNy43SDQ0VjI3LjFjMC00LjkgMS45LTcuNCA1LjgtNy40IDMuNSAwIDUuMiAyLjEgNS4yIDYuMlY0NS4zaDhaTTc0LjcgMTYuNmMuNiA2IC4xIDE1LjcuMSAxNy4zIDAgLjUtLjEgNC44LS4xIDUuMy0uNyAxMS41LTggMTYtMTUuNiAxNy41LS4xIDAtLjIgMC0uMyAwLTQuOSAxLTEwIDEuMi0xNC45IDEuNC0xLjIgMC0yLjQgMC0zLjYgMC00LjggMC05LjctLjYtMTQuNC0xLjctLjEgMC0uMSAwLS4xIDBzLS4xIDAtLjEgMCAwIC4xIDAgLjEgMCAwIDAgMGMuMSAxLjYuNCAzLjEgMSA0LjUuNiAxLjcgMi45IDUuNyAxMS40IDUuNyA1IDAgOS45LS42IDE0LjgtMS43IDAgMCAwIDAgMCAwIC4xIDAgLjEgMCAuMSAwIDAgLjEgMCAuMSAwIC4xLjEgMCAuMSAwIC4xLjF2NS42czAgLjEtLjEuMWMwIDAgMCAwIDAgLjEtMS42IDEuMS0zLjcgMS43LTUuNiAyLjMtLjguMy0xLjYuNS0yLjQuNy03LjUgMS43LTE1LjQgMS4zLTIyLjctMS4yLTYuOC0yLjQtMTMuOC04LjItMTUuNS0xNS4yLS45LTMuOC0xLjYtNy42LTEuOS0xMS41LS42LTUuOC0uNi0xMS43LS44LTE3LjVDMy45IDI0LjUgNCAyMCA0LjkgMTYgNi43IDcuOSAxNC4xIDIuMiAyMi4zIDFjMS40LS4yIDQuMS0xIDE2LjUtMWguMUM1MS40IDAgNTYuNy44IDU4LjEgMWM4LjQgMS4yIDE1LjUgNy41IDE2LjYgMTUuNlpcIiBmaWxsPVwiY3VycmVudENvbG9yXCIvPjwvc3ZnPiA8ZGl2IHN0eWxlPVwiY29sb3I6ICM3ODc1ODg7IG1hcmdpbi10b3A6IDE2cHg7XCI+UG9zdCBieSBAQWthU2NpQGZvc3N0b2Rvbi5vcmc8L2Rpdj4gPGRpdiBzdHlsZT1cImZvbnQtd2VpZ2h0OiA1MDA7XCI+VmlldyBvbiBNYXN0b2RvbjwvZGl2PiA8L2E+IDwvYmxvY2txdW90ZT4gPHNjcmlwdCBkYXRhLWFsbG93ZWQtcHJlZml4ZXM9XCJodHRwczovL2Zvc3N0b2Rvbi5vcmcvXCIgYXN5bmMgc3JjPVwiaHR0cHM6Ly9mb3NzdG9kb24ub3JnL2VtYmVkLmpzXCI+PC9zY3JpcHQ+Iiwid2lkdGgiOjQwMCwiaGVpZ2h0IjpudWxsfQ=="
+}

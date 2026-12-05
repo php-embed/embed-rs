@@ -1,0 +1,58 @@
+{
+    "headers": {
+        "cache-control": [
+            "must-revalidate, max-age=3153600000"
+        ],
+        "content-disposition": [
+            "attachment; filename=json.json"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "content-length": [
+            "436"
+        ],
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "date": [
+            "Sun, 04 Apr 2021 15:20:50 GMT"
+        ],
+        "expires": [
+            "Tue, 11 Mar 2121 15:20:50 GMT"
+        ],
+        "last-modified": [
+            "Sun, 04 Apr 2021 15:20:50 GMT"
+        ],
+        "server": [
+            "tsa_f"
+        ],
+        "strict-transport-security": [
+            "max-age=631138519"
+        ],
+        "x-connection-hash": [
+            "fee67665d8d9fc0d3e12b867ce2b1dbb"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "x-frame-options": [
+            "SAMEORIGIN"
+        ],
+        "x-response-time": [
+            "121"
+        ],
+        "x-xss-protection": [
+            "0"
+        ],
+        "Content-Location": [
+            "https://publish.twitter.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fpepephone%2Fstatus%2F436461658601713664&format=json"
+        ],
+        "X-Request-Time": [
+            "0.411 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ1cmwiOiJodHRwczpcL1wvdHdpdHRlci5jb21cL3BlcGVwaG9uZVwvc3RhdHVzXC80MzY0NjE2NTg2MDE3MTM2NjQiLCJhdXRob3JfbmFtZSI6IlBlcGVwaG9uZSIsImF1dGhvcl91cmwiOiJodHRwczpcL1wvdHdpdHRlci5jb21cL3BlcGVwaG9uZSIsImh0bWwiOiJcdTAwM0NibG9ja3F1b3RlIGNsYXNzPVwidHdpdHRlci10d2VldFwiXHUwMDNFXHUwMDNDcCBsYW5nPVwiZXNcIiBkaXI9XCJsdHJcIlx1MDAzRVJUIFx1MDAzQ2EgaHJlZj1cImh0dHBzOlwvXC90d2l0dGVyLmNvbVwvUGFibG9IZXJyZXJvcz9yZWZfc3JjPXR3c3JjJTVFdGZ3XCJcdTAwM0VAUGFibG9IZXJyZXJvc1x1MDAzQ1wvYVx1MDAzRSBQZXBlcGhvbmUgcm9tcGUgbGEgYmFyYWphIC0gXHUwMDNDYSBocmVmPVwiaHR0cDpcL1wvdC5jb1wvbUZuN21jQjF2eVwiXHUwMDNFaHR0cDpcL1wvdC5jb1wvbUZuN21jQjF2eVx1MDAzQ1wvYVx1MDAzRVx1MDAzQ1wvcFx1MDAzRSZtZGFzaDsgUGVwZXBob25lIChAcGVwZXBob25lKSBcdTAwM0NhIGhyZWY9XCJodHRwczpcL1wvdHdpdHRlci5jb21cL3BlcGVwaG9uZVwvc3RhdHVzXC80MzY0NjE2NTg2MDE3MTM2NjQ/cmVmX3NyYz10d3NyYyU1RXRmd1wiXHUwMDNFRmVicnVhcnkgMjAsIDIwMTRcdTAwM0NcL2FcdTAwM0VcdTAwM0NcL2Jsb2NrcXVvdGVcdTAwM0Vcblx1MDAzQ3NjcmlwdCBhc3luYyBzcmM9XCJodHRwczpcL1wvcGxhdGZvcm0udHdpdHRlci5jb21cL3dpZGdldHMuanNcIiBjaGFyc2V0PVwidXRmLThcIlx1MDAzRVx1MDAzQ1wvc2NyaXB0XHUwMDNFXG4iLCJ3aWR0aCI6NTUwLCJoZWlnaHQiOm51bGwsInR5cGUiOiJyaWNoIiwiY2FjaGVfYWdlIjoiMzE1MzYwMDAwMCIsInByb3ZpZGVyX25hbWUiOiJUd2l0dGVyIiwicHJvdmlkZXJfdXJsIjoiaHR0cHM6XC9cL3R3aXR0ZXIuY29tIiwidmVyc2lvbiI6IjEuMCJ9"
+}

@@ -1,0 +1,61 @@
+{
+    "headers": {
+        "server": [
+            "nginx"
+        ],
+        "date": [
+            "Mon, 10 Jun 2024 15:58:59 GMT"
+        ],
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "vary": [
+            "Accept-Encoding"
+        ],
+        "x-rid": [
+            "b7feab114b7ceae733461276601efde2"
+        ],
+        "p3p": [
+            "CP=\"Tumblr's privacy policy is available here: https://www.tumblr.com/policy/en/privacy\""
+        ],
+        "x-frame-options": [
+            "deny"
+        ],
+        "x-xss-protection": [
+            "1; mode=block"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "referrer-policy": [
+            "origin-when-cross-origin"
+        ],
+        "content-security-policy": [
+            "script-src 'self' https://assets.tumblr.com https://sb.scorecardresearch.com/beacon.js https://ssl.google-analytics.com/ga.js https://www.google-analytics.com/analytics.js https://fc.yahoo.com/sdarla/php/client.php https://s.yimg.com/rq/darla/ https://www.googletagservices.com/tag/js/gpt.js https://securepubads.g.doubleclick.net/gpt/ https://securepubads.g.doubleclick.net/gampad/ads https://pagead2.googlesyndication.com/pagead/osd.js https://www.google.com/recaptcha/api.js https://*.gemini.yahoo.com https://s.yimg.com/av/gemini/ga/gemini-iframe.js https://s.yimg.com/av/curveball/ 'unsafe-eval' 'nonce-etGQr5EgPFYIXCq168Qp1O9os'; object-src 'none'; worker-src blob:; base-uri 'self'; report-uri https://www.tumblr.com/svc/cspreports;"
+        ],
+        "x-ua-compatible": [
+            "IE=Edge,chrome=1"
+        ],
+        "content-encoding": [
+            "br"
+        ],
+        "strict-transport-security": [
+            "max-age=31536000; preload"
+        ],
+        "x-nc": [
+            "BYPASS mad 1"
+        ],
+        "alt-svc": [
+            "h3=\":443\"; ma=86400"
+        ],
+        "Content-Location": [
+            "https://www.tumblr.com/oembed/1.0?url=https%3A%2F%2Fhe-who-photographs-rather-ok.tumblr.com%2Fpost%2F165326273724"
+        ],
+        "X-Request-Time": [
+            "0.172 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJjYWNoZV9hZ2UiOjM2MDAsInVybCI6Imh0dHBzOi8vd3d3LnR1bWJsci5jb20vaGUtd2hvLXBob3RvZ3JhcGhzLXJhdGhlci1vay8xNjUzMjYyNzM3MjQiLCJwcm92aWRlcl91cmwiOiJodHRwczovL3d3dy50dW1ibHIuY29tIiwicHJvdmlkZXJfbmFtZSI6IlR1bWJsciIsImF1dGhvcl9uYW1lIjoiSGUtd2hvLXBob3RvZ3JhcGhzLXJhdGhlci1PSyIsInZlcnNpb24iOiIxLjAiLCJhdXRob3JfdXJsIjoiaHR0cHM6Ly93d3cudHVtYmxyLmNvbS9oZS13aG8tcGhvdG9ncmFwaHMtcmF0aGVyLW9rIiwidHlwZSI6InJpY2giLCJodG1sIjoiPGRpdiBjbGFzcz1cInR1bWJsci1wb3N0XCIgZGF0YS1ocmVmPVwiaHR0cHM6Ly9lbWJlZC50dW1ibHIuY29tL2VtYmVkL3Bvc3QvdDpCTzZ1cUUyQ1k3TzZiZnJvUWZTWTZRLzE2NTMyNjI3MzcyNC92MlwiIGRhdGEtZGlkPVwiZGEzOWEzZWU1ZTZiNGIwZDMyNTViZmVmOTU2MDE4OTBhZmQ4MDcwOVwiICA+PGEgaHJlZj1cImh0dHBzOi8vd3d3LnR1bWJsci5jb20vaGUtd2hvLXBob3RvZ3JhcGhzLXJhdGhlci1vay8xNjUzMjYyNzM3MjRcIj5odHRwczovL3d3dy50dW1ibHIuY29tL2hlLXdoby1waG90b2dyYXBocy1yYXRoZXItb2svMTY1MzI2MjczNzI0PC9hPjwvZGl2PjxzY3JpcHQgYXN5bmMgc3JjPVwiaHR0cHM6Ly9hc3NldHMudHVtYmxyLmNvbS9wb3N0LmpzP192PTM4ZGY5YTZjYTc0MzZlNmNhMWI4NTFiMDU0M2I5ZjUxXCI+PC9zY3JpcHQ+IiwiaGVpZ2h0IjpudWxsLCJ3aWR0aCI6NTQwfQ=="
+}

@@ -1,0 +1,59 @@
+{
+    "headers": {
+        "content-type": [
+            "application/json; charset=UTF-8"
+        ],
+        "x-frame-options": [
+            "SAMEORIGIN"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "x-xss-protection": [
+            "1; mode=block"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "cache-control": [
+            "max-age=0, must-revalidate"
+        ],
+        "x-moose": [
+            "majestic"
+        ],
+        "accept-ranges": [
+            "bytes"
+        ],
+        "date": [
+            "Sun, 04 Apr 2021 15:27:40 GMT"
+        ],
+        "via": [
+            "1.1 varnish"
+        ],
+        "vary": [
+            "accept-encoding"
+        ],
+        "set-cookie": [
+            "csv=1; Max-Age=63072000; Domain=.reddit.com; Path=/; Secure; SameSite=None",
+            "edgebucket=pIsVfIq9vXZdZFxGRS; Domain=reddit.com; Max-Age=63071999; Path=/;  secure"
+        ],
+        "strict-transport-security": [
+            "max-age=15552000; includeSubDomains; preload"
+        ],
+        "server": [
+            "snooserv"
+        ],
+        "content-length": [
+            "402"
+        ],
+        "Content-Location": [
+            "https://www.reddit.com/oembed?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Finvesting%2Fcomments%2F7pfpeq%2Fbuffett_on_cyrptocurrencies_i_can_say_almost_with%2F&format=json"
+        ],
+        "X-Request-Time": [
+            "0.184 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJwcm92aWRlcl91cmwiOiAiaHR0cHM6Ly93d3cucmVkZGl0LmNvbS8iLCAidmVyc2lvbiI6ICIxLjAiLCAidGl0bGUiOiAiQnVmZmV0dCBvbiBjeXJwdG9jdXJyZW5jaWVzOiAnSSBjYW4gc2F5IGFsbW9zdCB3aXRoIGNlcnRhaW50eSB0aGF0IHRoZXkgd2lsbCBjb21lIHRvIGEgYmFkIGVuZGluZyciLCAicHJvdmlkZXJfbmFtZSI6ICJyZWRkaXQiLCAidHlwZSI6ICJyaWNoIiwgImh0bWwiOiAiXG4gICAgXHUwMDNDYmxvY2txdW90ZSBjbGFzcz1cInJlZGRpdC1jYXJkXCIgXHUwMDNFXG4gICAgICBcdTAwM0NhIGhyZWY9XCJodHRwczovL3d3dy5yZWRkaXQuY29tL3IvaW52ZXN0aW5nL2NvbW1lbnRzLzdwZnBlcS9idWZmZXR0X29uX2N5cnB0b2N1cnJlbmNpZXNfaV9jYW5fc2F5X2FsbW9zdF93aXRoLz9yZWZfc291cmNlPWVtYmVkXHUwMDI2YW1wO3JlZj1zaGFyZVwiXHUwMDNFQnVmZmV0dCBvbiBjeXJwdG9jdXJyZW5jaWVzOiAnSSBjYW4gc2F5IGFsbW9zdCB3aXRoIGNlcnRhaW50eSB0aGF0IHRoZXkgd2lsbCBjb21lIHRvIGEgYmFkIGVuZGluZydcdTAwM0MvYVx1MDAzRSBmcm9tXG4gICAgICBcdTAwM0NhIGhyZWY9XCJodHRwczovL3d3dy5yZWRkaXQuY29tL3IvaW52ZXN0aW5nL1wiXHUwMDNFaW52ZXN0aW5nXHUwMDNDL2FcdTAwM0VcbiAgICBcdTAwM0MvYmxvY2txdW90ZVx1MDAzRVxuICAgIFx1MDAzQ3NjcmlwdCBhc3luYyBzcmM9XCJodHRwczovL2VtYmVkLnJlZGRpdG1lZGlhLmNvbS93aWRnZXRzL3BsYXRmb3JtLmpzXCIgY2hhcnNldD1cIlVURi04XCJcdTAwM0VcdTAwM0Mvc2NyaXB0XHUwMDNFXG4iLCAiYXV0aG9yX25hbWUiOiAiZGVubmlzcmlldmVzIn0="
+}

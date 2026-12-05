@@ -1,0 +1,76 @@
+{
+    "headers": {
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "transfer-encoding": [
+            "chunked"
+        ],
+        "connection": [
+            "keep-alive"
+        ],
+        "status": [
+            "200 OK"
+        ],
+        "access-control-allow-headers": [
+            "Accept, Authorization, Content-Type, Origin"
+        ],
+        "cache-control": [
+            "max-age=0, private, must-revalidate"
+        ],
+        "access-control-allow-origin": [
+            "*"
+        ],
+        "access-control-allow-methods": [
+            "GET, PUT, POST, DELETE"
+        ],
+        "access-control-expose-headers": [
+            "Date"
+        ],
+        "x-ua-compatible": [
+            "IE=Edge,chrome=1"
+        ],
+        "date": [
+            "Sun, 04 Apr 2021 15:22:38 GMT"
+        ],
+        "x-frame-options": [
+            "SAMEORIGIN"
+        ],
+        "strict-transport-security": [
+            "max-age=63072000; includeSubdomains; preload"
+        ],
+        "server": [
+            "am/2"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "etag": [
+            "W/\"cb62c16cfad142cb9b93823269f4d3e2\""
+        ],
+        "vary": [
+            "Accept-Encoding"
+        ],
+        "x-cache": [
+            "Miss from cloudfront"
+        ],
+        "via": [
+            "1.1 c02c12149d44c9deefaab126c94c3d3f.cloudfront.net (CloudFront)"
+        ],
+        "x-amz-cf-pop": [
+            "MAD51-C1"
+        ],
+        "x-amz-cf-id": [
+            "CAbmZ-XusAByNbPCymnI2wmhexjH9OFBPSQc71qJhCPEP4YMvw3LHQ=="
+        ],
+        "Content-Location": [
+            "https://soundcloud.com/oembed?url=https%3A%2F%2Fsoundcloud.com%2Fididthat-1%2Flowe-ct-cape-times-world-cup&format=json"
+        ],
+        "X-Request-Time": [
+            "0.127 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ2ZXJzaW9uIjoxLjAsInR5cGUiOiJyaWNoIiwicHJvdmlkZXJfbmFtZSI6IlNvdW5kQ2xvdWQiLCJwcm92aWRlcl91cmwiOiJodHRwczovL3NvdW5kY2xvdWQuY29tIiwiaGVpZ2h0Ijo0MDAsIndpZHRoIjoiMTAwJSIsInRpdGxlIjoiTE9XRSBDVCBDYXBlIFRpbWVzIC0gV29ybGQgQ3VwIGJ5IElESURUSEFULmNvIiwiZGVzY3JpcHRpb24iOiIiLCJ0aHVtYm5haWxfdXJsIjoiaHR0cHM6Ly9zb3VuZGNsb3VkLmNvbS9pbWFnZXMvZmJfcGxhY2Vob2xkZXIucG5nIiwiaHRtbCI6IjxpZnJhbWUgd2lkdGg9XCIxMDAlXCIgaGVpZ2h0PVwiNDAwXCIgc2Nyb2xsaW5nPVwibm9cIiBmcmFtZWJvcmRlcj1cIm5vXCIgc3JjPVwiaHR0cHM6Ly93LnNvdW5kY2xvdWQuY29tL3BsYXllci8/dmlzdWFsPXRydWUmdXJsPWh0dHBzJTNBJTJGJTJGYXBpLnNvdW5kY2xvdWQuY29tJTJGdHJhY2tzJTJGMTkxOTA0NjI0JnNob3dfYXJ0d29yaz10cnVlXCI+PC9pZnJhbWU+IiwiYXV0aG9yX25hbWUiOiJJRElEVEhBVC5jbyIsImF1dGhvcl91cmwiOiJodHRwczovL3NvdW5kY2xvdWQuY29tL2lkaWR0aGF0LTEifQ=="
+}

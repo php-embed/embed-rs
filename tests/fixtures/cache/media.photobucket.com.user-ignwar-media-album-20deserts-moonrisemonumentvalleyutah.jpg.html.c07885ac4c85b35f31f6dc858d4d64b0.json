@@ -1,0 +1,74 @@
+{
+    "headers": {
+        "date": [
+            "Mon, 10 Jun 2024 15:58:51 GMT",
+            "Sun, 09 Jun 2024 21:22:41 GMT"
+        ],
+        "content-type": [
+            "text/html",
+            "text/html"
+        ],
+        "content-length": [
+            "167"
+        ],
+        "connection": [
+            "keep-alive"
+        ],
+        "location": [
+            "https://media.photobucket.com/user/Ignwar/media/Album%20Deserts/MoonriseMonumentValleyUtah.jpg.html?filters%5Bterm%5D=sunsets&filters%5Bprimary%5D=images"
+        ],
+        "x-cache": [
+            "Redirect from cloudfront",
+            "Error from cloudfront"
+        ],
+        "via": [
+            "1.1 e2d88c5553f8123484e819859cdb47b4.cloudfront.net (CloudFront)",
+            "1.1 7d7f6ad9ddbe88ba19a4a5d586a2bdf8.cloudfront.net (CloudFront)"
+        ],
+        "x-amz-cf-pop": [
+            "MAD53-P1",
+            "MAD53-P1"
+        ],
+        "x-amz-cf-id": [
+            "HHUcdlQU6IX2MQyOZQ8Id3gIZdrGhro7_jvfVISqGSwZvL5AwMKHCQ==",
+            "ECjUakSW9QLfEttIYro1L4u6g4K8h2bqiXLY1KN8n7cIjDYcqt3MoQ=="
+        ],
+        "cache-control": [
+            "no-cache",
+            "no-cache"
+        ],
+        "server": [
+            "Photobucket",
+            "Photobucket"
+        ],
+        "vary": [
+            "Origin  HTTP/2 200",
+            "Accept-Encoding",
+            "Origin"
+        ],
+        "last-modified": [
+            "Wed, 05 Jun 2024 21:21:59 GMT"
+        ],
+        "x-amz-server-side-encryption": [
+            "AES256"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "etag": [
+            "W/\"98956cc63c77370682b4cf4e456c56ad\""
+        ],
+        "age": [
+            "66980"
+        ],
+        "Content-Location": [
+            "https://media.photobucket.com/user/Ignwar/media/Album%20Deserts/MoonriseMonumentValleyUtah.jpg.html?filters%5Bterm%5D=sunsets&filters%5Bprimary%5D=images"
+        ],
+        "X-Request-Time": [
+            "0.639 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iZW4iIHJvbGU9Im1haW4iPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ii8+PGxpbmsgcHJlbG9hZCByZWw9Imljb24iIGhyZWY9Ii9mYXZpY29uLmljbyIvPjxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsaW5pdGlhbC1zY2FsZT0xLG1heGltdW0tc2NhbGU9MSxtaW5pbXVtLXNjYWxlPTEiLz48bWV0YSBuYW1lPSJ0aGVtZS1jb2xvciIgY29udGVudD0iIzAwMDAwMCIvPjxtZXRhIG5hbWU9ImRlc2NyaXB0aW9uIiBjb250ZW50PSJTdG9yZSB5b3VyIHBob3RvcyBhbmQgdmlkZW9zIG9ubGluZSB3aXRoIHNlY3VyZSBzdG9yYWdlIGZyb20gUGhvdG9idWNrZXQuIEF2YWlsYWJsZSBvbiBpT1MsIEFuZHJvaWQgYW5kIGRlc2t0b3AuIFNlY3VyZWx5IGJhY2t1cCB5b3VyIG1lbW9yaWVzIGFuZCBzaWduIHVwIHRvZGF5ISIvPjxsaW5rIHByZWxvYWQgcmVsPSJhcHBsZS10b3VjaC1pY29uIiBocmVmPSIvbG9nbzE5Mi5wbmciLz48bGluayBwcmVsb2FkIHJlbD0ibWFuaWZlc3QiIGhyZWY9Ii9tYW5pZmVzdC5qc29uIi8+PHRpdGxlPlBob3RvIFN0b3JhZ2U8L3RpdGxlPjxsaW5rIHJlbD0icHJlY29ubmVjdCIgaHJlZj0iaHR0cHM6Ly91c2UudHlwZWtpdC5uZXQiIGNyb3Nzb3JpZ2luLz48bGluayByZWw9InByZWxvYWQiIGhyZWY9Imh0dHBzOi8vdXNlLnR5cGVraXQubmV0L2V0aDFheXIuY3NzIiBhcz0ic3R5bGUiLz48bGluayByZWw9InN0eWxlc2hlZXQiIGhyZWY9Imh0dHBzOi8vdXNlLnR5cGVraXQubmV0L2V0aDFheXIuY3NzIiBtZWRpYT0icHJpbnQiIG9ubG9hZD0ndGhpcy5tZWRpYT0iYWxsIicvPjxsaW5rIHJlbD0icHJlbG9hZCIgaHJlZj0iL2ZvbnRzL091dGZpdC1WYXJpYWJsZUZvbnRfd2dodC50dGYiIGFzPSJmb250IiB0eXBlPSJmb250L3R0ZiIgY3Jvc3NvcmlnaW4vPjxzdHlsZT5AZm9udC1mYWNle2ZvbnQtZmFtaWx5Ok91dGZpdDtzcmM6dXJsKCcvZm9udHMvT3V0Zml0LVZhcmlhYmxlRm9udF93Z2h0LnR0ZicpIGZvcm1hdCgndHJ1ZXR5cGUnKTtmb250LXdlaWdodDoxIDkwMDtmb250LXN0eWxlOm5vcm1hbDtmb250LWRpc3BsYXk6J3N3YXAnfTwvc3R5bGU+PHNjcmlwdCB0eXBlPSJ0ZXh0L2phdmFzY3JpcHQiIHNyYz0iaHR0cHM6Ly9hcHBsZWlkLmNkbi1hcHBsZS5jb20vYXBwbGVhdXRoL3N0YXRpYy9qc2FwaS9hcHBsZWlkLzEvZW5fVVMvYXBwbGVpZC5hdXRoLmpzIiBmZXRjaHByaW9yaXR5PSJoaWdoIj48L3NjcmlwdD48c2NyaXB0IHR5cGU9InRleHQvamF2YXNjcmlwdCI+IWZ1bmN0aW9uKG4sZSxyLG8sdCxjLHMsdSl7bi5SYXlndW5PYmplY3Q9dCxuW3RdPW5bdF18fGZ1bmN0aW9uKCl7KG5bdF0ubz1uW3RdLm98fFtdKS5wdXNoKGFyZ3VtZW50cyl9LGM9ZS5jcmVhdGVFbGVtZW50KHIpLHM9ZS5nZXRFbGVtZW50c0J5VGFnTmFtZShyKVswXSxjLmFzeW5jPTEsYy5zcmM9Ii8vY2RuLnJheWd1bi5pby9yYXlndW40anMvcmF5Z3VuLm1pbi5qcyIscy5wYXJlbnROb2RlLmluc2VydEJlZm9yZShjLHMpLHU9bi5vbmVycm9yLG4ub25lcnJvcj1mdW5jdGlvbihlLHIsbyxjLHMpe3UmJnUoZSxyLG8sYyxzKSxzfHwocz1uZXcgRXJyb3IoZSkpLG5bdF0ucT1uW3RdLnF8fFtdLG5bdF0ucS5wdXNoKHtlOnN9KX19KHdpbmRvdyxkb2N1bWVudCwic2NyaXB0IiwwLCJyZzRqcyIpPC9zY3JpcHQ+PHNjcmlwdD4hZnVuY3Rpb24odCxlLG4sYyxpKXt2YXIgbyxhLHMsZCxwO2ZvcigoaT10W2NdPXRbY118fHt9KS5fcT1pLl9xfHxbXSxhPTAscz0obz1bImluaXRpYWxpemUiLCJpZGVudGlmeSIsInVwZGF0ZU9wdGlvbnMiLCJwYWdlTG9hZCIsInRyYWNrIl0pLmxlbmd0aDthPHM7KythKSFmdW5jdGlvbih0KXtpW3RdPWlbdF18fGZ1bmN0aW9uKCl7aS5fcVt0PT09b1swXT8idW5zaGlmdCI6InB1c2giXShbdF0uY29uY2F0KFtdLnNsaWNlLmNhbGwoYXJndW1lbnRzLDApKSl9fShvW2FdKTsoZD1lLmNyZWF0ZUVsZW1lbnQobikpLmFzeW5jPSEwLGQuc3JjPSJodHRwczovL2NvbnRlbnQuZ3VpZGUucGhvdG9idWNrZXQuY29tL2FnZW50L3N0YXRpYy8yNTJjMmY3Ny1iOGMzLTQwMDMtNjcxMi1iZDhlMDJkYTMxNWIvcGVuZG8uanMiLChwPWUuZ2V0RWxlbWVudHNCeVRhZ05hbWUobilbMF0pLnBhcmVudE5vZGUuaW5zZXJ0QmVmb3JlKGQscCl9KHdpbmRvdyxkb2N1bWVudCwic2NyaXB0IiwicGVuZG8iKTwvc2NyaXB0PjxzY3JpcHQgc3JjPSJodHRwczovL3Bob3RvYnVja2V0LmNvbS9ncmVlbi5qcyI+PC9zY3JpcHQ+PHNjcmlwdCBkZWZlcj0iZGVmZXIiIHNyYz0iL3N0YXRpYy9qcy9tYWluLjRkODQ1YzY5LmpzIj48L3NjcmlwdD48bGluayBocmVmPSIvc3RhdGljL2Nzcy9tYWluLjYzNDAwMzVjLmNzcyIgcmVsPSJzdHlsZXNoZWV0Ij48L2hlYWQ+PGJvZHk+PG5vc2NyaXB0PllvdSBuZWVkIHRvIGVuYWJsZSBKYXZhU2NyaXB0IHRvIHJ1biB0aGlzIGFwcC48L25vc2NyaXB0PjxkaXYgaWQ9InJvb3QiPjwvZGl2PjxzY3JpcHQgdHlwZT0idGV4dC9qYXZhc2NyaXB0Ij5yZzRqcygiYXBpS2V5IiwiYVdoNkVqb3BHSDdOek9HaVNvSkw4USIpLHJnNGpzKCJlbmFibGVDcmFzaFJlcG9ydGluZyIsITApLHJnNGpzKCJlbmFibGVQdWxzZSIsITEpPC9zY3JpcHQ+PC9ib2R5PjwvaHRtbD4="
+}

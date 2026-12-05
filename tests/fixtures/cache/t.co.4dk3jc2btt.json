@@ -1,0 +1,52 @@
+{
+    "headers": {
+        "cache-control": [
+            "private,max-age=300"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "content-length": [
+            "177"
+        ],
+        "content-type": [
+            "text/html; charset=utf-8"
+        ],
+        "date": [
+            "Sun, 04 Apr 2021 15:22:00 GMT"
+        ],
+        "expires": [
+            "Sun, 04 Apr 2021 15:26:59 GMT"
+        ],
+        "server": [
+            "tsa_f"
+        ],
+        "set-cookie": [
+            "muc=43ad3941-dd44-41d0-86a0-db40d36da4db; Max-Age=63072000; Expires=Tue, 04 Apr 2023 15:21:59 GMT; Domain=t.co; Secure; SameSite=None"
+        ],
+        "strict-transport-security": [
+            "max-age=0"
+        ],
+        "vary": [
+            "Origin"
+        ],
+        "x-connection-hash": [
+            "3df298a187eae57ac3788beb08f622e3"
+        ],
+        "x-response-time": [
+            "111"
+        ],
+        "x-xss-protection": [
+            "0"
+        ],
+        "Content-Location": [
+            "https://t.co/4DK3Jc2BTt"
+        ],
+        "X-Request-Time": [
+            "0.336 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "PGhlYWQ+PG5vc2NyaXB0PjxNRVRBIGh0dHAtZXF1aXY9InJlZnJlc2giIGNvbnRlbnQ9IjA7VVJMPWh0dHBzOi8vYnVmZi5seS8ydVNPSERzIj48L25vc2NyaXB0Pjx0aXRsZT5odHRwczovL2J1ZmYubHkvMnVTT0hEczwvdGl0bGU+PC9oZWFkPjxzY3JpcHQ+d2luZG93Lm9wZW5lciA9IG51bGw7IGxvY2F0aW9uLnJlcGxhY2UoImh0dHBzOlwvXC9idWZmLmx5XC8ydVNPSERzIik8L3NjcmlwdD4="
+}

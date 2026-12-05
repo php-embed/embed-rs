@@ -1,0 +1,58 @@
+{
+    "headers": {
+        "date": [
+            "Sun, 04 Apr 2021 15:22:28 GMT"
+        ],
+        "content-type": [
+            "application/json"
+        ],
+        "set-cookie": [
+            "__cfduid=d85e8abe03b08352a2608c98d6a8a9a8b1617549747; expires=Tue, 04-May-21 15:22:27 GMT; path=/; domain=.amcharts.com; HttpOnly; SameSite=Lax"
+        ],
+        "x-powered-by": [
+            "PHP/5.5.38"
+        ],
+        "access-control-allow-origin": [
+            "*"
+        ],
+        "vary": [
+            "Accept-Encoding"
+        ],
+        "x-turbo-charged-by": [
+            "LiteSpeed"
+        ],
+        "cf-cache-status": [
+            "DYNAMIC"
+        ],
+        "cf-request-id": [
+            "093f137eeb0000d66da59fb000000001"
+        ],
+        "expect-ct": [
+            "max-age=604800, report-uri=\"https://report-uri.cloudflare.com/cdn-cgi/beacon/expect-ct\""
+        ],
+        "report-to": [
+            "{\"max_age\":604800,\"endpoints\":[{\"url\":\"https:\\/\\/a.nel.cloudflare.com\\/report?s=g2SMA9QypQzl0%2BsQvkGP5EmtgDuXckFofimMboo%2FlnU4jI8GJhZpLNwXNGOCZguavu8Gx0KyGQL6vRIAPz1l%2Bi0uVRO%2FWI5SgvRih9tQStmPFw%3D%3D\"}],\"group\":\"cf-nel\"}"
+        ],
+        "nel": [
+            "{\"report_to\":\"cf-nel\",\"max_age\":604800}"
+        ],
+        "server": [
+            "cloudflare"
+        ],
+        "cf-ray": [
+            "63ab8844a810d66d-MAD"
+        ],
+        "content-encoding": [
+            "br"
+        ],
+        "Content-Location": [
+            "https://live.amcharts.com/oembed/?url=%2F%2Flive.amcharts.com%2FczNjJ%2F&format=json"
+        ],
+        "X-Request-Time": [
+            "0.480 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ0eXBlIjoicmljaCIsImh0bWwiOiI8aWZyYW1lIHdpZHRoPVwiNjAwXCIgaGVpZ2h0PVwiNDAwXCIgc3JjPVwiXC9cL2xpdmUuYW1jaGFydHMuY29tXC9jek5qSlwvZW1iZWRcL1wiIGZyYW1lYm9yZGVyPVwiMFwiID48XC9pZnJhbWU+Iiwid2lkdGgiOjYwMCwiaGVpZ2h0Ijo0MDAsInRpdGxlIjoiV29ybGQgQ3VwIEhpc3RvcnkiLCJhdXRob3JfbmFtZSI6IiIsImF1dGhvcl91cmwiOiJcL1wvbGl2ZS5hbWNoYXJ0cy5jb21cL2N6TmpKXC8iLCJjYW5vbmljYWwiOiJcL1wvbGl2ZS5hbWNoYXJ0cy5jb21cL2N6TmpKXC8iLCJkZXNjcmlwdGlvbiI6IkxldFxcJ3Mgc2VlIGhvdyB0aGUgaGlzdG9yeSBvZiB0aGUgd2lubmVyIG9mIDIwMTQgV29ybGQgQ3VwIC0gR2VybWFueSAtIGNvbXBhcmVzIHRvIHRoZSB0d28gcnVubmVycy11cDogQXJnZW50aW5hIGFuZCBUaGUgTmV0aGVybGFuZHMuIiwicHJvdmlkZXJfbmFtZSI6ImFtQ2hhcnRzIiwicHJvdmlkZXJfdXJsIjoiaHR0cDpcL1wvd3d3LmFtY2hhcnRzLmNvbVwvIiwidGh1bWJuYWlsX3VybCI6Imh0dHA6XC9cL2dlbmVyYXRlZC5hbWNoYXJ0cy5jb21cL2N6XC9jek5qSi1mdWxsLnBuZyIsInRodW1ibmFpbF93aWR0aCI6NDA0LCJ0aHVtYm5haWxfaGVpZ2h0IjozMDB9"
+}

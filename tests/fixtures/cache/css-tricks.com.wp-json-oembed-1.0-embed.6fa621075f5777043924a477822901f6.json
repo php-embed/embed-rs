@@ -1,0 +1,124 @@
+{
+    "headers": {
+        "date": [
+            "Sun, 04 Apr 2021 15:20:02 GMT"
+        ],
+        "content-type": [
+            "application/json; charset=UTF-8"
+        ],
+        "set-cookie": [
+            "__cfduid=dab9d4d918c5dea242d69a2a45f89476c1617549602; expires=Tue, 04-May-21 15:20:02 GMT; path=/; domain=.css-tricks.com; HttpOnly; SameSite=Lax; Secure"
+        ],
+        "cf-ray": [
+            "63ab84b688ac0026-LHR"
+        ],
+        "allow": [
+            "GET"
+        ],
+        "link": [
+            "<https://css-tricks.com/wp-json/>; rel=\"https://api.w.org/\""
+        ],
+        "strict-transport-security": [
+            "max-age=31536000; includeSubDomains; preload"
+        ],
+        "vary": [
+            "Accept-Encoding, Origin, Authorization"
+        ],
+        "cf-cache-status": [
+            "BYPASS"
+        ],
+        "access-control-allow-headers": [
+            "Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type"
+        ],
+        "access-control-expose-headers": [
+            "X-WP-Total, X-WP-TotalPages, Link"
+        ],
+        "cf-apo-via": [
+            "origin,qs"
+        ],
+        "cf-edge-cache": [
+            "cache,platform=wordpress"
+        ],
+        "cf-request-id": [
+            "093f11461b00000026cd826000000001"
+        ],
+        "expect-ct": [
+            "max-age=604800, report-uri=\"https://report-uri.cloudflare.com/cdn-cgi/beacon/expect-ct\""
+        ],
+        "fastly-restarts": [
+            "1"
+        ],
+        "referrer-policy": [
+            "no-referrer-when-downgrade"
+        ],
+        "x-cache": [
+            "MISS"
+        ],
+        "x-cache-hits": [
+            "0"
+        ],
+        "x-cacheable": [
+            "YES"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "x-fw-dynamic": [
+            "TRUE"
+        ],
+        "x-fw-hash": [
+            "lwxgywlq8s"
+        ],
+        "x-fw-serve": [
+            "TRUE"
+        ],
+        "x-fw-server": [
+            "Flywheel/5.1.0"
+        ],
+        "x-fw-static": [
+            "YES"
+        ],
+        "x-fw-type": [
+            "VISIT"
+        ],
+        "x-fw-version": [
+            "5.0.0"
+        ],
+        "x-robots-tag": [
+            "noindex"
+        ],
+        "x-served-by": [
+            "cache-lcy19260-LCY"
+        ],
+        "x-timer": [
+            "S1617549602.363610,VS0,VE493"
+        ],
+        "x-xss-protection": [
+            "1"
+        ],
+        "report-to": [
+            "{\"group\":\"cf-nel\",\"endpoints\":[{\"url\":\"https:\\/\\/a.nel.cloudflare.com\\/report?s=HwxScNeMtOe4xcnoQG1wR9DNPJsS1iT%2BzuuWwSmK8BjImMTBUHYnvjfS2fHuXhcE41%2FpAN1cRb0kPuq9ElltddQxg8j7vCksKWfVtsRWKQ%3D%3D\"}],\"max_age\":604800}"
+        ],
+        "nel": [
+            "{\"report_to\":\"cf-nel\",\"max_age\":604800}"
+        ],
+        "server": [
+            "cloudflare"
+        ],
+        "content-encoding": [
+            "br"
+        ],
+        "alt-svc": [
+            "h3-27=\":443\"; ma=86400, h3-28=\":443\"; ma=86400, h3-29=\":443\"; ma=86400"
+        ],
+        "Content-Location": [
+            "https://css-tricks.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcss-tricks.com%2Fcss-scrollbar-with-progress-meter%2F"
+        ],
+        "X-Request-Time": [
+            "2.121 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ2ZXJzaW9uIjoiMS4wIiwicHJvdmlkZXJfbmFtZSI6IkNTUy1Ucmlja3MiLCJwcm92aWRlcl91cmwiOiJodHRwczpcL1wvY3NzLXRyaWNrcy5jb20iLCJhdXRob3JfbmFtZSI6IkNocmlzIENveWllciIsImF1dGhvcl91cmwiOiJodHRwczpcL1wvY3NzLXRyaWNrcy5jb21cL2F1dGhvclwvY2hyaXNjb3lpZXJcLyIsInRpdGxlIjoiQ1NTIFNjcm9sbGJhciBXaXRoIFByb2dyZXNzIE1ldGVyIHwgQ1NTLVRyaWNrcyIsInR5cGUiOiJyaWNoIiwid2lkdGgiOjYwMCwiaGVpZ2h0IjozMzgsImh0bWwiOiI8YmxvY2txdW90ZSBjbGFzcz1cIndwLWVtYmVkZGVkLWNvbnRlbnRcIj48YSBocmVmPVwiaHR0cHM6XC9cL2Nzcy10cmlja3MuY29tXC9jc3Mtc2Nyb2xsYmFyLXdpdGgtcHJvZ3Jlc3MtbWV0ZXJcL1wiPkNTUyBTY3JvbGxiYXIgV2l0aCBQcm9ncmVzcyBNZXRlcjxcL2E+PFwvYmxvY2txdW90ZT5cbjxzY3JpcHQgdHlwZT0ndGV4dFwvamF2YXNjcmlwdCc+XG48IS0tXC9cLy0tPjwhW0NEQVRBW1wvXC8+PCEtLVxuXHRcdFwvKiEgVGhpcyBmaWxlIGlzIGF1dG8tZ2VuZXJhdGVkICpcL1xuXHRcdCFmdW5jdGlvbihjLGQpe1widXNlIHN0cmljdFwiO3ZhciBlPSExLG49ITE7aWYoZC5xdWVyeVNlbGVjdG9yKWlmKGMuYWRkRXZlbnRMaXN0ZW5lcillPSEwO2lmKGMud3A9Yy53cHx8e30sIWMud3AucmVjZWl2ZUVtYmVkTWVzc2FnZSlpZihjLndwLnJlY2VpdmVFbWJlZE1lc3NhZ2U9ZnVuY3Rpb24oZSl7dmFyIHQ9ZS5kYXRhO2lmKHQpaWYodC5zZWNyZXR8fHQubWVzc2FnZXx8dC52YWx1ZSlpZighXC9bXmEtekEtWjAtOV1cLy50ZXN0KHQuc2VjcmV0KSl7Zm9yKHZhciByLGEsaSxzPWQucXVlcnlTZWxlY3RvckFsbCgnaWZyYW1lW2RhdGEtc2VjcmV0PVwiJyt0LnNlY3JldCsnXCJdJyksbj1kLnF1ZXJ5U2VsZWN0b3JBbGwoJ2Jsb2NrcXVvdGVbZGF0YS1zZWNyZXQ9XCInK3Quc2VjcmV0KydcIl0nKSxvPTA7bzxuLmxlbmd0aDtvKyspbltvXS5zdHlsZS5kaXNwbGF5PVwibm9uZVwiO2ZvcihvPTA7bzxzLmxlbmd0aDtvKyspaWYocj1zW29dLGUuc291cmNlPT09ci5jb250ZW50V2luZG93KXtpZihyLnJlbW92ZUF0dHJpYnV0ZShcInN0eWxlXCIpLFwiaGVpZ2h0XCI9PT10Lm1lc3NhZ2Upe2lmKDFlMzwoaT1wYXJzZUludCh0LnZhbHVlLDEwKSkpaT0xZTM7ZWxzZSBpZih+fmk8MjAwKWk9MjAwO3IuaGVpZ2h0PWl9aWYoXCJsaW5rXCI9PT10Lm1lc3NhZ2UpaWYoYT1kLmNyZWF0ZUVsZW1lbnQoXCJhXCIpLGk9ZC5jcmVhdGVFbGVtZW50KFwiYVwiKSxhLmhyZWY9ci5nZXRBdHRyaWJ1dGUoXCJzcmNcIiksaS5ocmVmPXQudmFsdWUsaS5ob3N0PT09YS5ob3N0KWlmKGQuYWN0aXZlRWxlbWVudD09PXIpYy50b3AubG9jYXRpb24uaHJlZj10LnZhbHVlfX19LGUpYy5hZGRFdmVudExpc3RlbmVyKFwibWVzc2FnZVwiLGMud3AucmVjZWl2ZUVtYmVkTWVzc2FnZSwhMSksZC5hZGRFdmVudExpc3RlbmVyKFwiRE9NQ29udGVudExvYWRlZFwiLHQsITEpLGMuYWRkRXZlbnRMaXN0ZW5lcihcImxvYWRcIix0LCExKTtmdW5jdGlvbiB0KCl7aWYoIW4pe249ITA7Zm9yKHZhciBlLHQscj0tMSE9PW5hdmlnYXRvci5hcHBWZXJzaW9uLmluZGV4T2YoXCJNU0lFIDEwXCIpLGE9ISFuYXZpZ2F0b3IudXNlckFnZW50Lm1hdGNoKFwvVHJpZGVudC4qcnY6MTFcXC5cLyksaT1kLnF1ZXJ5U2VsZWN0b3JBbGwoXCJpZnJhbWUud3AtZW1iZWRkZWQtY29udGVudFwiKSxzPTA7czxpLmxlbmd0aDtzKyspe2lmKCEoZT1pW3NdKS5nZXRBdHRyaWJ1dGUoXCJkYXRhLXNlY3JldFwiKSl0PU1hdGgucmFuZG9tKCkudG9TdHJpbmcoMzYpLnN1YnN0cigyLDEwKSxlLnNyYys9XCIjP3NlY3JldD1cIit0LGUuc2V0QXR0cmlidXRlKFwiZGF0YS1zZWNyZXRcIix0KTtpZihyfHxhKSh0PWUuY2xvbmVOb2RlKCEwKSkucmVtb3ZlQXR0cmlidXRlKFwic2VjdXJpdHlcIiksZS5wYXJlbnROb2RlLnJlcGxhY2VDaGlsZCh0LGUpfX19fSh3aW5kb3csZG9jdW1lbnQpO1xuXC9cLy0tPjwhXV0+XG48XC9zY3JpcHQ+PGlmcmFtZSBzYW5kYm94PVwiYWxsb3ctc2NyaXB0c1wiIHNlY3VyaXR5PVwicmVzdHJpY3RlZFwiIHNyYz1cImh0dHBzOlwvXC9jc3MtdHJpY2tzLmNvbVwvY3NzLXNjcm9sbGJhci13aXRoLXByb2dyZXNzLW1ldGVyXC9lbWJlZFwvXCIgd2lkdGg9XCI2MDBcIiBoZWlnaHQ9XCIzMzhcIiB0aXRsZT1cIiYjODIyMDtDU1MgU2Nyb2xsYmFyIFdpdGggUHJvZ3Jlc3MgTWV0ZXImIzgyMjE7ICYjODIxMjsgQ1NTLVRyaWNrc1wiIGZyYW1lYm9yZGVyPVwiMFwiIG1hcmdpbndpZHRoPVwiMFwiIG1hcmdpbmhlaWdodD1cIjBcIiBzY3JvbGxpbmc9XCJub1wiIGNsYXNzPVwid3AtZW1iZWRkZWQtY29udGVudFwiPjxcL2lmcmFtZT4iLCJ0aHVtYm5haWxfdXJsIjoiaHR0cHM6XC9cL2Nzcy10cmlja3MuY29tXC93cC1jb250ZW50XC91cGxvYWRzXC8yMDIwXC8wNFwvc2Nyb2xsYmFyLXByb2dyZXNzLnBuZyIsInRodW1ibmFpbF93aWR0aCI6MTIwMCwidGh1bWJuYWlsX2hlaWdodCI6NjAwLCJkZXNjcmlwdGlvbiI6IlNjcm9sbGJhcnMgYXJlIG5hdHVyYWwgcHJvZ3Jlc3MgbWV0ZXJzLiBIb3cgZmFyIHRoZSBzY3JvbGxiYXIgaXMgZG93biBvciBhY3Jvc3MgaXMgaG93IG11Y2ggcHJvZ3Jlc3MgaGFzIGJlZW4gbWFkZSBzY3JvbGxpbmcgdGhyb3VnaCB0aGF0IGVsZW1lbnQgKG9mdGVuIn0="
+}

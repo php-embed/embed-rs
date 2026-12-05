@@ -1,0 +1,70 @@
+{
+    "headers": {
+        "date": [
+            "Mon, 10 Jun 2024 15:59:20 GMT"
+        ],
+        "server": [
+            "mw-api-ext.eqiad.main-58fb894d6b-9gjtq"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "x-frame-options": [
+            "DENY"
+        ],
+        "content-disposition": [
+            "inline; filename=api-result.json"
+        ],
+        "vary": [
+            "Accept-Encoding,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization"
+        ],
+        "cache-control": [
+            "private, must-revalidate, max-age=0"
+        ],
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "age": [
+            "0"
+        ],
+        "x-cache": [
+            "cp6012 miss, cp6016 pass"
+        ],
+        "x-cache-status": [
+            "pass"
+        ],
+        "server-timing": [
+            "cache;desc=\"pass\", host;desc=\"cp6016\""
+        ],
+        "strict-transport-security": [
+            "max-age=106384710; includeSubDomains; preload"
+        ],
+        "report-to": [
+            "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }"
+        ],
+        "nel": [
+            "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}"
+        ],
+        "x-client-ip": [
+            "89.141.175.178"
+        ],
+        "set-cookie": [
+            "NetworkProbeLimit=0.001;Path=/;Secure;SameSite=Lax;Max-Age=3600"
+        ],
+        "accept-ranges": [
+            "bytes"
+        ],
+        "Content-Location": [
+            "https://en.wikipedia.org/w/api.php?action=query&format=json&continue=&titles=Albert_Einstein&prop=extracts&exchars=1000"
+        ],
+        "X-Request-Time": [
+            "0.282 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJiYXRjaGNvbXBsZXRlIjoiIiwid2FybmluZ3MiOnsiZXh0cmFjdHMiOnsiKiI6IkhUTUwgbWF5IGJlIG1hbGZvcm1lZCBhbmQvb3IgdW5iYWxhbmNlZCBhbmQgbWF5IG9taXQgaW5saW5lIGltYWdlcy4gVXNlIGF0IHlvdXIgb3duIHJpc2suIEtub3duIHByb2JsZW1zIGFyZSBsaXN0ZWQgYXQgaHR0cHM6Ly93d3cubWVkaWF3aWtpLm9yZy93aWtpL1NwZWNpYWw6TXlMYW5ndWFnZS9FeHRlbnNpb246VGV4dEV4dHJhY3RzI0NhdmVhdHMuIn19LCJxdWVyeSI6eyJub3JtYWxpemVkIjpbeyJmcm9tIjoiQWxiZXJ0X0VpbnN0ZWluIiwidG8iOiJBbGJlcnQgRWluc3RlaW4ifV0sInBhZ2VzIjp7IjczNiI6eyJwYWdlaWQiOjczNiwibnMiOjAsInRpdGxlIjoiQWxiZXJ0IEVpbnN0ZWluIiwiZXh0cmFjdCI6IjxwIGNsYXNzPVwibXctZW1wdHktZWx0XCI+XG5cblxuXG48L3A+XG5cbjxwPjxiPkFsYmVydCBFaW5zdGVpbjwvYj4gKDxzcGFuPjwvc3Bhbj4gPGkgdGl0bGU9XCJFbmdsaXNoIHByb251bmNpYXRpb24gcmVzcGVsbGluZ1wiPjxzcGFuPkVZRU48L3NwYW4+LXN0eW5lPC9pPjsgPHNwYW4+R2VybWFuOjwvc3Bhbj4gPHNwYW4gbGFuZz1cImRlLUxhdG4tZm9uaXBhXCI+W1x1MDJjOGFsYlx1MDI1Ylx1MDI1MHQ8c3Bhbj4gPC9zcGFuPlx1MDJjOFx1MDI5NGFcdTAyNmFuXHUwMjgzdGFcdTAyNmFuXTwvc3Bhbj4gOyAxNCBNYXJjaCAxODc5IFx1MjAxMyAxOCBBcHJpbCAxOTU1KSB3YXMgYSBHZXJtYW4tYm9ybiB0aGVvcmV0aWNhbCBwaHlzaWNpc3Qgd2hvIGlzIHdpZGVseSBoZWxkIHRvIGJlIG9uZSBvZiB0aGUgZ3JlYXRlc3QgYW5kIG1vc3QgaW5mbHVlbnRpYWwgc2NpZW50aXN0cyBvZiBhbGwgdGltZS4gQmVzdCBrbm93biBmb3IgZGV2ZWxvcGluZyB0aGUgdGhlb3J5IG9mIHJlbGF0aXZpdHksIEVpbnN0ZWluIGFsc28gbWFkZSBpbXBvcnRhbnQgY29udHJpYnV0aW9ucyB0byBxdWFudHVtIG1lY2hhbmljcywgYW5kIHdhcyB0aHVzIGEgY2VudHJhbCBmaWd1cmUgaW4gdGhlIHJldm9sdXRpb25hcnkgcmVzaGFwaW5nIG9mIHRoZSBzY2llbnRpZmljIHVuZGVyc3RhbmRpbmcgb2YgbmF0dXJlIHRoYXQgbW9kZXJuIHBoeXNpY3MgYWNjb21wbGlzaGVkIGluIHRoZSBmaXJzdCBkZWNhZGVzIG9mIHRoZSB0d2VudGlldGggY2VudHVyeS4gSGlzIG1hc3NcdTIwMTNlbmVyZ3kgZXF1aXZhbGVuY2UgZm9ybXVsYSA8c3Bhbj48aT5FPC9pPiA9IDxpPm1jPC9pPjxzdXA+Mjwvc3VwPjwvc3Bhbj4sIHdoaWNoIGFyaXNlcyBmcm9tIHJlbGF0aXZpdHkgdGhlb3J5LCBoYXMgYmVlbiBjYWxsZWQgXCJ0aGUgd29ybGQncyBtb3N0IGZhbW91cyBlcXVhdGlvblwiLiBIZSByZWNlaXZlZCB0aGUgMTkyMSBOb2JlbCBQcml6ZSBpbiBQaHlzaWNzIFwiZm9yIGhpcyBzZXJ2aWNlcyB0byB0aGVvcmV0aWNhbCBwaHlzaWNzLCBhbmQgZXNwZWNpYWxseSBmb3IgaGlzIGRpc2NvdmVyeSBvZiB0aGUgbGF3PC9wPi4uLiJ9fX19"
+}

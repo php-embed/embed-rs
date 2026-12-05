@@ -1,0 +1,85 @@
+{
+    "headers": {
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "status": [
+            "200 OK"
+        ],
+        "cache-control": [
+            "max-age=0, private, must-revalidate"
+        ],
+        "access-control-allow-origin": [
+            "*"
+        ],
+        "referrer-policy": [
+            "strict-origin-when-cross-origin"
+        ],
+        "access-control-expose-headers": [
+            "Date"
+        ],
+        "x-permitted-cross-domain-policies": [
+            "none"
+        ],
+        "x-xss-protection": [
+            "1; mode=block"
+        ],
+        "x-request-id": [
+            "666722DC25F002FD52C40"
+        ],
+        "access-control-allow-headers": [
+            "Accept, Authorization, Content-Type, Origin"
+        ],
+        "access-control-allow-methods": [
+            "GET, PUT, POST, DELETE"
+        ],
+        "x-download-options": [
+            "noopen"
+        ],
+        "etag": [
+            "W/\"e3785445fa9a03b1bc8c344377534a37\""
+        ],
+        "x-frame-options": [
+            "SAMEORIGIN, SAMEORIGIN"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "date": [
+            "Mon, 10 Jun 2024 15:59:25 GMT"
+        ],
+        "strict-transport-security": [
+            "max-age=63072000; includeSubdomains; preload"
+        ],
+        "server": [
+            "am/2"
+        ],
+        "vary": [
+            "Accept-Encoding"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "x-cache": [
+            "Miss from cloudfront"
+        ],
+        "via": [
+            "1.1 6c26d69c095f5a0598b0200e04f7026a.cloudfront.net (CloudFront)"
+        ],
+        "x-amz-cf-pop": [
+            "MAD56-P3"
+        ],
+        "x-amz-cf-id": [
+            "F9NtmwxNuWdoXjMALkCEftxjl5VFCP89d0VP0FjtPBZGvISzrFiULg=="
+        ],
+        "Content-Location": [
+            "https://soundcloud.com/oembed?url=https%3A%2F%2Fsoundcloud.com%2Fzedsdead%2Fzeds-dead-twin-shadow-lost-you-feat-dangelo-lacy&format=json"
+        ],
+        "X-Request-Time": [
+            "0.116 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ2ZXJzaW9uIjoxLjAsInR5cGUiOiJyaWNoIiwicHJvdmlkZXJfbmFtZSI6IlNvdW5kQ2xvdWQiLCJwcm92aWRlcl91cmwiOiJodHRwczovL3NvdW5kY2xvdWQuY29tIiwiaGVpZ2h0Ijo0MDAsIndpZHRoIjoiMTAwJSIsInRpdGxlIjoiWmVkcyBEZWFkIGZlYXQuIFR3aW4gU2hhZG93ICYgRCdBbmdlbG8gTGFjeSAtIExvc3QgWW91IGJ5IFplZHMgRGVhZCIsImRlc2NyaXB0aW9uIjoiTVVTSUMgVklERU8gOiBodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PVZKbTdJUHJCbUxZXHJcblxyXG5aZWRzIERlYWRcclxud3d3LmZhY2Vib29rLmNvbS96ZWRzZGVhZFxyXG53d3cudHdpdHRlci5jb20vd2hvc3plZFxyXG53d3cuaW5zdGFncmFtLmNvbS96ZWRzZGVhZG9mZmljaWFsXHJcblxyXG5Ud2luIFNoYWRvd1xyXG53d3cuZmFjZWJvb2suY29tL3R3bnNoZHdcclxud3d3LnR3aXR0ZXIuY29tL3R3aW5zaGFkb3dcclxud3d3Lmluc3RhZ3JhbS5jb20vdGhldHdpbnNoYWRvd1xyXG5cclxuIiwidGh1bWJuYWlsX3VybCI6Imh0dHBzOi8vaTEuc25kY2RuLmNvbS9hcnR3b3Jrcy1mZGNLVGtOU2VBNUotMC10NTAweDUwMC5qcGciLCJodG1sIjoiPGlmcmFtZSB3aWR0aD1cIjEwMCVcIiBoZWlnaHQ9XCI0MDBcIiBzY3JvbGxpbmc9XCJub1wiIGZyYW1lYm9yZGVyPVwibm9cIiBzcmM9XCJodHRwczovL3cuc291bmRjbG91ZC5jb20vcGxheWVyLz92aXN1YWw9dHJ1ZSZ1cmw9aHR0cHMlM0ElMkYlMkZhcGkuc291bmRjbG91ZC5jb20lMkZ0cmFja3MlMkYxNTA3NDU5MzImc2hvd19hcnR3b3JrPXRydWVcIj48L2lmcmFtZT4iLCJhdXRob3JfbmFtZSI6IlplZHMgRGVhZCIsImF1dGhvcl91cmwiOiJodHRwczovL3NvdW5kY2xvdWQuY29tL3plZHNkZWFkIn0="
+}

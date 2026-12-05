@@ -1,0 +1,58 @@
+{
+    "headers": {
+        "date": [
+            "Mon, 10 Jun 2024 15:58:48 GMT"
+        ],
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "server": [
+            "nginx"
+        ],
+        "vary": [
+            "Accept-Encoding"
+        ],
+        "x-dns-prefetch-control": [
+            "off"
+        ],
+        "strict-transport-security": [
+            "max-age=31536000; includeSubDomains; preload"
+        ],
+        "x-download-options": [
+            "noopen"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "referrer-policy": [
+            "no-referrer"
+        ],
+        "x-xss-protection": [
+            "1; mode=block"
+        ],
+        "x-frame-options": [
+            "SAMEORIGIN"
+        ],
+        "etag": [
+            "W/\"3ea-w0hv6K7MtO0BQ8VOp+dPNN3LXI0\""
+        ],
+        "set-cookie": [
+            "ig_session=s%3A3_ukJEHCDdrkbwTN0Pn4oRLG_NwKLQdN.KKvCfnVCxy5Y03qQ94Ak0Te2Htp9H47HuD6kE%2F2TqoA; Domain=.infogram.com; Path=/; HttpOnly; Secure"
+        ],
+        "access-control-allow-origin": [
+            "*"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "Content-Location": [
+            "https://infogram.com/oembed/?url=https%3A%2F%2Finfogram.com%2Ffrost-bank-advisors-online-graphic-1g8e205xdj03pod"
+        ],
+        "X-Request-Time": [
+            "0.249 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ2ZXJzaW9uIjoiMS4wIiwidHlwZSI6InJpY2giLCJwcm92aWRlcl91cmwiOiJodHRwczovL2luZm9ncmFtLmNvbS8iLCJwcm92aWRlcl9uYW1lIjoiSW5mb2dyYW0iLCJkZXNjcmlwdGlvbiI6IiIsInRpdGxlIjoiRnJvc3QgQmFuayBBZHZpc29ycyAob25saW5lIGdyYXBoaWMpIiwidGh1bWJuYWlsX3VybCI6Imh0dHBzOi8vaW5mb2dyYW0tdGh1bWJzLTEwMjQuczMtZXUtd2VzdC0xLmFtYXpvbmF3cy5jb20vNGUzMWE2NDktMzlhZi00YmZkLWE2YTktMzg0ZTcyN2UzNmUyLmpwZyIsInVyaSI6Imh0dHBzOi8vaW5mb2dyYW0uY29tL2Zyb3N0LWJhbmstYWR2aXNvcnMtb25saW5lLWdyYXBoaWMtMWc4ZTIwNXhkajAzcG9kIiwiaHRtbCI6IjxkaXYgY2xhc3M9XCJpbmZvZ3JhbS1lbWJlZFwiIGRhdGEtaWQ9XCI3NzQzYzM2YS1mM2NhLTQ0NjUtOWE4MC1hOGFiYmQ1ZDhkYzRcIiBkYXRhLXR5cGU9XCJpbnRlcmFjdGl2ZVwiIGRhdGEtdGl0bGU9XCJGcm9zdCBCYW5rIEFkdmlzb3JzIChvbmxpbmUgZ3JhcGhpYylcIj48L2Rpdj48c2NyaXB0PiFmdW5jdGlvbihlLG4saSxzKXt2YXIgZD1cIkluZm9ncmFtRW1iZWRzXCI7dmFyIG89ZS5nZXRFbGVtZW50c0J5VGFnTmFtZShuKVswXTtpZih3aW5kb3dbZF0mJndpbmRvd1tkXS5pbml0aWFsaXplZCl3aW5kb3dbZF0ucHJvY2VzcyYmd2luZG93W2RdLnByb2Nlc3MoKTtlbHNlIGlmKCFlLmdldEVsZW1lbnRCeUlkKGkpKXt2YXIgcj1lLmNyZWF0ZUVsZW1lbnQobik7ci5hc3luYz0xLHIuaWQ9aSxyLnNyYz1zLG8ucGFyZW50Tm9kZS5pbnNlcnRCZWZvcmUocixvKX19KGRvY3VtZW50LFwic2NyaXB0XCIsXCJpbmZvZ3JhbS1hc3luY1wiLFwiaHR0cHM6Ly9lLmluZm9ncmFtLmNvbS9qcy9kaXN0L2VtYmVkLWxvYWRlci1taW4uanNcIik7PC9zY3JpcHQ+Iiwid2lkdGgiOjU1MCwiaGVpZ2h0Ijo2MDAsImF1dGhvcl91cmwiOiJodHRwczovL2luZm9ncmFtLmNvbS9hcmNoaXZlZiIsImF1dGhvcl9uYW1lIjoiQXJjaGl2ZSJ9"
+}

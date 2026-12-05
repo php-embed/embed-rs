@@ -1,0 +1,111 @@
+{
+    "headers": {
+        "connection": [
+            "close"
+        ],
+        "content-length": [
+            "0"
+        ],
+        "server": [
+            "Varnish",
+            "envoy"
+        ],
+        "retry-after": [
+            "0"
+        ],
+        "location": [
+            "https://www.scribd.com/services/oembed/?url=http%3A%2F%2Fwww.scribd.com%2Fdoc%2F110799637%2FSynthesis-of-Knowledge-Effects-of-Fire-and-Thinning-Treatments-on-Understory-Vegetation-in-Dry-U-S-Forests&format=json"
+        ],
+        "accept-ranges": [
+            "bytes",
+            "bytes"
+        ],
+        "date": [
+            "Mon, 10 Jun 2024 15:58:56 GMT",
+            "Mon, 10 Jun 2024 15:58:56 GMT"
+        ],
+        "via": [
+            "1.1 varnish",
+            "1.1 varnish"
+        ],
+        "x-served-by": [
+            "cache-mad2200119-MAD",
+            "cache-mad2200092-MAD"
+        ],
+        "x-cache": [
+            "HIT",
+            "MISS"
+        ],
+        "x-cache-hits": [
+            "0",
+            "0"
+        ],
+        "vary": [
+            "HTTP/2 200",
+            "X-Language-Locale,Accept-Encoding"
+        ],
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "cache-control": [
+            "private, no-store"
+        ],
+        "content-encoding": [
+            "br"
+        ],
+        "content-security-policy": [
+            "frame-ancestors 'self'"
+        ],
+        "etag": [
+            "W/\"a8fc2c006231501d07800a423842601b\""
+        ],
+        "referrer-policy": [
+            "strict-origin-when-cross-origin"
+        ],
+        "status": [
+            "200 OK"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "x-download-options": [
+            "noopen"
+        ],
+        "x-envoy-upstream-service-time": [
+            "27"
+        ],
+        "x-frame-options": [
+            "SAMEORIGIN"
+        ],
+        "x-permitted-cross-domain-policies": [
+            "none"
+        ],
+        "x-request-id": [
+            "1959c392d2e78b23e08423f879b12053264063026d03967cab2baa188b263d04"
+        ],
+        "x-runtime": [
+            "0.025856"
+        ],
+        "x-xss-protection": [
+            "1; mode=block"
+        ],
+        "x-timer": [
+            "S1718035137.559602,VS0,VE128"
+        ],
+        "strict-transport-security": [
+            "max-age=63072000; includeSubDomains"
+        ],
+        "alt-svc": [
+            "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400"
+        ],
+        "Content-Location": [
+            "https://www.scribd.com/services/oembed/?url=http%3A%2F%2Fwww.scribd.com%2Fdoc%2F110799637%2FSynthesis-of-Knowledge-Effects-of-Fire-and-Thinning-Treatments-on-Understory-Vegetation-in-Dry-U-S-Forests&format=json"
+        ],
+        "X-Request-Time": [
+            "0.219 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ0eXBlIjoicmljaCIsInZlcnNpb24iOiIxLjAiLCJwcm92aWRlcl9uYW1lIjoiU2NyaWJkIiwicHJvdmlkZXJfdXJsIjoiaHR0cHM6Ly93d3cuc2NyaWJkLmNvbS8iLCJjYWNoZV9hZ2UiOjYwNDgwMCwidGl0bGUiOiJTeW50aGVzaXMgb2YgS25vd2xlZGdlOiBFZmZlY3RzIG9mIEZpcmUgYW5kIFRoaW5uaW5nIFRyZWF0bWVudHMgb24gVW5kZXJzdG9yeSBWZWdldGF0aW9uIGluIERyeSBVLlMuIEZvcmVzdHMiLCJhdXRob3JfbmFtZSI6IkpvaW50IEZpcmUgU2NpZW5jZSBQcm9ncmFtIiwiYXV0aG9yX3VybCI6Imh0dHBzOi8vd3d3LnNjcmliZC5jb20vdXNlci8xNTE4Nzg5NzUvSm9pbnQtRmlyZS1TY2llbmNlLVByb2dyYW0iLCJ0aHVtYm5haWxfdXJsIjoiaHR0cHM6Ly9pbWd2Mi0yLWYuc2NyaWJkYXNzZXRzLmNvbS9pbWcvZG9jdW1lbnQvMTEwNzk5NjM3LzExMXgxNDIvOWZjODYyMTUyNS8xNzE4MDI4Mjk0P3Y9MSIsInRodW1ibmFpbF93aWR0aCI6MTY0LCJ0aHVtYm5haWxfaGVpZ2h0IjoyMTIsImh0bWwiOiJcdTAwM2NpZnJhbWUgY2xhc3M9XCJzY3JpYmRfaWZyYW1lX2VtYmVkXCIgc3JjPVwiaHR0cHM6Ly93d3cuc2NyaWJkLmNvbS9lbWJlZHMvMTEwNzk5NjM3L2NvbnRlbnRcIiBkYXRhLWFzcGVjdC1yYXRpbz1cIjEuMjk0MTE3NjQ3MDU4ODIzNlwiIHNjcm9sbGluZz1cIm5vXCIgaWQ9XCIxMTA3OTk2MzdcIiB3aWR0aD1cIjEwMCVcIiBoZWlnaHQ9XCI1MDBcIiBmcmFtZWJvcmRlcj1cIjBcIlx1MDAzZVx1MDAzYy9pZnJhbWVcdTAwM2VcdTAwM2NzY3JpcHQgdHlwZT1cInRleHQvamF2YXNjcmlwdFwiXHUwMDNlXG4gICAgICAgICAgKGZ1bmN0aW9uKCkgeyB2YXIgc2NyaWJkID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudChcInNjcmlwdFwiKTsgc2NyaWJkLnR5cGUgPSBcInRleHQvamF2YXNjcmlwdFwiOyBzY3JpYmQuYXN5bmMgPSB0cnVlOyBzY3JpYmQuc3JjID0gXCJodHRwczovL3d3dy5zY3JpYmQuY29tL2phdmFzY3JpcHRzL2VtYmVkX2NvZGUvaW5qZWN0LmpzXCI7IHZhciBzID0gZG9jdW1lbnQuZ2V0RWxlbWVudHNCeVRhZ05hbWUoXCJzY3JpcHRcIilbMF07IHMucGFyZW50Tm9kZS5pbnNlcnRCZWZvcmUoc2NyaWJkLCBzKTsgfSkoKVxuICAgICAgICBcdTAwM2Mvc2NyaXB0XHUwMDNlIn0="
+}

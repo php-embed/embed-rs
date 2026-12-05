@@ -1,0 +1,81 @@
+{
+    "headers": {
+        "perf": [
+            "7402827104",
+            "7402827104"
+        ],
+        "location": [
+            "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2Fpepephone%2Fstatus%2F436461658601713664&format=json"
+        ],
+        "cache-control": [
+            "no-cache, no-store, max-age=0",
+            "must-revalidate, max-age=3153600000"
+        ],
+        "content-length": [
+            "0",
+            "437"
+        ],
+        "x-transaction-id": [
+            "46b7b677411b5710",
+            "7e8a5ada1a933edd"
+        ],
+        "x-response-time": [
+            "108",
+            "125"
+        ],
+        "x-connection-hash": [
+            "6845149179c0a128e5292f6a0a73b483360d738abb657be7ff8f0b28a1d6147e",
+            "1a99c60f3dcab43adeccb3857e7180bfc7342d542595f33e651e41050edc3ebd"
+        ],
+        "date": [
+            "Mon, 10 Jun 2024 15:59:29 GMT",
+            "Mon, 10 Jun 2024 15:59:30 GMT"
+        ],
+        "server": [
+            "tsa_f  HTTP/2 200",
+            "tsa_f"
+        ],
+        "expires": [
+            "Wed, 17 May 2124 15:59:30 GMT"
+        ],
+        "set-cookie": [
+            "guest_id_marketing=v1%3A171803517034874503; Max-Age=63072000; Expires=Wed, 10 Jun 2026 15:59:30 GMT; Path=/; Domain=.twitter.com; Secure; SameSite=None",
+            "guest_id_ads=v1%3A171803517034874503; Max-Age=63072000; Expires=Wed, 10 Jun 2026 15:59:30 GMT; Path=/; Domain=.twitter.com; Secure; SameSite=None",
+            "personalization_id=\"v1_oIfuwFmh0PGPuPPhp3Wc3w==\"; Max-Age=63072000; Expires=Wed, 10 Jun 2026 15:59:30 GMT; Path=/; Domain=.twitter.com; Secure; SameSite=None",
+            "guest_id=v1%3A171803517034874503; Max-Age=63072000; Expires=Wed, 10 Jun 2026 15:59:30 GMT; Path=/; Domain=.twitter.com; Secure; SameSite=None"
+        ],
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "last-modified": [
+            "Mon, 10 Jun 2024 15:59:30 GMT"
+        ],
+        "x-frame-options": [
+            "SAMEORIGIN"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "x-xss-protection": [
+            "0"
+        ],
+        "content-disposition": [
+            "attachment; filename=json.json"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "strict-transport-security": [
+            "max-age=631138519"
+        ],
+        "Content-Location": [
+            "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2Fpepephone%2Fstatus%2F436461658601713664&format=json"
+        ],
+        "X-Request-Time": [
+            "0.470 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ1cmwiOiJodHRwczpcL1wvdHdpdHRlci5jb21cL3BlcGVwaG9uZVwvc3RhdHVzXC80MzY0NjE2NTg2MDE3MTM2NjQiLCJhdXRob3JfbmFtZSI6IlBlcGVwaG9uZSIsImF1dGhvcl91cmwiOiJodHRwczpcL1wvdHdpdHRlci5jb21cL3BlcGVwaG9uZSIsImh0bWwiOiJcdTAwM0NibG9ja3F1b3RlIGNsYXNzPVwidHdpdHRlci10d2VldFwiXHUwMDNFXHUwMDNDcCBsYW5nPVwiZXNcIiBkaXI9XCJsdHJcIlx1MDAzRVJUIFx1MDAzQ2EgaHJlZj1cImh0dHBzOlwvXC90d2l0dGVyLmNvbVwvUGFibG9IZXJyZXJvcz9yZWZfc3JjPXR3c3JjJTVFdGZ3XCJcdTAwM0VAUGFibG9IZXJyZXJvc1x1MDAzQ1wvYVx1MDAzRSBQZXBlcGhvbmUgcm9tcGUgbGEgYmFyYWphIC0gXHUwMDNDYSBocmVmPVwiaHR0cDpcL1wvdC5jb1wvbUZuN21jQjF2eVwiXHUwMDNFaHR0cDpcL1wvdC5jb1wvbUZuN21jQjF2eVx1MDAzQ1wvYVx1MDAzRVx1MDAzQ1wvcFx1MDAzRSZtZGFzaDsgUGVwZXBob25lIChAcGVwZXBob25lKSBcdTAwM0NhIGhyZWY9XCJodHRwczpcL1wvdHdpdHRlci5jb21cL3BlcGVwaG9uZVwvc3RhdHVzXC80MzY0NjE2NTg2MDE3MTM2NjQ/cmVmX3NyYz10d3NyYyU1RXRmd1wiXHUwMDNFRmVicnVhcnkgMjAsIDIwMTRcdTAwM0NcL2FcdTAwM0VcdTAwM0NcL2Jsb2NrcXVvdGVcdTAwM0Vcblx1MDAzQ3NjcmlwdCBhc3luYyBzcmM9XCJodHRwczpcL1wvcGxhdGZvcm0udHdpdHRlci5jb21cL3dpZGdldHMuanNcIiBjaGFyc2V0PVwidXRmLThcIlx1MDAzRVx1MDAzQ1wvc2NyaXB0XHUwMDNFXG5cbiIsIndpZHRoIjo1NTAsImhlaWdodCI6bnVsbCwidHlwZSI6InJpY2giLCJjYWNoZV9hZ2UiOiIzMTUzNjAwMDAwIiwicHJvdmlkZXJfbmFtZSI6IlR3aXR0ZXIiLCJwcm92aWRlcl91cmwiOiJodHRwczpcL1wvdHdpdHRlci5jb20iLCJ2ZXJzaW9uIjoiMS4wIn0="
+}

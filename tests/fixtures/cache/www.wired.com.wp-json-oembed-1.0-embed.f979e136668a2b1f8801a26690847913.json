@@ -1,0 +1,101 @@
+{
+    "headers": {
+        "access-control-allow-headers": [
+            "Authorization"
+        ],
+        "access-control-allow-origin": [
+            "*"
+        ],
+        "access-control-expose-headers": [
+            "X-WP-Total, X-WP-TotalPages"
+        ],
+        "allow": [
+            "GET"
+        ],
+        "content-type": [
+            "application/json; charset=UTF-8"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "x-robots-tag": [
+            "noindex"
+        ],
+        "verso": [
+            "false"
+        ],
+        "accept-ranges": [
+            "none"
+        ],
+        "date": [
+            "Sun, 04 Apr 2021 15:20:01 GMT"
+        ],
+        "via": [
+            "1.1 varnish"
+        ],
+        "age": [
+            "465"
+        ],
+        "cache-control": [
+            "no-cache"
+        ],
+        "set-cookie": [
+            "pay_ent_smp=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsInZlciI6MX0.eyJ1cmxzIjpbXSwiY250IjowLCJtYXgiOjQsImV4cCI6MjAyMTA0fQ.Zb-TlJeIXb3ZmGBKgqLyxTrlPPfw4rtxVUdU0T39e4M; Path=/; Expires=Mon, 04 Apr 2022 21:20:01 GMT; Domain=wired.com; Secure;",
+            "pay_events=grant-new-smp; Max-Age=20; SameSite=Strict; Secure;",
+            "CN_xid=a0325b0a-e616-4f0f-8672-0f400bbf8e4b; Expires=Fri, 01 Oct 2021 15:20:01 GMT; Domain=.wired.com; path=/; Secure; SameSite=None;",
+            "CN_xid_refresh=a0325b0a-e616-4f0f-8672-0f400bbf8e4b; Expires=Wed, 02 Apr 2031 15:20:01 GMT; Domain=.wired.com; path=/; Secure; httponly; SameSite=None;",
+            "xid1=1; Expires=Sun, 04 Apr 2021 15:20:16 GMT; path=/;",
+            "CN_segments=co.w2113; Expires=Fri, 01 Oct 2021 15:20:01 GMT; path=/;",
+            "verso_bucket=696; Expires=Mon, 04 Apr 2022 15:20:01 GMT; path=/;",
+            "CN_geo_country_code=ES; Expires=Fri, 01 Oct 2021 15:20:01 GMT; Path=/; Domain=wired.com; Samesite=None; Secure"
+        ],
+        "apple-news-services-host": [
+            "www.wired.com"
+        ],
+        "apple-news-services-request-url": [
+            "/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.wired.com%2F2016%2F07%2Freview-yi-4k-action-camera%2F"
+        ],
+        "apple-news-services-parsed-url": [
+            "/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.wired.com%2F2016%2F07%2Freview-yi-4k-action-camera%2F"
+        ],
+        "apple-news-services-handled": [
+            "false"
+        ],
+        "content-security-policy": [
+            "default-src https: data: 'unsafe-inline' 'unsafe-eval'; child-src https: data: blob:; connect-src https: data: blob: wss://*.hotjar.com; font-src https: data:; img-src https: blob: data: android-webview-video-poster:; media-src blob: data: https:; object-src https:; script-src https: data: blob: 'unsafe-inline' 'unsafe-eval'; style-src https: 'unsafe-inline'; block-all-mixed-content; upgrade-insecure-requests;"
+        ],
+        "strict-transport-security": [
+            "max-age=31536000; preload"
+        ],
+        "x-served-by": [
+            "cache-mad22063-MAD"
+        ],
+        "x-cache": [
+            "HIT"
+        ],
+        "x-cache-hits": [
+            "1"
+        ],
+        "x-timer": [
+            "S1617549602.700250,VS0,VE1"
+        ],
+        "x-ua-device": [
+            "desktop"
+        ],
+        "vary": [
+            "accept-payment, Verso, accept-encoding"
+        ],
+        "content-encoding": [
+            "br"
+        ],
+        "Content-Location": [
+            "https://www.wired.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.wired.com%2F2016%2F07%2Freview-yi-4k-action-camera%2F"
+        ],
+        "X-Request-Time": [
+            "0.112 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ2ZXJzaW9uIjoiMS4wIiwicHJvdmlkZXJfbmFtZSI6IldJUkVEIiwicHJvdmlkZXJfdXJsIjoiaHR0cHM6XC9cL3d3dy53aXJlZC5jb20iLCJhdXRob3JfbmFtZSI6IldpcmVkIFN0YWZmIiwiYXV0aG9yX3VybCI6Imh0dHBzOlwvXC93d3cud2lyZWQuY29tXC9hdXRob3JcL3dpcmVkLXN0YWZmXC8iLCJ0aXRsZSI6IlJldmlldzogWWkgNEsgQWN0aW9uIENhbWVyYSIsInR5cGUiOiJyaWNoIiwid2lkdGgiOjYwMCwiaGVpZ2h0IjozMzgsImh0bWwiOiI8YmxvY2txdW90ZSBjbGFzcz1cIndwLWVtYmVkZGVkLWNvbnRlbnRcIj48YSBocmVmPVwiaHR0cHM6XC9cL3d3dy53aXJlZC5jb21cLzIwMTZcLzA3XC9yZXZpZXcteWktNGstYWN0aW9uLWNhbWVyYVwvXCI+UmV2aWV3OiBZaSA0SyBBY3Rpb24gQ2FtZXJhPFwvYT48XC9ibG9ja3F1b3RlPlxuPHNjcmlwdCB0eXBlPSd0ZXh0XC9qYXZhc2NyaXB0Jz5cbjwhLS1cL1wvLS0+PCFbQ0RBVEFbXC9cLz48IS0tXG4gICAgICAgICFmdW5jdGlvbihhLGIpe1widXNlIHN0cmljdFwiO2Z1bmN0aW9uIGMoKXtpZighZSl7ZT0hMDt2YXIgYSxjLGQsZixnPS0xIT09bmF2aWdhdG9yLmFwcFZlcnNpb24uaW5kZXhPZihcIk1TSUUgMTBcIiksaD0hIW5hdmlnYXRvci51c2VyQWdlbnQubWF0Y2goXC9UcmlkZW50LipydjoxMVxcLlwvKSxpPWIucXVlcnlTZWxlY3RvckFsbChcImlmcmFtZS53cC1lbWJlZGRlZC1jb250ZW50XCIpO2ZvcihjPTA7YzxpLmxlbmd0aDtjKyspaWYoZD1pW2NdLCFkLmdldEF0dHJpYnV0ZShcImRhdGEtc2VjcmV0XCIpKXtpZihmPU1hdGgucmFuZG9tKCkudG9TdHJpbmcoMzYpLnN1YnN0cigyLDEwKSxkLnNyYys9XCIjP3NlY3JldD1cIitmLGQuc2V0QXR0cmlidXRlKFwiZGF0YS1zZWNyZXRcIixmKSxnfHxoKWE9ZC5jbG9uZU5vZGUoITApLGEucmVtb3ZlQXR0cmlidXRlKFwic2VjdXJpdHlcIiksZC5wYXJlbnROb2RlLnJlcGxhY2VDaGlsZChhLGQpfWVsc2U7fX12YXIgZD0hMSxlPSExO2lmKGIucXVlcnlTZWxlY3RvcilpZihhLmFkZEV2ZW50TGlzdGVuZXIpZD0hMDtpZihhLndwPWEud3B8fHt9LCFhLndwLnJlY2VpdmVFbWJlZE1lc3NhZ2UpaWYoYS53cC5yZWNlaXZlRW1iZWRNZXNzYWdlPWZ1bmN0aW9uKGMpe3ZhciBkPWMuZGF0YTtpZihkLnNlY3JldHx8ZC5tZXNzYWdlfHxkLnZhbHVlKWlmKCFcL1teYS16QS1aMC05XVwvLnRlc3QoZC5zZWNyZXQpKXt2YXIgZSxmLGcsaCxpLGo9Yi5xdWVyeVNlbGVjdG9yQWxsKCdpZnJhbWVbZGF0YS1zZWNyZXQ9XCInK2Quc2VjcmV0KydcIl0nKSxrPWIucXVlcnlTZWxlY3RvckFsbCgnYmxvY2txdW90ZVtkYXRhLXNlY3JldD1cIicrZC5zZWNyZXQrJ1wiXScpO2ZvcihlPTA7ZTxrLmxlbmd0aDtlKyspa1tlXS5zdHlsZS5kaXNwbGF5PVwibm9uZVwiO2ZvcihlPTA7ZTxqLmxlbmd0aDtlKyspaWYoZj1qW2VdLGMuc291cmNlPT09Zi5jb250ZW50V2luZG93KXtpZihmLnJlbW92ZUF0dHJpYnV0ZShcInN0eWxlXCIpLFwiaGVpZ2h0XCI9PT1kLm1lc3NhZ2Upe2lmKGc9cGFyc2VJbnQoZC52YWx1ZSwxMCksZz4xZTMpZz0xZTM7ZWxzZSBpZiAofn5nPDIwMClnPTIwMDtmLmhlaWdodD1nfWlmKFwibGlua1wiPT09ZC5tZXNzYWdlKWlmKGg9Yi5jcmVhdGVFbGVtZW50KFwiYVwiKSxpPWIuY3JlYXRlRWxlbWVudChcImFcIiksaC5ocmVmPWYuZ2V0QXR0cmlidXRlKFwic3JjXCIpLGkuaHJlZj1kLnZhbHVlLGkuaG9zdD09PWguaG9zdClpZihiLmFjdGl2ZUVsZW1lbnQ9PT1mKWEudG9wLmxvY2F0aW9uLmhyZWY9ZC52YWx1ZX1lbHNlO319LGQpYS5hZGRFdmVudExpc3RlbmVyKFwibWVzc2FnZVwiLGEud3AucmVjZWl2ZUVtYmVkTWVzc2FnZSwhMSksYi5hZGRFdmVudExpc3RlbmVyKFwiRE9NQ29udGVudExvYWRlZFwiLGMsITEpLGEuYWRkRXZlbnRMaXN0ZW5lcihcImxvYWRcIixjLCExKX0od2luZG93LGRvY3VtZW50KTtcblwvXC8tLT48IV1dPlxuPFwvc2NyaXB0PjxpZnJhbWUgc2FuZGJveD1cImFsbG93LXNjcmlwdHNcIiBzZWN1cml0eT1cInJlc3RyaWN0ZWRcIiBzcmM9XCJodHRwczpcL1wvd3d3LndpcmVkLmNvbVwvMjAxNlwvMDdcL3Jldmlldy15aS00ay1hY3Rpb24tY2FtZXJhXC9lbWJlZFwvXCIgd2lkdGg9XCI2MDBcIiBoZWlnaHQ9XCIzMzhcIiB0aXRsZT1cIiYjODIyMDtSZXZpZXc6IFlpIDRLIEFjdGlvbiBDYW1lcmEmIzgyMjE7ICYjODIxMjsgV0lSRURcIiBmcmFtZWJvcmRlcj1cIjBcIiBtYXJnaW53aWR0aD1cIjBcIiBtYXJnaW5oZWlnaHQ9XCIwXCIgc2Nyb2xsaW5nPVwibm9cIiBjbGFzcz1cIndwLWVtYmVkZGVkLWNvbnRlbnRcIj48XC9pZnJhbWU+IiwidGh1bWJuYWlsX3VybCI6Imh0dHBzOlwvXC93d3cud2lyZWQuY29tXC93cC1jb250ZW50XC91cGxvYWRzXC8yMDE2XC8wN1wvWWktNEtIUC5qcGciLCJ0aHVtYm5haWxfd2lkdGgiOjYwMCwidGh1bWJuYWlsX2hlaWdodCI6MzM3fQ=="
+}

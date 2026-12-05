@@ -1,0 +1,13 @@
+{
+    "headers": {
+        "content-type": [
+            "text/html; charset=utf-8"
+        ],
+        "content-location": [
+            "https://oscarotero.com/"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "PCFET0NUWVBFIGh0bWw+PGh0bWwgbGFuZz0iZW4iPjxoZWFkPjx0aXRsZT7Dk3NjYXIgT3Rlcm8gLSBEaWdpdGFsIGRlc2lnbmVyIGFuZCBkZXZlbG9wZXI8L3RpdGxlPjwvaGVhZD48Ym9keT48L2JvZHk+PC9odG1sPg=="
+}

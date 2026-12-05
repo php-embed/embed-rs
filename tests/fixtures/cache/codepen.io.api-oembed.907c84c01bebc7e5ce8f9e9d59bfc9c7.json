@@ -1,0 +1,70 @@
+{
+    "headers": {
+        "date": [
+            "Mon, 10 Jun 2024 15:58:42 GMT"
+        ],
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "x-xss-protection": [
+            "1; mode=block"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "x-download-options": [
+            "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+            "none"
+        ],
+        "referrer-policy": [
+            "strict-origin-when-cross-origin"
+        ],
+        "content-security-policy": [
+            "default-src 'self'; base-uri 'self'; block-all-mixed-content; connect-src blob: *; font-src data: *; frame-src data: blob: *; img-src 'self' assets.codepen.io assets.codepen.io cpwebassets.codepen.io shots.codepen.io *.codepen-staging.com *.codepen.website *.codepen.io *.wp.com gravatar.com static.filestackapi.com *.buysellads.net *.buysellads.com *.activemetering.com *.carbonads.net *.doubleclick.net *.adsafeprotected.com *.unsplash.com *.googleusercontent.com avatars.githubusercontent.com data: blob:; form-action 'self'; media-src 'self' assets.codepen.io blog.codepen.io assets.codepen.io; object-src 'none'; script-src 'self' 'unsafe-eval' 'nonce-RbJGtl8RfuY=' cpwebassets.codepen.io *.buysellads.com *.buysellads.net *.doubleclick.net *.carbonads.com *.carbonads.net *.filestackapi.com *.firebaseio.com *.paypal.com *.paypalobjects.com *.braintreegateway.com *.stripe.com *.wufoo.com wufoo.com www.google.com www.gstatic.com; style-src 'unsafe-inline' *; report-uri /cpe/csp"
+        ],
+        "etag": [
+            "W/\"87198035524686841525b94741051f28\""
+        ],
+        "cache-control": [
+            "max-age=0, private, must-revalidate"
+        ],
+        "x-request-id": [
+            "39269b1c-b751-47cf-ab60-be074efd9e4e"
+        ],
+        "x-runtime": [
+            "0.021846"
+        ],
+        "cf-cache-status": [
+            "DYNAMIC"
+        ],
+        "strict-transport-security": [
+            "max-age=31536000; includeSubDomains; preload"
+        ],
+        "set-cookie": [
+            "__cfruid=6285bdab7855106be6d364c85be93e2207548d5c-1718035122; path=/; domain=.codepen.io; HttpOnly; Secure; SameSite=None"
+        ],
+        "server": [
+            "cloudflare"
+        ],
+        "cf-ray": [
+            "891a90795cad86c0-MAD"
+        ],
+        "content-encoding": [
+            "br"
+        ],
+        "alt-svc": [
+            "h3=\":443\"; ma=86400"
+        ],
+        "Content-Location": [
+            "https://codepen.io/api/oembed?url=https%3A%2F%2Fcodepen.io%2FZhouzi%2Fpen%2FJoRazP&format=json"
+        ],
+        "X-Request-Time": [
+            "0.848 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "ewogICJzdWNjZXNzIjogdHJ1ZSwKICAidHlwZSI6ICJyaWNoIiwKICAidmVyc2lvbiI6ICIxLjAiLAogICJwcm92aWRlcl9uYW1lIjogIkNvZGVQZW4iLAogICJwcm92aWRlcl91cmwiOiAiaHR0cHM6Ly9jb2RlcGVuLmlvIiwKICAidGl0bGUiOiAiVGhlYXRlckpTIiwKICAiYXV0aG9yX25hbWUiOiAiR2FiaW4gQXVyZWNoZSIsCiAgImF1dGhvcl91cmwiOiAiaHR0cHM6Ly9jb2RlcGVuLmlvL1pob3V6aSIsCiAgImhlaWdodCI6ICIzMDAiLAogICJ3aWR0aCI6ICI4MDAiLAogICJ0aHVtYm5haWxfd2lkdGgiOiAiMzg0IiwKICAidGh1bWJuYWlsX2hlaWdodCI6ICIyMjUiLAogICJ0aHVtYm5haWxfdXJsIjogImh0dHBzOi8vc2hvdHMuY29kZXBlbi5pby91c2VybmFtZS9wZW4vSm9SYXpQLTUxMi5qcGc/dmVyc2lvbj0xNDY3OTcxMzE0IiwKICAiaHRtbCI6ICI8aWZyYW1lIGlkPVwiY3BfZW1iZWRfSm9SYXpQXCIgc3JjPVwiaHR0cHM6Ly9jb2RlcGVuLmlvL1pob3V6aS9lbWJlZC9wcmV2aWV3L0pvUmF6UD9kZWZhdWx0LXRhYnM9anMlMkNyZXN1bHQmYW1wO2hlaWdodD0zMDAmYW1wO2hvc3Q9aHR0cHMlM0ElMkYlMkZjb2RlcGVuLmlvJmFtcDtzbHVnLWhhc2g9Sm9SYXpQXCIgdGl0bGU9XCJUaGVhdGVySlNcIiBzY3JvbGxpbmc9XCJub1wiIGZyYW1lYm9yZGVyPVwiMFwiIGhlaWdodD1cIjMwMFwiIGFsbG93dHJhbnNwYXJlbmN5PVwidHJ1ZVwiIGNsYXNzPVwiY3BfZW1iZWRfaWZyYW1lXCIgc3R5bGU9XCJ3aWR0aDogMTAwJTsgb3ZlcmZsb3c6IGhpZGRlbjtcIj48L2lmcmFtZT4iCn0K"
+}

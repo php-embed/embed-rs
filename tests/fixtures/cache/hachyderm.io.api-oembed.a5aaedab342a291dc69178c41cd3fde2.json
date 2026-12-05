@@ -1,0 +1,74 @@
+{
+    "headers": {
+        "date": [
+            "Tue, 27 Oct 2026 20:37:01 GMT"
+        ],
+        "content-type": [
+            "application/json; charset=utf-8"
+        ],
+        "vary": [
+            "Accept-Encoding",
+            "Authorization, Origin"
+        ],
+        "server": [
+            "Mastodon"
+        ],
+        "x-frame-options": [
+            "DENY"
+        ],
+        "x-content-type-options": [
+            "nosniff"
+        ],
+        "x-xss-protection": [
+            "0"
+        ],
+        "referrer-policy": [
+            "same-origin"
+        ],
+        "x-ratelimit-limit": [
+            "300"
+        ],
+        "x-ratelimit-remaining": [
+            "299"
+        ],
+        "x-ratelimit-reset": [
+            "2026-10-27T20:40:00.782927Z"
+        ],
+        "cache-control": [
+            "private, no-store"
+        ],
+        "etag": [
+            "W/\"bca95d7f50136cb65aad68a6e97752d7\""
+        ],
+        "content-security-policy": [
+            "default-src 'none'; frame-ancestors 'none'; form-action 'none'"
+        ],
+        "x-request-id": [
+            "216ef998-8fe9-4b91-9853-1e500358102c"
+        ],
+        "x-runtime": [
+            "0.011468"
+        ],
+        "x-host": [
+            "prod-mastodon-web02"
+        ],
+        "content-encoding": [
+            "gzip"
+        ],
+        "strict-transport-security": [
+            "max-age=63072000; includeSubDomains; preload"
+        ],
+        "x-cdn-host": [
+            "prod-cdn-namer-east02"
+        ],
+        "Content-Location": [
+            "https://hachyderm.io/api/oembed?format=json&url=https%3A%2F%2Fhachyderm.io%2F%40briancmoses%2F117514657412674435"
+        ],
+        "X-Request-Time": [
+            "0.396 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJ0eXBlIjoicmljaCIsInZlcnNpb24iOiIxLjAiLCJhdXRob3JfbmFtZSI6ImJyaWFuY21vc2VzLmNvbSIsImF1dGhvcl91cmwiOiJodHRwczovL2hhY2h5ZGVybS5pby9AYnJpYW5jbW9zZXMiLCJwcm92aWRlcl9uYW1lIjoiaGFjaHlkZXJtLmlvIiwicHJvdmlkZXJfdXJsIjoiaHR0cHM6Ly9oYWNoeWRlcm0uaW8vIiwiY2FjaGVfYWdlIjo4NjQwMCwiaHRtbCI6IjxibG9ja3F1b3RlIGNsYXNzPVwibWFzdG9kb24tZW1iZWRcIiBkYXRhLWVtYmVkLXVybD1cImh0dHBzOi8vaGFjaHlkZXJtLmlvL0BicmlhbmNtb3Nlcy8xMTc1MTQ2NTc0MTI2NzQ0MzUvZW1iZWRcIiBzdHlsZT1cImJhY2tncm91bmQ6ICNGQ0Y4RkY7IGJvcmRlci1yYWRpdXM6IDhweDsgYm9yZGVyOiAxcHggc29saWQgI0M5QzREQTsgbWFyZ2luOiAwOyBtYXgtd2lkdGg6IDU0MHB4OyBtaW4td2lkdGg6IDI3MHB4OyBvdmVyZmxvdzogaGlkZGVuOyBwYWRkaW5nOiAwO1wiPiA8YSBocmVmPVwiaHR0cHM6Ly9oYWNoeWRlcm0uaW8vQGJyaWFuY21vc2VzLzExNzUxNDY1NzQxMjY3NDQzNVwiIHRhcmdldD1cIl9ibGFua1wiIHN0eWxlPVwiYWxpZ24taXRlbXM6IGNlbnRlcjsgY29sb3I6ICMxQzFBMjU7IGRpc3BsYXk6IGZsZXg7IGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47IGZvbnQtZmFtaWx5OiBzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgT3h5Z2VuLCBVYnVudHUsIENhbnRhcmVsbCwgJ0ZpcmEgU2FucycsICdEcm9pZCBTYW5zJywgJ0hlbHZldGljYSBOZXVlJywgUm9ib3RvLCBzYW5zLXNlcmlmOyBmb250LXNpemU6IDE0cHg7IGp1c3RpZnktY29udGVudDogY2VudGVyOyBsZXR0ZXItc3BhY2luZzogMC4yNXB4OyBsaW5lLWhlaWdodDogMjBweDsgcGFkZGluZzogMjRweDsgdGV4dC1kZWNvcmF0aW9uOiBub25lO1wiPiA8c3ZnIHhtbG5zPVwiaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmdcIiB4bWxuczp4bGluaz1cImh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmtcIiB3aWR0aD1cIjMyXCIgaGVpZ2h0PVwiMzJcIiB2aWV3Qm94PVwiMCAwIDc5IDc1XCI+PHBhdGggZD1cIk02MyA0NS4zdi0yMGMwLTQuMS0xLTcuMy0zLjItOS43LTIuMS0yLjQtNS0zLjctOC41LTMuNy00LjEgMC03LjIgMS42LTkuMyA0LjdsLTIgMy4zLTItMy4zYy0yLTMuMS01LjEtNC43LTkuMi00LjctMy41IDAtNi40IDEuMy04LjYgMy43LTIuMSAyLjQtMy4xIDUuNi0zLjEgOS43djIwaDhWMjUuOWMwLTQuMSAxLjctNi4yIDUuMi02LjIgMy44IDAgNS44IDIuNSA1LjggNy40VjM3LjdINDRWMjcuMWMwLTQuOSAxLjktNy40IDUuOC03LjQgMy41IDAgNS4yIDIuMSA1LjIgNi4yVjQ1LjNoOFpNNzQuNyAxNi42Yy42IDYgLjEgMTUuNy4xIDE3LjMgMCAuNS0uMSA0LjgtLjEgNS4zLS43IDExLjUtOCAxNi0xNS42IDE3LjUtLjEgMC0uMiAwLS4zIDAtNC45IDEtMTAgMS4yLTE0LjkgMS40LTEuMiAwLTIuNCAwLTMuNiAwLTQuOCAwLTkuNy0uNi0xNC40LTEuNy0uMSAwLS4xIDAtLjEgMHMtLjEgMC0uMSAwIDAgLjEgMCAuMSAwIDAgMCAwYy4xIDEuNi40IDMuMSAxIDQuNS42IDEuNyAyLjkgNS43IDExLjQgNS43IDUgMCA5LjktLjYgMTQuOC0xLjcgMCAwIDAgMCAwIDAgLjEgMCAuMSAwIC4xIDAgMCAuMSAwIC4xIDAgLjEuMSAwIC4xIDAgLjEuMXY1LjZzMCAuMS0uMS4xYzAgMCAwIDAgMCAuMS0xLjYgMS4xLTMuNyAxLjctNS42IDIuMy0uOC4zLTEuNi41LTIuNC43LTcuNSAxLjctMTUuNCAxLjMtMjIuNy0xLjItNi44LTIuNC0xMy44LTguMi0xNS41LTE1LjItLjktMy44LTEuNi03LjYtMS45LTExLjUtLjYtNS44LS42LTExLjctLjgtMTcuNUMzLjkgMjQuNSA0IDIwIDQuOSAxNiA2LjcgNy45IDE0LjEgMi4yIDIyLjMgMWMxLjQtLjIgNC4xLTEgMTYuNS0xaC4xQzUxLjQgMCA1Ni43LjggNTguMSAxYzguNCAxLjIgMTUuNSA3LjUgMTYuNiAxNS42WlwiIGZpbGw9XCJjdXJyZW50Q29sb3JcIi8+PC9zdmc+IDxkaXYgc3R5bGU9XCJjb2xvcjogIzc4NzU4ODsgbWFyZ2luLXRvcDogMTZweDtcIj5Qb3N0IGJ5IEBicmlhbmNtb3Nlc0BoYWNoeWRlcm0uaW88L2Rpdj4gPGRpdiBzdHlsZT1cImZvbnQtd2VpZ2h0OiA1MDA7XCI+VmlldyBvbiBNYXN0b2RvbjwvZGl2PiA8L2E+IDwvYmxvY2txdW90ZT4gPHNjcmlwdCBkYXRhLWFsbG93ZWQtcHJlZml4ZXM9XCJodHRwczovL2hhY2h5ZGVybS5pby9cIiBhc3luYyBzcmM9XCJodHRwczovL2hhY2h5ZGVybS5pby9lbWJlZC5qc1wiPjwvc2NyaXB0PiIsIndpZHRoIjo0MDAsImhlaWdodCI6bnVsbH0="
+}

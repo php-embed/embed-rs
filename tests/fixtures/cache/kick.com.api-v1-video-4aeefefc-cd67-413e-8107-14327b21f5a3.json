@@ -1,0 +1,49 @@
+{
+    "headers": {
+        "date": [
+            "Tue, 27 Oct 2026 20:34:44 GMT"
+        ],
+        "content-type": [
+            "application/json"
+        ],
+        "cache-control": [
+            "no-cache, private"
+        ],
+        "vary": [
+            "Origin"
+        ],
+        "cf-cache-status": [
+            "DYNAMIC"
+        ],
+        "nel": [
+            "{\"report_to\":\"cf-nel\",\"success_fraction\":0.01,\"max_age\":604800}"
+        ],
+        "set-cookie": [
+            "__cf_bm=bpzN3iePSYGjqoNPGP35yOqaqy9baC8epsP_S.tKNA0-1793133283.9455726-1.0.1.1-XS0uTauXW6ZvUBcRVTiELquCEFz2clfZ0UI5QVuKUhkJeyi0ldwoAPQDngkjg70GClQdT8F02nEfKwfsRAWezZWfCWes4hh9fAwvCUtppODC3sWu4Ot5rmOwLgZKkjOY; HttpOnly; SameSite=None; Secure; Path=/; Domain=kick.com; Expires=Tue, 27 Oct 2026 21:04:44 GMT"
+        ],
+        "report-to": [
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=FO0cYDBLptqG1IDv5yi2oYdOZ3npJIoXf%2BR%2Fq59To6RuHpEuY6MSsJ898dv32cEUAZT8AopT7zOt%2BL7%2BCo54BXFKXRoujLN3ANL229ixcEfL%2FSX1C75mn%2Bqr\"}]}"
+        ],
+        "content-encoding": [
+            "br"
+        ],
+        "server": [
+            "cloudflare"
+        ],
+        "cf-ray": [
+            "a5147bb0afbaed75-IAD"
+        ],
+        "alt-svc": [
+            "h3=\":443\"; ma=86400"
+        ],
+        "Content-Location": [
+            "https://kick.com/api/v1/video/4aeefefc-cd67-413e-8107-14327b21f5a3"
+        ],
+        "X-Request-Time": [
+            "0.389 ms"
+        ]
+    },
+    "statusCode": 200,
+    "reasonPhrase": "OK",
+    "body": "eyJpZCI6MTMwMTMxNzEwLCJsaXZlX3N0cmVhbV9pZCI6MTM0NDMzNTA5LCJzbHVnIjpudWxsLCJ0aHVtYiI6bnVsbCwiczMiOm51bGwsInRyYWRpbmdfcGxhdGZvcm1faWQiOm51bGwsImNyZWF0ZWRfYXQiOiIyMDI2LTEwLTI2VDIwOjU5OjMzLjAwMDAwMFoiLCJ1cGRhdGVkX2F0IjoiMjAyNi0xMC0yN1QyMDoyNzowMC4wMDAwMDBaIiwidXVpZCI6IjRhZWVmZWZjLWNkNjctNDEzZS04MTA3LTE0MzI3YjIxZjVhMyIsInZpZXdzIjo0NjMzMiwiZGVsZXRlZF9hdCI6bnVsbCwiaXNfcHJ1bmVkIjpmYWxzZSwiaXNfcHJpdmF0ZSI6ZmFsc2UsInN0YXR1cyI6InB1YmxpYyIsInNvdXJjZSI6Imh0dHBzOlwvXC9zdHJlYW0ua2ljay5jb21cLzNjODEyNDlhNWNlMFwvaXZzXC92MVwvMTk2MjMzNzc1NTE4XC9Ec3VBd0NnVWM5QmhcLzIwMjZcLzEwXC8yNlwvMjBcLzU5XC9KaHJiYWJsTTQ0eGxcL21lZGlhXC9obHNcL21hc3Rlci5tM3U4IiwibGl2ZXN0cmVhbSI6eyJpZCI6MTM0NDMzNTA5LCJzbHVnIjoiMDYzYzBkNmItbGl2ZWNsaWNraGVyZWRyYW1hbmV3c3ZpZGVvc2d0YS12bm9waXhlbC12cHJvZ3Jlc3MtdG9kYXltZWdhLXV0cmFkYXl3b2FoIiwiY2hhbm5lbF9pZCI6NjY4LCJjcmVhdGVkX2F0IjoiMjAyNi0xMC0yNiAyMDo1OTozMyIsInNlc3Npb25fdGl0bGUiOiJcdWQ4M2VcdWRkODlMSVZFXHVkODNlXHVkZDg5Q0xJQ0tcdWQ4M2VcdWRkODlIRVJFXHVkODNlXHVkZDg5RFJBTUFcdWQ4M2VcdWRkODlORVdTXHVkODNlXHVkZDg5VklERU9TXHVkODNlXHVkZDg5R1RBIFZcdWQ4M2VcdWRkODlOT1BJWEVMIFZcdWQ4M2VcdWRkODlQUk9HUkVTUyBUT0RBWVx1ZDgzZVx1ZGQ4OU1FR0EgVVRSQVx1ZDgzZVx1ZGQ4OURBWVx1ZDgzZVx1ZGQ4OVdPQUhcdWQ4M2VcdWRkODkiLCJpc19saXZlIjpmYWxzZSwicmlza19sZXZlbF9pZCI6bnVsbCwic3RhcnRfdGltZSI6IjIwMjYtMTAtMjZUMjA6NTk6MzIrMDA6MDAiLCJzb3VyY2UiOm51bGwsInR3aXRjaF9jaGFubmVsIjpudWxsLCJkdXJhdGlvbiI6NDY4OTEwMDAsImxhbmd1YWdlIjoiRW5nbGlzaCIsImlzX21hdHVyZSI6dHJ1ZSwidmlld2VyX2NvdW50IjoyNTcxLCJ0YWdzIjpbXSwidGh1bWJuYWlsIjpudWxsLCJ2b2RfaWQiOiIwMWExN2EwMi1lMzIwLTcyYmMtOTIxMi1kMWIyODUxMDZlNzUiLCJjaGFubmVsIjp7ImlkIjo2NjgsInVzZXJfaWQiOjY3Niwic2x1ZyI6InhxYyIsImlzX2Jhbm5lZCI6ZmFsc2UsInBsYXliYWNrX3VybCI6Imh0dHBzOlwvXC9mYTcyM2ZjMWIxNzEudXMtd2VzdC0yLnBsYXliYWNrLmxpdmUtdmlkZW8ubmV0XC9hcGlcL3ZpZGVvXC92MVwvdXMtd2VzdC0yLjE5NjIzMzc3NTUxOC5jaGFubmVsLkRzdUF3Q2dVYzlCaC5tM3U4IiwibmFtZV91cGRhdGVkX2F0IjpudWxsLCJ2b2RfZW5hYmxlZCI6dHJ1ZSwic3Vic2NyaXB0aW9uX2VuYWJsZWQiOnRydWUsImlzX2FmZmlsaWF0ZSI6ZmFsc2UsImZvbGxvd2Vyc0NvdW50IjoxMzgyOTA2LCJ1c2VyIjp7InByb2ZpbGVwaWMiOiJodHRwczpcL1wvZmlsZXMua2ljay5jb21cL2ltYWdlc1wvdXNlclwvNjc2XC9wcm9maWxlX2ltYWdlXC9jb252ZXJzaW9uXC85MzFiNGU4Zi01NDQ1LTQyN2MtYmQ4Mi1iNDczNTMwMzkwY2MtZnVsbHNpemUud2VicCIsImJpbyI6IlRIRSBCRVNUIEFUIEFCU09MVVRFTFkgRVZFUllUSElORy4gVEhFIEpVSUNFUi4gTEVBREVSIE9GIFRIRSBKVUlDRVJTLiIsInR3aXR0ZXIiOiJ4cWMiLCJmYWNlYm9vayI6IiIsImluc3RhZ3JhbSI6InhxY293MVwvIiwieW91dHViZSI6ImNoYW5uZWxcL1VDbURUcnEwTE5nUG9kRE9GWmlTYnN3dyIsImRpc2NvcmQiOiJ4cWNvdyIsInRpa3RvayI6IiIsInVzZXJuYW1lIjoieFFjIn0sImNhbl9ob3N0Ijp0cnVlLCJ2ZXJpZmllZCI6eyJpZCI6MzQ5NiwiY2hhbm5lbF9pZCI6NjY4LCJjcmVhdGVkX2F0IjoiMjAyMy0wNi0xNlQyMTowNzoxNy4wMDAwMDBaIiwidXBkYXRlZF9hdCI6IjIwMjMtMDYtMTZUMjE6MDc6MTcuMDAwMDAwWiJ9fSwiY2F0ZWdvcmllcyI6W3siaWQiOjE1LCJjYXRlZ29yeV9pZCI6MiwibmFtZSI6Ikp1c3QgQ2hhdHRpbmciLCJzbHVnIjoianVzdC1jaGF0dGluZyIsInRhZ3MiOlsiSVJMIiwiQ2FzdWFsIl0sImRlc2NyaXB0aW9uIjpudWxsLCJkZWxldGVkX2F0IjpudWxsLCJpc19tYXR1cmUiOmZhbHNlLCJ2aWV3ZXJzIjozMTQ5NDAsImlzX2ZhbGxiYWNrIjpmYWxzZSwiY2F0ZWdvcnkiOnsiaWQiOjIsIm5hbWUiOiJJUkwiLCJzbHVnIjoiaXJsIiwiaWNvbiI6Ilx1ZDgzY1x1ZGY5OVx1ZmUwZiJ9fV19fQ=="
+}
