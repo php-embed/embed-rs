@@ -105,7 +105,7 @@ pub async fn fetch_json(crawler: &Crawler, url: &Url, headers: &[(&str, &str)]) 
         },
         Err(error) => {
             if !error.is_blocked() {
-                laravel::report(laravel::Error::msg(error.to_string()));
+                crate::support::report(&error);
             }
             Value::Object(Map::new())
         }

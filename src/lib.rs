@@ -1,13 +1,26 @@
-//! # Embed para Laravel Rust
+//! # Embed
 //!
 //! Gets the information of any web page (title, description, image, embed code, author,
 //! publication date...) from its oEmbed, Open Graph, Twitter Cards, JSON-LD, and HTML. A port
-//! of [php-embed/Embed](https://github.com/php-embed/Embed) 4.8.0 as a
-//! [Laravel Rust package](https://laravel.com/rust/docs/packages).
+//! of [php-embed/Embed](https://github.com/php-embed/Embed) 4.8.0.
 //!
-//! Install the provider in `src/app.rs`:
+//! On its own:
 //!
 //! ```no_run
+//! # async fn example() -> Result<(), embed::EmbedError> {
+//! let info = embed::Embed::new()
+//!     .get("https://www.youtube.com/watch?v=eiHXASgRTcA")
+//!     .await?;
+//!
+//! let title = info.title();
+//! let code = info.code();
+//! # Ok(()) }
+//! ```
+//!
+//! With the `laravel` feature, install the provider in `src/app.rs` and call [`get`] as you'd
+//! call `client::get`:
+//!
+//! ```ignore
 //! use laravel::Application;
 //!
 //! Application::configure()
@@ -16,14 +29,9 @@
 //!     });
 //! ```
 //!
-//! Then get a page anywhere, as you'd call `client::get`:
-//!
-//! ```no_run
+//! ```ignore
 //! # async fn example() -> laravel::Result<()> {
 //! let info = embed::get("https://www.youtube.com/watch?v=eiHXASgRTcA").await?;
-//!
-//! let title = info.title();
-//! let code = info.code();
 //! # Ok(()) }
 //! ```
 
@@ -31,6 +39,7 @@ mod adapter;
 pub mod adapters;
 mod api;
 mod config;
+#[cfg(feature = "laravel")]
 mod console;
 pub mod detectors;
 mod document;
@@ -44,6 +53,7 @@ pub mod json_ld;
 mod linked_data;
 mod metas;
 pub mod oembed;
+#[cfg(feature = "laravel")]
 mod provider;
 mod query_result;
 pub mod support;
@@ -57,27 +67,30 @@ pub use embed_code::EmbedCode;
 pub use errors::{BlockReason, EmbedError};
 pub use extractor::{Extractor, PROPERTIES, format_time};
 pub use extractor_factory::ExtractorFactory;
-pub use http::{Crawler, IpClassifier, Response, UrlPolicy};
+pub use http::{Crawler, Fake, IpClassifier, Request, Response, Transport, UrlPolicy, response};
 pub use linked_data::LinkedData;
 pub use metas::Metas;
 pub use oembed::OEmbed;
+#[cfg(feature = "laravel")]
 pub use provider::EmbedServiceProvider;
 pub use query_result::QueryResult;
 
 /// Get the information of a page with the application's `Embed` service.
 ///
-/// ```no_run
+/// ```ignore
 /// # async fn example() -> laravel::Result<()> {
 /// let info = embed::get("https://vimeo.com/235352744").await?;
 ///
 /// println!("{:?} {}", info.title(), info.provider_name());
 /// # Ok(()) }
 /// ```
+#[cfg(feature = "laravel")]
 pub async fn get(url: impl AsRef<str>) -> laravel::Result<Extractor> {
     Ok(embed::service().await?.get(url.as_ref()).await?)
 }
 
 /// Get the information of several pages at once, in the same order.
+#[cfg(feature = "laravel")]
 pub async fn get_multi<S: AsRef<str>>(urls: impl IntoIterator<Item = S>) -> laravel::Result<Vec<Extractor>> {
     Ok(embed::service().await?.get_multi(urls).await?)
 }

@@ -1,5 +1,5 @@
 use async_trait::async_trait;
-use laravel::time::ZonedDateTime;
+use jiff::ZonedDateTime;
 
 use super::{fetch_json, filled, with_path};
 use crate::http::Crawler;

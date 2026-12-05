@@ -1,7 +1,5 @@
 //! The errors Embed returns.
 
-use laravel::errors::Status;
-
 /// Why a URL was refused before it was requested.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BlockReason {
@@ -43,13 +41,14 @@ impl BlockReason {
 
 /// An error from Embed.
 ///
-/// Returned from a handler with `?`, a refused or invalid URL answers `422`, and a page that
-/// couldn't be fetched answers `502`.
-#[derive(Debug, thiserror::Error, Status)]
+/// With the `laravel` feature, returned from a handler with `?`, a refused or invalid URL
+/// answers `422`, and a page that couldn't be fetched answers `502`.
+#[derive(Debug, thiserror::Error)]
+#[cfg_attr(feature = "laravel", derive(laravel::errors::Status))]
 pub enum EmbedError {
     /// The [`UrlPolicy`](crate::UrlPolicy) refused the URL, like PHP's `BlockedRequestException`.
     #[error("{message}")]
-    #[status(422)]
+    #[cfg_attr(feature = "laravel", status(422))]
     Blocked {
         /// Why it was refused.
         reason: BlockReason,
@@ -61,12 +60,12 @@ pub enum EmbedError {
 
     /// The text isn't a URL Embed can request.
     #[error("The URL `{0}` is not valid.")]
-    #[status(422)]
+    #[cfg_attr(feature = "laravel", status(422))]
     InvalidUrl(String),
 
     /// The request failed, like PHP's `NetworkException`.
     #[error("The request to {url} failed: {message}")]
-    #[status(502)]
+    #[cfg_attr(feature = "laravel", status(502))]
     Network {
         /// The URL that was requested.
         url: String,

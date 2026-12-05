@@ -1,7 +1,7 @@
 use std::sync::LazyLock;
 
 use async_trait::async_trait;
-use laravel::time::ZonedDateTime;
+use jiff::ZonedDateTime;
 use regex::Regex;
 use serde_json::{Map, Value};
 use url::Url;

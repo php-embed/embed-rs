@@ -1,15 +1,17 @@
-//! Embed's configuration section and the settings adapters read.
+//! Embed's configuration and the settings adapters read.
 
-use laravel::config::Section;
-use laravel::time::ExactDuration;
+use std::time::Duration;
+
 use serde_json::{Map, Value};
 
 use crate::http::UrlPolicy;
 
-/// The `embed` configuration section, read from the environment.
+/// How Embed sends its requests, plus the tokens some adapters need.
 ///
-/// Every variable is optional. An application may also change the section in its `src/app.rs`
-/// with `config.section_mut::<EmbedConfig>()`.
+/// On its own, build it with [`EmbedConfig::default()`] and change its fields, or use the
+/// builder methods of [`Embed`](crate::Embed). With the `laravel` feature it is also the
+/// `embed` configuration section, read from these variables, all optional. An application may
+/// change it in its `src/app.rs` with `config.section_mut::<EmbedConfig>()`.
 ///
 /// | Variable | Default | PHP setting |
 /// | --- | --- | --- |
@@ -27,67 +29,97 @@ use crate::http::UrlPolicy;
 /// | `EMBED_TWITTER_TOKEN` | none | `twitter:token` |
 /// | `EMBED_TWITCH_PARENT` | none | `twitch:parent` |
 /// | `EMBED_MASTODON_IFRAME` | `false` | `mastodon:iframe` |
-#[derive(Debug, Clone, Section)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "laravel", derive(laravel::config::Section))]
 pub struct EmbedConfig {
     /// The `User-Agent` of every request.
-    #[env(
-        "EMBED_USER_AGENT",
-        default = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:73.0) Gecko/20100101 Firefox/73.0"
+    #[cfg_attr(
+        feature = "laravel",
+        env(
+            "EMBED_USER_AGENT",
+            default = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:73.0) Gecko/20100101 Firefox/73.0"
+        )
     )]
     pub user_agent: String,
 
     /// How long a request may take, redirects included. Zero means no limit.
-    #[env("EMBED_TIMEOUT", seconds, default = 10)]
-    pub timeout: ExactDuration,
+    #[cfg_attr(feature = "laravel", env("EMBED_TIMEOUT", seconds, default = 10))]
+    pub timeout: Duration,
 
     /// How long to wait for a connection.
-    #[env("EMBED_CONNECT_TIMEOUT", seconds, default = 10)]
-    pub connect_timeout: ExactDuration,
+    #[cfg_attr(feature = "laravel", env("EMBED_CONNECT_TIMEOUT", seconds, default = 10))]
+    pub connect_timeout: Duration,
 
     /// How many redirects to follow. A negative number means 50.
-    #[env("EMBED_MAX_REDIRECTS", default = 10)]
+    #[cfg_attr(feature = "laravel", env("EMBED_MAX_REDIRECTS", default = 10))]
     pub max_redirects: i64,
 
     /// Whether to follow redirects at all.
-    #[env("EMBED_FOLLOW_REDIRECTS", default = true)]
+    #[cfg_attr(feature = "laravel", env("EMBED_FOLLOW_REDIRECTS", default = true))]
     pub follow_redirects: bool,
 
     /// Whether to verify TLS certificates and host names.
-    #[env("EMBED_VERIFY_SSL", default = true)]
+    #[cfg_attr(feature = "laravel", env("EMBED_VERIFY_SSL", default = true))]
     pub verify_ssl: bool,
 
     /// Allow hosts that resolve to private networks. Never in production with user URLs.
-    #[env("EMBED_ALLOW_PRIVATE_NETWORKS", default = false)]
+    #[cfg_attr(feature = "laravel", env("EMBED_ALLOW_PRIVATE_NETWORKS", default = false))]
     pub allow_private_networks: bool,
 
     /// Hosts allowed even when they resolve to private networks, such as `*.internal.example`.
-    #[env("EMBED_ALLOWED_HOSTS", separator = ",")]
+    #[cfg_attr(feature = "laravel", env("EMBED_ALLOWED_HOSTS", separator = ","))]
     pub allowed_hosts: Vec<String>,
 
     /// The only ports allowed, when not empty.
-    #[env("EMBED_ALLOWED_PORTS", separator = ",")]
+    #[cfg_attr(feature = "laravel", env("EMBED_ALLOWED_PORTS", separator = ","))]
     pub allowed_ports: Vec<String>,
 
     /// The Facebook app token for the oEmbed API.
-    #[env("EMBED_FACEBOOK_TOKEN")]
+    #[cfg_attr(feature = "laravel", env("EMBED_FACEBOOK_TOKEN"))]
     pub facebook_token: Option<String>,
 
     /// The Facebook app token for Instagram's oEmbed API.
-    #[env("EMBED_INSTAGRAM_TOKEN")]
+    #[cfg_attr(feature = "laravel", env("EMBED_INSTAGRAM_TOKEN"))]
     pub instagram_token: Option<String>,
 
     /// The bearer token for Twitter's API.
-    #[env("EMBED_TWITTER_TOKEN")]
+    #[cfg_attr(feature = "laravel", env("EMBED_TWITTER_TOKEN"))]
     pub twitter_token: Option<String>,
 
     /// The domain that embeds Twitch players.
-    #[env("EMBED_TWITCH_PARENT")]
+    #[cfg_attr(feature = "laravel", env("EMBED_TWITCH_PARENT"))]
     pub twitch_parent: Option<String>,
 
     /// Embed Mastodon posts as `<iframe>` instead of their oEmbed code.
-    #[env("EMBED_MASTODON_IFRAME", default = false)]
+    #[cfg_attr(feature = "laravel", env("EMBED_MASTODON_IFRAME", default = false))]
     pub mastodon_iframe: bool,
 }
+
+#[cfg(not(feature = "laravel"))]
+impl Default for EmbedConfig {
+    fn default() -> Self {
+        Self {
+            user_agent: DEFAULT_USER_AGENT.to_owned(),
+            timeout: Duration::from_secs(10),
+            connect_timeout: Duration::from_secs(10),
+            max_redirects: 10,
+            follow_redirects: true,
+            verify_ssl: true,
+            allow_private_networks: false,
+            allowed_hosts: Vec::new(),
+            allowed_ports: Vec::new(),
+            facebook_token: None,
+            instagram_token: None,
+            twitter_token: None,
+            twitch_parent: None,
+            mastodon_iframe: false,
+        }
+    }
+}
+
+/// The `User-Agent` of the PHP version: Firefox 73 on macOS.
+#[cfg(not(feature = "laravel"))]
+const DEFAULT_USER_AGENT: &str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:73.0) Gecko/20100101 Firefox/73.0";
 
 impl EmbedConfig {
     /// The [`UrlPolicy`] these settings describe.

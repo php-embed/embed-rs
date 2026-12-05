@@ -95,3 +95,29 @@ impl Response {
         (!mime.is_empty()).then_some(mime)
     }
 }
+
+impl Response {
+    /// Whether the body is text, HTML, or JSON, the only bodies Embed reads.
+    pub(crate) fn is_text(&self) -> bool {
+        let content_type = self.header_line("content-type").to_lowercase();
+
+        content_type.is_empty() || ["text", "html", "json"].iter().any(|kind| content_type.contains(kind))
+    }
+
+    /// Add a chunk of the body, up to the limit. Returns whether there is room for more.
+    pub(crate) fn push_body(&mut self, chunk: &[u8]) -> bool {
+        let room = super::transport::MAX_BODY.saturating_sub(self.body.len());
+        self.body.extend_from_slice(&chunk[..chunk.len().min(room)]);
+
+        self.body.len() < super::transport::MAX_BODY
+    }
+
+    /// Apply the rules of a read body to a response built whole, as fakes build them.
+    pub(crate) fn limited(mut self) -> Self {
+        if !self.is_text() {
+            self.body.clear();
+        }
+        self.body.truncate(super::transport::MAX_BODY);
+        self
+    }
+}

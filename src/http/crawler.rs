@@ -1,30 +1,30 @@
-//! Sends Embed's requests through Laravel's HTTP client.
+//! Sends Embed's requests: checks them, follows redirects, and keeps cookies.
 
-use std::net::{IpAddr, SocketAddr};
+use std::net::IpAddr;
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use laravel::http::client::{self, Client};
-use laravel::stream::StreamExt;
+use futures_util::StreamExt;
 use url::Url;
 
-use super::{Response, UrlPolicy};
+use super::{Request, ReqwestTransport, Response, Transport, UrlPolicy};
 use crate::config::EmbedConfig;
 use crate::errors::{BlockReason, EmbedError};
 
 const REDIRECT_STATUSES: [u16; 5] = [301, 302, 303, 307, 308];
-const MAX_BODY: usize = 5_000_000;
 
 /// Sends requests like `Embed\Http\Crawler` with its `CurlClient`.
 ///
-/// Every request goes through [Laravel's HTTP client](https://laravel.com/rust/docs/http-client),
-/// so `client::fake()` answers them in tests. Redirects are followed by hand: each hop is
-/// checked by the [`UrlPolicy`] and its connection pinned to the checked addresses. The
-/// timeout covers the whole chain of redirects.
+/// Each request goes out through a [`Transport`]: the one you set, Laravel's HTTP client inside
+/// a Laravel Rust application (so `client::fake()` answers it in tests), or `reqwest`.
+/// Redirects are followed by hand: each hop is checked by the [`UrlPolicy`] and its connection
+/// pinned to the checked addresses. The timeout covers the whole chain of redirects.
 #[derive(Debug, Clone)]
 pub struct Crawler {
     config: EmbedConfig,
     policy: UrlPolicy,
     headers: Vec<(String, String)>,
+    transport: Option<Arc<dyn Transport>>,
 }
 
 impl Crawler {
@@ -37,6 +37,7 @@ impl Crawler {
             ],
             config,
             policy,
+            transport: None,
         }
     }
 
@@ -60,6 +61,27 @@ impl Crawler {
         self
     }
 
+    /// Send the requests through this transport instead of the default one.
+    #[must_use]
+    pub fn transport(mut self, transport: impl Transport) -> Self {
+        self.transport = Some(Arc::new(transport));
+        self
+    }
+
+    /// The configuration.
+    pub fn config(&self) -> &EmbedConfig {
+        &self.config
+    }
+
+    /// Change the configuration. The `User-Agent` header follows it.
+    pub(crate) fn configure(&mut self, configure: impl FnOnce(&mut EmbedConfig)) {
+        configure(&mut self.config);
+        let user_agent = self.config.user_agent.clone();
+        self.headers
+            .retain(|(header, _)| !header.eq_ignore_ascii_case("user-agent"));
+        self.headers.insert(0, ("User-Agent".to_owned(), user_agent));
+    }
+
     /// `GET` a URL.
     pub async fn get(&self, url: &Url) -> Result<Response, EmbedError> {
         self.get_with(url, &[]).await
@@ -77,7 +99,7 @@ impl Crawler {
         let explicit_referer = request_headers
             .iter()
             .any(|(name, value)| name.eq_ignore_ascii_case("referer") && !value.is_empty());
-        let deadline = (!self.config.timeout.is_zero()).then(|| Instant::now() + *self.config.timeout);
+        let deadline = (!self.config.timeout.is_zero()).then(|| Instant::now() + self.config.timeout);
         let limit = if self.config.max_redirects < 0 {
             50
         } else {
@@ -185,15 +207,10 @@ impl Crawler {
         }
 
         let requests: Vec<_> = urls.iter().map(|url| self.get(url)).collect();
-        let responses: Vec<Result<Response, EmbedError>> = laravel::stream::iter(requests).buffered(8).collect().await;
+        let responses: Vec<Result<Response, EmbedError>> =
+            futures_util::stream::iter(requests).buffered(8).collect().await;
 
         responses.into_iter().collect()
-    }
-
-    fn client(&self) -> Client {
-        Client::new()
-            .connect_timeout(self.config.connect_timeout)
-            .user_agent(&self.config.user_agent)
     }
 
     async fn send(
@@ -203,75 +220,24 @@ impl Crawler {
         pins: &[IpAddr],
         timeout: Option<Duration>,
     ) -> Result<Response, EmbedError> {
-        let verify_ssl = self.config.verify_ssl;
-        let host = url
-            .host_str()
-            .unwrap_or_default()
-            .trim_start_matches('[')
-            .trim_end_matches(']')
-            .to_owned();
-        let port = url.port_or_known_default().unwrap_or(80);
-        let addresses: Vec<SocketAddr> = pins.iter().map(|ip| SocketAddr::new(*ip, port)).collect();
+        let request = Request {
+            url: url.clone(),
+            headers: headers.to_vec(),
+            addresses: pins.to_vec(),
+            timeout,
+            connect_timeout: self.config.connect_timeout,
+            verify_ssl: self.config.verify_ssl,
+        };
 
-        let mut request = self
-            .client()
-            .get(url.as_str())
-            .timeout(timeout.unwrap_or(Duration::ZERO))
-            .configure_transport(move |transport| {
-                let transport = transport
-                    .redirect(client::reqwest::redirect::Policy::none())
-                    .no_proxy()
-                    .resolve_to_addrs(&host, &addresses);
-
-                if verify_ssl {
-                    transport
-                } else {
-                    transport
-                        .tls_danger_accept_invalid_certs(true)
-                        .tls_danger_accept_invalid_hostnames(true)
-                }
-            });
-
-        for (name, value) in headers {
-            if name.eq_ignore_ascii_case("user-agent") {
-                request = request.user_agent(value);
-            } else {
-                request = request.header(name, value);
-            }
+        if let Some(transport) = &self.transport {
+            return transport.send(&request).await;
         }
 
-        let streamed = request
-            .stream()
-            .await
-            .map_err(|error| EmbedError::network(url.as_str(), error.to_string()))?;
-
-        let mut response = Response::new(streamed.status().as_u16(), url.clone());
-
-        for (name, value) in streamed.headers() {
-            response.headers.push((
-                name.as_str().to_owned(),
-                String::from_utf8_lossy(value.as_bytes()).trim().to_owned(),
-            ));
+        #[cfg(feature = "laravel")]
+        if super::LaravelTransport::available() {
+            return super::LaravelTransport.send(&request).await;
         }
 
-        let content_type = response.header_line("content-type").to_lowercase();
-        let binary =
-            !content_type.is_empty() && !["text", "html", "json"].iter().any(|kind| content_type.contains(kind));
-
-        if !binary {
-            let mut chunks = streamed.chunks();
-
-            while let Some(chunk) = chunks.next().await {
-                let chunk = chunk.map_err(|error| EmbedError::network(url.as_str(), error.to_string()))?;
-                let room = MAX_BODY.saturating_sub(response.body.len());
-                response.body.extend_from_slice(&chunk[..chunk.len().min(room)]);
-
-                if response.body.len() >= MAX_BODY {
-                    break;
-                }
-            }
-        }
-
-        Ok(response)
+        ReqwestTransport.send(&request).await
     }
 }

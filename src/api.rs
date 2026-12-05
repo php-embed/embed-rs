@@ -4,7 +4,7 @@
 //! and the APIs of some adapters) answers `get`, and gets `str`, `str_all`, `html`, `int`, `url`,
 //! and `time` for free.
 
-use laravel::time::ZonedDateTime;
+use jiff::ZonedDateTime;
 use serde_json::{Map, Value};
 use url::Url;
 

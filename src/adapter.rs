@@ -2,7 +2,7 @@
 
 use async_trait::async_trait;
 use indexmap::IndexMap;
-use laravel::time::ZonedDateTime;
+use jiff::ZonedDateTime;
 use serde_json::{Map, Value};
 use url::Url;
 

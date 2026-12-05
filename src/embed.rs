@@ -1,23 +1,40 @@
 //! The `Embed` service.
 
-use laravel::container::Inject;
+use std::time::Duration;
+
+use futures_util::StreamExt;
 use serde_json::Value;
 use url::Url;
 
 use crate::config::{EmbedConfig, Settings};
 use crate::errors::EmbedError;
 use crate::extractor_factory::ExtractorFactory;
-use crate::http::{Crawler, UrlPolicy};
+use crate::http::{Crawler, Transport, UrlPolicy};
 use crate::oembed::OEmbed;
 use crate::{Adapter, Extractor, Page};
 
 /// Gets the information of web pages, like `Embed\Embed`.
 ///
-/// Applications rarely build it: the [`EmbedServiceProvider`](crate::EmbedServiceProvider)
-/// registers it as a singleton configured from [`EmbedConfig`], and [`embed::get`](crate::get)
-/// resolves it. To change it, replace it in `src/app.rs`:
+/// Build one with [`Embed::new`], change how it sends requests with the builder methods, and
+/// call [`get`](Self::get). With the `laravel` feature the
+/// [`EmbedServiceProvider`](crate::EmbedServiceProvider) also registers it as a singleton
+/// configured from [`EmbedConfig`], and [`embed::get`](crate::get) resolves it.
 ///
 /// ```no_run
+/// # async fn example() -> Result<(), embed::EmbedError> {
+/// let info = embed::Embed::new()
+///     .setting("twitch:parent", "example.com")
+///     .get("https://www.youtube.com/watch?v=eiHXASgRTcA")
+///     .await?;
+///
+/// let title = info.title();
+/// let code = info.code();
+/// # Ok(()) }
+/// ```
+///
+/// To replace the Laravel Rust singleton in `src/app.rs`:
+///
+/// ```ignore
 /// use embed::{Embed, EmbedConfig};
 /// use laravel::Application;
 ///
@@ -25,7 +42,7 @@ use crate::{Adapter, Extractor, Page};
 ///     .with_services(|app| {
 ///         let config = app.config().section::<EmbedConfig>();
 ///
-///         app.instance(Embed::new(&config).setting("twitch:parent", "example.com"));
+///         app.instance(Embed::with_config(&config).setting("twitch:parent", "example.com"));
 ///     });
 /// ```
 #[derive(Debug, Clone)]
@@ -36,13 +53,18 @@ pub struct Embed {
 
 impl Default for Embed {
     fn default() -> Self {
-        Self::new(&EmbedConfig::default())
+        Self::new()
     }
 }
 
 impl Embed {
+    /// The service with the default configuration.
+    pub fn new() -> Self {
+        Self::with_config(&EmbedConfig::default())
+    }
+
     /// The service with this configuration.
-    pub fn new(config: &EmbedConfig) -> Self {
+    pub fn with_config(config: &EmbedConfig) -> Self {
         Self {
             crawler: Crawler::new(config.clone(), config.url_policy()),
             factory: ExtractorFactory::new(config.settings()),
@@ -52,7 +74,7 @@ impl Embed {
     /// Set a setting for every extractor, like `setSettings()`.
     ///
     /// ```
-    /// let embed = embed::Embed::default()
+    /// let embed = embed::Embed::new()
     ///     .setting("twitch:parent", "example.com")
     ///     .setting("oembed:query_parameters", serde_json::json!({ "maxwidth": 800 }));
     /// ```
@@ -96,7 +118,7 @@ impl Embed {
     /// ```
     /// use serde_json::json;
     ///
-    /// let embed = embed::Embed::default().detector("comments", |info| {
+    /// let embed = embed::Embed::new().detector("comments", |info| {
     ///     json!(info.document().select("#comments .comment").nodes().len())
     /// });
     /// ```
@@ -118,6 +140,58 @@ impl Embed {
     #[must_use]
     pub fn header(mut self, name: &str, value: impl Into<String>) -> Self {
         self.crawler = self.crawler.header(name, value);
+        self
+    }
+
+    /// Send the requests through this transport instead of the default one.
+    ///
+    /// Use it in tests with a [`Fake`](crate::http::Fake), or to send the requests some other
+    /// way. A custom transport is never replaced by Laravel's HTTP client.
+    #[must_use]
+    pub fn transport(mut self, transport: impl Transport) -> Self {
+        self.crawler = self.crawler.transport(transport);
+        self
+    }
+
+    /// How long a request may take, redirects included. Zero means no limit.
+    #[must_use]
+    pub fn timeout(mut self, timeout: Duration) -> Self {
+        self.crawler.configure(|config| config.timeout = timeout);
+        self
+    }
+
+    /// How long to wait for a connection.
+    #[must_use]
+    pub fn connect_timeout(mut self, timeout: Duration) -> Self {
+        self.crawler.configure(|config| config.connect_timeout = timeout);
+        self
+    }
+
+    /// The `User-Agent` of every request.
+    #[must_use]
+    pub fn user_agent(mut self, user_agent: impl Into<String>) -> Self {
+        self.crawler.configure(|config| config.user_agent = user_agent.into());
+        self
+    }
+
+    /// How many redirects to follow. A negative number means 50.
+    #[must_use]
+    pub fn max_redirects(mut self, max_redirects: i64) -> Self {
+        self.crawler.configure(|config| config.max_redirects = max_redirects);
+        self
+    }
+
+    /// Whether to follow redirects at all.
+    #[must_use]
+    pub fn follow_redirects(mut self, follow: bool) -> Self {
+        self.crawler.configure(|config| config.follow_redirects = follow);
+        self
+    }
+
+    /// Whether to verify TLS certificates and host names.
+    #[must_use]
+    pub fn verify_ssl(mut self, verify: bool) -> Self {
+        self.crawler.configure(|config| config.verify_ssl = verify);
         self
     }
 
@@ -144,8 +218,6 @@ impl Embed {
         &self,
         urls: impl IntoIterator<Item = S>,
     ) -> Result<Vec<Extractor>, EmbedError> {
-        use laravel::stream::StreamExt;
-
         let urls = urls
             .into_iter()
             .map(|url| self.parse(url.as_ref()))
@@ -158,7 +230,7 @@ impl Embed {
             .map(|(url, response)| self.extract(url, response, true))
             .collect::<Vec<_>>();
 
-        laravel::stream::iter(extractions)
+        futures_util::stream::iter(extractions)
             .buffered(8)
             .collect::<Vec<_>>()
             .await
@@ -219,6 +291,7 @@ impl Embed {
 }
 
 /// Resolve the `Embed` service registered by the provider.
-pub(crate) async fn service() -> laravel::Result<Inject<Embed>> {
+#[cfg(feature = "laravel")]
+pub(crate) async fn service() -> laravel::Result<laravel::container::Inject<Embed>> {
     laravel::resolve::<Embed>().await
 }

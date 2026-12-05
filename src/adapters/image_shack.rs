@@ -1,5 +1,5 @@
 use async_trait::async_trait;
-use laravel::time::ZonedDateTime;
+use jiff::ZonedDateTime;
 use serde_json::Value;
 use url::Url;
 

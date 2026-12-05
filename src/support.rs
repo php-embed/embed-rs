@@ -4,7 +4,7 @@
 
 use std::sync::LazyLock;
 
-use laravel::time::{Timestamp, ZonedDateTime, civil, tz::TimeZone};
+use jiff::{Timestamp, ZonedDateTime, civil, tz::TimeZone};
 use regex::Regex;
 use url::Url;
 
@@ -416,7 +416,7 @@ pub fn parse_time(value: &str) -> Option<ZonedDateTime> {
 }
 
 fn parse_date_time(value: &str) -> Option<ZonedDateTime> {
-    use laravel::time::fmt::{rfc2822, strtime};
+    use jiff::fmt::{rfc2822, strtime};
 
     if value.is_empty() {
         return None;
@@ -430,7 +430,7 @@ fn parse_date_time(value: &str) -> Option<ZonedDateTime> {
 
     for candidate in [value, normalized.as_str()] {
         if let Ok(timestamp) = candidate.parse::<Timestamp>() {
-            let offset = offset_of(candidate).unwrap_or(laravel::time::tz::Offset::UTC);
+            let offset = offset_of(candidate).unwrap_or(jiff::tz::Offset::UTC);
             return Some(timestamp.to_zoned_datetime(TimeZone::fixed(offset)));
         }
     }
@@ -493,11 +493,11 @@ fn parse_date_time(value: &str) -> Option<ZonedDateTime> {
     None
 }
 
-fn offset_of(value: &str) -> Option<laravel::time::tz::Offset> {
+fn offset_of(value: &str) -> Option<jiff::tz::Offset> {
     static OFFSET: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"([+-])(\d{2}):?(\d{2})$").unwrap());
 
     if value.ends_with('Z') || value.ends_with('z') {
-        return Some(laravel::time::tz::Offset::UTC);
+        return Some(jiff::tz::Offset::UTC);
     }
 
     let captures = OFFSET.captures(value)?;
@@ -505,7 +505,7 @@ fn offset_of(value: &str) -> Option<laravel::time::tz::Offset> {
     let hours: i32 = captures[2].parse().ok()?;
     let minutes: i32 = captures[3].parse().ok()?;
 
-    laravel::time::tz::Offset::from_seconds(sign * (hours * 3600 + minutes * 60)).ok()
+    jiff::tz::Offset::from_seconds(sign * (hours * 3600 + minutes * 60)).ok()
 }
 
 /// Whether any of the values is empty, like `Embed\isEmpty()`.
@@ -605,5 +605,18 @@ mod tests {
         assert_eq!(numeric(" 1.5"), Some(1.5));
         assert_eq!(numeric("12px"), None);
         assert_eq!(numeric(""), None);
+    }
+}
+
+/// Report a failed request that Embed recovers from, as PHP passes it to the client's logger.
+///
+/// It is logged with `tracing` and, inside a Laravel Rust application, also passed to
+/// [`laravel::report`](https://laravel.com/rust/docs/errors).
+pub fn report(error: &crate::EmbedError) {
+    tracing::warn!(target: "embed", %error, "request failed");
+
+    #[cfg(feature = "laravel")]
+    if laravel::context::Context::current().is_some() {
+        laravel::report(laravel::Error::msg(error.to_string()));
     }
 }

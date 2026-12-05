@@ -784,6 +784,33 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5ab6bbd053d3cdc62ba3de82aae11530a97bbd5b3a572fbdbcd0f0e545e3ff21"
 
 [[package]]
+name = "embed-rs"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "encoding_rs",
+ "futures-util",
+ "html-escape",
+ "html5ever",
+ "indexmap",
+ "jiff 1.1.0",
+ "laravel-rust",
+ "md-5 0.10.6",
+ "quick-xml",
+ "regex",
+ "reqwest",
+ "rustls",
+ "scraper",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "url",
+]
+
+[[package]]
 name = "encode_unicode"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1562,28 +1589,6 @@ dependencies = [
  "cfg-if",
  "futures-util",
  "wasm-bindgen",
-]
-
-[[package]]
-name = "laravel-embed"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "encoding_rs",
- "html-escape",
- "html5ever",
- "indexmap",
- "laravel-rust",
- "md-5 0.10.6",
- "quick-xml",
- "regex",
- "scraper",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "url",
 ]
 
 [[package]]

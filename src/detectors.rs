@@ -6,9 +6,9 @@
 use std::sync::LazyLock;
 
 use indexmap::IndexMap;
-use laravel::time::ZonedDateTime;
-use laravel::time::civil::Date;
-use laravel::time::tz::TimeZone;
+use jiff::ZonedDateTime;
+use jiff::civil::Date;
+use jiff::tz::TimeZone;
 use regex::Regex;
 use url::Url;
 
@@ -570,11 +570,7 @@ fn published_time_from_path(path: &str) -> Option<ZonedDateTime> {
     // PHP's date_create_from_format() rolls invalid dates over, like 2020/02/31 to March 2.
     let date = Date::new(year, 1, 1).ok()?;
     let date = date
-        .checked_add(
-            laravel::time::Span::new()
-                .months(i64::from(month) - 1)
-                .days(i64::from(day) - 1),
-        )
+        .checked_add(jiff::Span::new().months(i64::from(month) - 1).days(i64::from(day) - 1))
         .ok()?;
 
     date.to_zoned_datetime(TimeZone::UTC).ok()

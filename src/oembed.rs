@@ -195,13 +195,13 @@ impl OEmbed {
     /// Request an endpoint and read its JSON or XML, like `OEmbed::fetchData()`.
     ///
     /// A refused endpoint gives no data, like the PHP version. A failed request gives no data
-    /// either, and is [reported](https://laravel.com/rust/docs/errors).
+    /// either, and is [reported](crate::support::report).
     pub async fn fetch(crawler: &Crawler, endpoint: &Endpoint) -> Map<String, Value> {
         let response = match crawler.get(&endpoint.url).await {
             Ok(response) => response,
             Err(error) => {
                 if !error.is_blocked() {
-                    laravel::report(laravel::Error::msg(error.to_string()));
+                    crate::support::report(&error);
                 }
                 return Map::new();
             }

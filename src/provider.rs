@@ -32,5 +32,5 @@ impl ServiceProvider for EmbedServiceProvider {
 /// The `Embed` service, configured from the `embed` section.
 #[singleton]
 async fn embed(config: Section<EmbedConfig>) -> laravel::Result<Embed> {
-    Ok(Embed::new(&config))
+    Ok(Embed::with_config(&config))
 }

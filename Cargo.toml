@@ -1,35 +1,52 @@
 [package]
-name = "laravel-embed"
+name = "embed-rs"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
-description = "Embed para Laravel Rust: obtiene la información de cualquier página web (oEmbed, Open Graph, Twitter Cards, JSON-LD). Port de php-embed/Embed 4.8.0."
+description = "Obtiene la información de cualquier página web (oEmbed, Open Graph, Twitter Cards, JSON-LD), en Rust o en Laravel Rust. Port de php-embed/Embed 4.8.0."
 license = "MIT"
 readme = "README.md"
 keywords = ["laravel", "oembed", "opengraph", "embed", "json-ld"]
 categories = ["web-programming"]
-include = ["src/**", "resources/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+include = ["src/**", "resources/**", "examples/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [lib]
 name = "embed"
 
+[features]
+default = []
+# Integración con Laravel Rust: proveedor, fachada, configuración `EMBED_*`, comando y `client::fake()`.
+laravel = ["dep:laravel-rust"]
+
 [dependencies]
 async-trait = "0.1"
 encoding_rs = "0.8"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
 html-escape = "0.2"
 html5ever = "0.40"
 indexmap = { version = "2", features = ["serde"] }
-laravel-rust = { version = "0.2", default-features = false }
+jiff = "1.1"
+laravel-rust = { version = "0.2", default-features = false, optional = true }
 quick-xml = "0.38"
 regex = "1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
 scraper = { version = "0.29", default-features = false, features = ["atomic"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 thiserror = "2"
-tokio = { version = "1", features = ["net"] }
+tokio = { version = "1", features = ["net", "time"] }
+tracing = "0.1"
 url = "2"
 
 [dev-dependencies]
 base64 = "0.22"
 md-5 = "0.10"
-tokio = { version = "1", features = ["io-util", "time"] }
+tokio = { version = "1", features = ["io-util", "macros", "rt-multi-thread", "time"] }
+
+[[example]]
+name = "standalone"
+
+[[test]]
+name = "package"
+required-features = ["laravel"]

@@ -219,12 +219,12 @@ mod tests {
         }
     }
 
-    #[laravel::test]
+    #[tokio::test]
     async fn public_urls_pass() {
         assert!(check(&public(), "https://example.com/page").await.is_ok());
     }
 
-    #[laravel::test]
+    #[tokio::test]
     async fn private_targets_are_blocked() {
         let policy = public();
 
@@ -260,7 +260,7 @@ mod tests {
         );
     }
 
-    #[laravel::test]
+    #[tokio::test]
     async fn allowlists_and_ports() {
         let policy = UrlPolicy::default()
             .with_resolver(|_| vec!["192.168.50.202".to_owned()])
