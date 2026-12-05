@@ -3,15 +3,13 @@
 mod common;
 
 use common::{html, json, paths, public_embed};
+use embed::http::Request;
 use embed::{BlockReason, EmbedError, Source};
-use laravel::http::client::{self, Request};
-use laravel::testing::prelude::*;
 use serde_json::json;
 
-#[laravel::test(app = common::create)]
-async fn relative_resources_stay_absolute_and_are_not_fetched(app: Application) {
-    let _ = &app;
-    let http = client::fake().with("*", |request: &Request| {
+#[tokio::test]
+async fn relative_resources_stay_absolute_and_are_not_fetched() {
+    let http = common::fake().with("*", |request: &Request| {
         if request.url().ends_with("/oembed.json") {
             return json(&json!({ "title": "From oEmbed", "type": "link" }));
         }
@@ -44,10 +42,9 @@ async fn relative_resources_stay_absolute_and_are_not_fetched(app: Application) 
     assert_eq!(paths(&http), ["public.test/article", "public.test/oembed.json"]);
 }
 
-#[laravel::test(app = common::create)]
-async fn a_blocked_oembed_endpoint_is_skipped(app: Application) {
-    let _ = &app;
-    let http = client::fake().with(
+#[tokio::test]
+async fn a_blocked_oembed_endpoint_is_skipped() {
+    let http = common::fake().with(
         "*",
         html(
             r#"<html><head><title>Stay here</title><link rel="alternate" type="application/json+oembed" href="http://127.0.0.1/leak.json"></head></html>"#,
@@ -61,10 +58,9 @@ async fn a_blocked_oembed_endpoint_is_skipped(app: Application) {
     assert_eq!(paths(&http), ["public.test/page"]);
 }
 
-#[laravel::test(app = common::create)]
-async fn a_blocked_meta_refresh_is_ignored(app: Application) {
-    let _ = &app;
-    let http = client::fake().with(
+#[tokio::test]
+async fn a_blocked_meta_refresh_is_ignored() {
+    let http = common::fake().with(
         "*",
         html(r#"<html><head><title>Stay</title><meta http-equiv="refresh" content="0;url=http://127.0.0.1/internal"></head></html>"#),
     );
@@ -75,10 +71,9 @@ async fn a_blocked_meta_refresh_is_ignored(app: Application) {
     http.assert_sent_count(1);
 }
 
-#[laravel::test(app = common::create)]
-async fn the_client_does_not_receive_a_blocked_url(app: Application) {
-    let _ = &app;
-    let http = client::fake().with("*", html("<html></html>"));
+#[tokio::test]
+async fn the_client_does_not_receive_a_blocked_url() {
+    let http = common::fake().with("*", html("<html></html>"));
 
     let error = public_embed().get("http://127.0.0.1/secret").await.unwrap_err();
 
@@ -95,10 +90,9 @@ async fn the_client_does_not_receive_a_blocked_url(app: Application) {
     http.assert_nothing_sent();
 }
 
-#[laravel::test(app = common::create)]
-async fn every_parallel_url_is_validated_before_sending(app: Application) {
-    let _ = &app;
-    let http = client::fake().with("*", html("<html></html>"));
+#[tokio::test]
+async fn every_parallel_url_is_validated_before_sending() {
+    let http = common::fake().with("*", html("<html></html>"));
 
     let error = public_embed()
         .get_multi(["http://public.test/a", "http://127.0.0.1/secret"])
@@ -118,16 +112,15 @@ async fn every_parallel_url_is_validated_before_sending(app: Application) {
     http.assert_nothing_sent();
 }
 
-#[laravel::test(app = common::create)]
-async fn a_redirect_to_a_private_address_is_blocked(app: Application) {
-    let _ = &app;
-    let http = client::fake().with("*", |request: &Request| {
+#[tokio::test]
+async fn a_redirect_to_a_private_address_is_blocked() {
+    let http = common::fake().with("*", |request: &Request| {
         if request.url().contains("public.test") {
-            client::response()
+            common::response()
                 .status(302)
                 .header("location", "http://169.254.169.254/latest/meta-data")
         } else {
-            client::response().body("secret")
+            common::response().body("secret")
         }
     });
 
@@ -149,14 +142,14 @@ async fn a_redirect_to_a_private_address_is_blocked(app: Application) {
 const ALLOWED: &str = "https://allowed.example/";
 
 /// The Vimeo oEmbed endpoint returns the full data only with a Referer of an allowed domain.
-fn vimeo(oembed_status: u16) -> laravel::http::client::HttpFake {
-    client::fake().with("*", move |request: &Request| {
+fn vimeo(oembed_status: u16) -> embed::http::Fake {
+    common::fake().with("*", move |request: &Request| {
         if !request.url().contains("/api/oembed.json") {
             return html("<!DOCTYPE html><html><head><title>Vimeo</title></head><body></body></html>");
         }
 
         if oembed_status != 200 {
-            return client::response()
+            return common::response()
                 .status(oembed_status)
                 .header("content-type", "text/html")
                 .body("404 Not Found");
@@ -185,9 +178,8 @@ fn vimeo(oembed_status: u16) -> laravel::http::client::HttpFake {
     })
 }
 
-#[laravel::test(app = common::create)]
-async fn the_referer_of_the_crawler_reaches_the_oembed_endpoint(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn the_referer_of_the_crawler_reaches_the_oembed_endpoint() {
     let http = vimeo(200);
 
     let info = public_embed()
@@ -212,9 +204,8 @@ async fn the_referer_of_the_crawler_reaches_the_oembed_endpoint(app: Application
     assert_eq!(endpoints[0].header("referer"), Some(ALLOWED));
 }
 
-#[laravel::test(app = common::create)]
-async fn without_referer_the_response_is_simplified(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn without_referer_the_response_is_simplified() {
     let _http = vimeo(200);
 
     let info = public_embed().get("https://vimeo.com/304219740").await.unwrap();
@@ -225,9 +216,8 @@ async fn without_referer_the_response_is_simplified(app: Application) {
     assert!(info.code().is_some());
 }
 
-#[laravel::test(app = common::create)]
-async fn a_failed_oembed_request_returns_no_data(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_failed_oembed_request_returns_no_data() {
     let _http = vimeo(404);
 
     let info = public_embed().get("https://vimeo.com/304219740").await.unwrap();

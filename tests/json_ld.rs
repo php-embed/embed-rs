@@ -6,8 +6,6 @@ mod common;
 use common::{html, paths, public_embed};
 use embed::Source;
 use embed::json_ld::DocumentLoader;
-use laravel::http::client;
-use laravel::testing::prelude::*;
 use serde_json::{Value, json};
 
 fn page(context: Value) -> String {
@@ -23,10 +21,9 @@ fn published(info: &embed::Extractor) -> Option<String> {
         .map(|time| time.strftime("%Y-%m-%d %H:%M:%S").to_string())
 }
 
-#[laravel::test(app = common::create)]
-async fn a_loopback_context_is_not_requested(app: Application) {
-    let _ = &app;
-    let http = client::fake().with("*", html(page(json!("http://127.0.0.1:8080/go?to=/secret"))));
+#[tokio::test]
+async fn a_loopback_context_is_not_requested() {
+    let http = common::fake().with("*", html(page(json!("http://127.0.0.1:8080/go?to=/secret"))));
 
     let info = public_embed().get("http://public.test/article").await.unwrap();
 
@@ -35,10 +32,8 @@ async fn a_loopback_context_is_not_requested(app: Application) {
     assert_eq!(paths(&http), ["public.test/article"]);
 }
 
-#[laravel::test(app = common::create)]
-async fn the_schema_org_context_resolves_without_network(app: Application) {
-    let _ = &app;
-
+#[tokio::test]
+async fn the_schema_org_context_resolves_without_network() {
     for context in [
         "http://schema.org",
         "https://schema.org",
@@ -56,7 +51,7 @@ async fn the_schema_org_context_resolves_without_network(app: Application) {
         "https://schema.org/.jsonld",
         "https://schema.org/docs/jsonldcontext.jsonld?hl=en#vocab",
     ] {
-        let http = client::fake().with("*", html(page(json!(context))));
+        let http = common::fake().with("*", html(page(json!(context))));
 
         let info = public_embed().get("http://public.test/article").await.unwrap();
 
@@ -69,10 +64,9 @@ async fn the_schema_org_context_resolves_without_network(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn the_schema_org_context_in_an_array_still_resolves(app: Application) {
-    let _ = &app;
-    let http = client::fake().with("*", html(page(json!(["https://schema.org/", { "@language": "en" }]))));
+#[tokio::test]
+async fn the_schema_org_context_in_an_array_still_resolves() {
+    let http = common::fake().with("*", html(page(json!(["https://schema.org/", { "@language": "en" }]))));
 
     let info = public_embed().get("http://public.test/article").await.unwrap();
 
@@ -80,10 +74,8 @@ async fn the_schema_org_context_in_an_array_still_resolves(app: Application) {
     assert_eq!(paths(&http), ["public.test/article"]);
 }
 
-#[laravel::test(app = common::create)]
-async fn an_unknown_context_does_not_break_the_extraction(app: Application) {
-    let _ = &app;
-
+#[tokio::test]
+async fn an_unknown_context_does_not_break_the_extraction() {
     for context in [
         "https://example.test/context.jsonld",
         "https://schema.org/Person",
@@ -92,7 +84,7 @@ async fn an_unknown_context_does_not_break_the_extraction(app: Application) {
         "http://169.254.169.254/latest/meta-data/",
         "file:///etc/passwd",
     ] {
-        let http = client::fake().with("*", html(page(json!(context))));
+        let http = common::fake().with("*", html(page(json!(context))));
 
         let info = public_embed().get("http://public.test/article").await.unwrap();
 
@@ -103,13 +95,12 @@ async fn an_unknown_context_does_not_break_the_extraction(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn malformed_json_ld_does_not_break_the_extraction(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn malformed_json_ld_does_not_break_the_extraction() {
     let invalid_json = r#"<!DOCTYPE html><html><head><title>Page title</title><script type="application/ld+json">{not json</script></head></html>"#;
 
     for body in [invalid_json.to_owned(), page(json!({ "@vocab": [] }))] {
-        let http = client::fake().with("*", html(body));
+        let http = common::fake().with("*", html(body));
 
         let info = public_embed().get("http://public.test/article").await.unwrap();
 
@@ -119,7 +110,7 @@ async fn malformed_json_ld_does_not_break_the_extraction(app: Application) {
     }
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn the_loader_does_not_read_local_files_or_remote_urls() {
     let path = std::env::temp_dir().join(format!("embed-jsonld-{}", std::process::id()));
     std::fs::write(&path, "SENTINEL-DO-NOT-LOAD").unwrap();

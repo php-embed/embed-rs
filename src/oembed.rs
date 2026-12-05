@@ -75,10 +75,10 @@ impl Endpoint {
 /// The oEmbed data of a page, like `Embed\OEmbed`.
 ///
 /// ```no_run
-/// # async fn example() -> laravel::Result<()> {
+/// # async fn example() -> Result<(), embed::EmbedError> {
 /// use embed::Source;
 ///
-/// let info = embed::get("https://www.youtube.com/watch?v=eiHXASgRTcA").await?;
+/// let info = embed::Embed::new().get("https://www.youtube.com/watch?v=eiHXASgRTcA").await?;
 ///
 /// let html = info.oembed().html("html");
 /// let author = info.oembed().str("author_name");

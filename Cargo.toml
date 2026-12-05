@@ -50,3 +50,6 @@ name = "standalone"
 [[test]]
 name = "package"
 required-features = ["laravel"]
+
+[package.metadata.docs.rs]
+all-features = true

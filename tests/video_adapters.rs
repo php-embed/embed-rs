@@ -4,7 +4,6 @@ mod common;
 
 use common::{page, public_embed, routes};
 use embed::Extractor;
-use laravel::testing::prelude::*;
 use serde_json::json;
 
 async fn get(url: &str) -> Extractor {
@@ -17,9 +16,8 @@ fn code(info: &Extractor) -> String {
         .unwrap_or_else(|| panic!("{} has no code", info.url()))
 }
 
-#[laravel::test(app = common::create)]
-async fn an_hls_open_graph_video_has_no_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn an_hls_open_graph_video_has_no_iframe() {
     let _http = routes(
         &[(
             "/",
@@ -31,18 +29,16 @@ async fn an_hls_open_graph_video_has_no_iframe(app: Application) {
     assert!(get("http://public.test/").await.code().is_none());
 }
 
-#[laravel::test(app = common::create)]
-async fn an_hls_open_graph_video_type_has_no_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn an_hls_open_graph_video_type_has_no_iframe() {
     let head = r#"<meta property="og:video" content="https://media.public.test/clip/stream"><meta property="og:video:type" content="application/x-mpegURL">"#;
     let _http = routes(&[("/", &page(head))], 404);
 
     assert!(get("http://public.test/").await.code().is_none());
 }
 
-#[laravel::test(app = common::create)]
-async fn another_open_graph_video_still_builds_an_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn another_open_graph_video_still_builds_an_iframe() {
     let _http = routes(
         &[(
             "/",
@@ -54,9 +50,8 @@ async fn another_open_graph_video_still_builds_an_iframe(app: Application) {
     assert!(code(&get("http://public.test/").await).contains(r#"<iframe src="https://player.public.test/embed/1""#));
 }
 
-#[laravel::test(app = common::create)]
-async fn a_kick_channel_builds_a_player_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_kick_channel_builds_a_player_iframe() {
     let _http = routes(&[("/xqc", &page(""))], 404);
 
     let info = get("https://kick.com/xqc").await;
@@ -69,18 +64,16 @@ async fn a_kick_channel_builds_a_player_iframe(app: Application) {
     assert_eq!((code.width, code.height), (Some(640), Some(360)));
 }
 
-#[laravel::test(app = common::create)]
-async fn a_kick_clip_has_no_hls_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_kick_clip_has_no_hls_iframe() {
     let head = r#"<meta property="og:video" content="https://clips.kick.com/clips/8d/clip_01ABC/playlist.m3u8">"#;
     let _http = routes(&[("/xqc/clips/clip_01ABC", &page(head))], 404);
 
     assert!(get("https://kick.com/xqc/clips/clip_01ABC").await.code().is_none());
 }
 
-#[laravel::test(app = common::create)]
-async fn a_kick_video_reads_the_api(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_kick_video_reads_the_api() {
     let uuid = "4aeefefc-cd67-413e-8107-14327b21f5a3";
     let video = json!({
         "uuid": uuid,
@@ -116,9 +109,8 @@ async fn a_kick_video_reads_the_api(app: Application) {
     assert!(info.code().is_none());
 }
 
-#[laravel::test(app = common::create)]
-async fn a_twitch_video_iframe_uses_the_video_parameter(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_twitch_video_iframe_uses_the_video_parameter() {
     let _http = routes(&[("/videos/72749628", &page(""))], 404);
 
     let info = public_embed()
@@ -133,9 +125,8 @@ async fn a_twitch_video_iframe_uses_the_video_parameter(app: Application) {
     );
 }
 
-#[laravel::test(app = common::create)]
-async fn a_twitch_clip_iframe_has_the_parent(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_twitch_clip_iframe_has_the_parent() {
     let expected = r#"src="https://clips.twitch.tv/embed?clip=IncredulousAbstemiousFennelImGlitch&amp;parent=example.com&amp;autoplay=false""#;
     let _http = routes(
         &[
@@ -154,9 +145,8 @@ async fn a_twitch_clip_iframe_has_the_parent(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn a_twitch_clip_without_parent_has_no_code(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_twitch_clip_without_parent_has_no_code() {
     let _http = routes(
         &[("/twitchdev/clip/IncredulousAbstemiousFennelImGlitch", &page(""))],
         404,
@@ -173,9 +163,8 @@ async fn a_twitch_clip_without_parent_has_no_code(app: Application) {
 const BILIBILI_ERROR: &str = r#"<!DOCTYPE html><html><head><title>出错啦! - bilibili.com</title><meta name="description" content="bilibili是国内知名的视频弹幕网站"></head><body></body></html>"#;
 const BILIBILI_MISSING: &str = r#"<!DOCTYPE html><html><head><title>视频去哪了呢？_哔哩哔哩_bilibili</title><meta name="description" content="{$0}, 视频播放量 undefined"></head><body></body></html>"#;
 
-#[laravel::test(app = common::create)]
-async fn a_bilibili_bvid_builds_a_player_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_bilibili_bvid_builds_a_player_iframe() {
     let _http = routes(&[("/video/BV1GJ411x7h7", BILIBILI_ERROR)], 403);
 
     let info = get("https://www.bilibili.com/video/BV1GJ411x7h7/?spm_id_from=333.1007").await;
@@ -188,9 +177,8 @@ async fn a_bilibili_bvid_builds_a_player_iframe(app: Application) {
     assert_eq!((code.width, code.height), (Some(640), Some(360)));
 }
 
-#[laravel::test(app = common::create)]
-async fn a_bilibili_aid_builds_a_player_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_bilibili_aid_builds_a_player_iframe() {
     let _http = routes(&[("/video/av170001", BILIBILI_ERROR)], 403);
 
     assert!(
@@ -198,9 +186,8 @@ async fn a_bilibili_aid_builds_a_player_iframe(app: Application) {
     );
 }
 
-#[laravel::test(app = common::create)]
-async fn the_bilibili_error_page_has_no_metadata(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn the_bilibili_error_page_has_no_metadata() {
     for body in [BILIBILI_ERROR, BILIBILI_MISSING] {
         let _http = routes(&[("/video/BV1GJ411x7h7", body)], 403);
 
@@ -213,9 +200,8 @@ async fn the_bilibili_error_page_has_no_metadata(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn the_bilibili_template_description_is_discarded(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn the_bilibili_template_description_is_discarded() {
     let _http = routes(
         &[(
             "/video/BV1GJ411x7h7",
@@ -230,9 +216,8 @@ async fn the_bilibili_template_description_is_discarded(app: Application) {
     assert_eq!(info.description(), None);
 }
 
-#[laravel::test(app = common::create)]
-async fn a_bilibili_video_page_keeps_the_metadata(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_bilibili_video_page_keeps_the_metadata() {
     let head = r#"<meta property="og:title" content="Video title"><meta property="og:image" content="https://i0.hdslb.com/bfs/archive/cover.jpg">"#;
     let _http = routes(&[("/video/BV1GJ411x7h7", &page(head))], 403);
 
@@ -245,9 +230,8 @@ async fn a_bilibili_video_page_keeps_the_metadata(app: Application) {
     );
 }
 
-#[laravel::test(app = common::create)]
-async fn pages_without_a_video_have_no_player(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn pages_without_a_video_have_no_player() {
     let _http = routes(&[("/", &page(""))], 403);
 
     for url in [
@@ -261,9 +245,8 @@ async fn pages_without_a_video_have_no_player(app: Application) {
 
 const YOUKU: &str = r#"<iframe src="https://player.youku.com/embed/XNTk1MTU4MDQ0OA%3D%3D" frameborder="0" allowfullscreen="true" scrolling="no" width="640" height="360"></iframe>"#;
 
-#[laravel::test(app = common::create)]
-async fn youku_builds_a_player_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn youku_builds_a_player_iframe() {
     let _http = routes(&[("/v_show/id_XNTk1MTU4MDQ0OA==.html", &page(""))], 403);
 
     let info = get("https://v.youku.com/v_show/id_XNTk1MTU4MDQ0OA==.html?spm=a2hja.12701474").await;
@@ -273,9 +256,8 @@ async fn youku_builds_a_player_iframe(app: Application) {
     assert_eq!((code.width, code.height), (Some(640), Some(360)));
 }
 
-#[laravel::test(app = common::create)]
-async fn a_blocked_youku_request_still_has_a_player(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_blocked_youku_request_still_has_a_player() {
     let _http = routes(&[], 403);
 
     assert!(
@@ -283,9 +265,8 @@ async fn a_blocked_youku_request_still_has_a_player(app: Application) {
     );
 }
 
-#[laravel::test(app = common::create)]
-async fn tudou_builds_a_player_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn tudou_builds_a_player_iframe() {
     let _http = routes(&[("/v_show/id_XNjU2OTUwNzk2MA==.html", &page(""))], 403);
     let expected = YOUKU.replace("XNTk1MTU4MDQ0OA", "XNjU2OTUwNzk2MA");
 
@@ -301,9 +282,8 @@ async fn tudou_builds_a_player_iframe(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn net_ease_builds_a_player_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn net_ease_builds_a_player_iframe() {
     let _http = routes(
         &[("/song", &page("")), ("/album", &page("")), ("/playlist", &page(""))],
         403,
@@ -330,9 +310,8 @@ async fn net_ease_builds_a_player_iframe(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn the_net_ease_fragment_route_is_requested_as_a_path(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn the_net_ease_fragment_route_is_requested_as_a_path() {
     let http = routes(&[("/song", &page(""))], 403);
 
     let info = get("https://music.163.com/#/song?id=186016").await;
@@ -342,9 +321,8 @@ async fn the_net_ease_fragment_route_is_requested_as_a_path(app: Application) {
     assert_eq!(info.url().as_str(), "https://music.163.com/song?id=186016");
 }
 
-#[laravel::test(app = common::create)]
-async fn the_net_ease_author_comes_from_the_description(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn the_net_ease_author_comes_from_the_description() {
     let _http = routes(
         &[(
             "/song",
@@ -359,10 +337,8 @@ async fn the_net_ease_author_comes_from_the_description(app: Application) {
     );
 }
 
-#[laravel::test(app = common::create)]
-async fn a_net_ease_mv_gets_metadata_only(app: Application) {
-    let _ = &app;
-
+#[tokio::test]
+async fn a_net_ease_mv_gets_metadata_only() {
     for url in [
         "https://music.163.com/mv?id=5436712",
         "https://music.163.com/#/mv?id=5436712",
@@ -383,10 +359,8 @@ async fn a_net_ease_mv_gets_metadata_only(app: Application) {
 
 const TENCENT: &str = "<!DOCTYPE html><html><head><title>腾讯视频</title></head><body></body></html>";
 
-#[laravel::test(app = common::create)]
-async fn tencent_video_builds_a_player_iframe(app: Application) {
-    let _ = &app;
-
+#[tokio::test]
+async fn tencent_video_builds_a_player_iframe() {
     for (url, path) in [
         (
             "https://v.qq.com/x/cover/mzc002001bk7moh/w41029n1rrv.html",
@@ -412,9 +386,8 @@ async fn tencent_video_builds_a_player_iframe(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn a_tencent_video_cover_without_vid_has_no_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_tencent_video_cover_without_vid_has_no_iframe() {
     let _http = routes(&[("/x/cover/mzc002001bk7moh.html", TENCENT)], 403);
 
     assert!(

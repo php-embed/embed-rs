@@ -16,9 +16,8 @@ use crate::{Adapter, Extractor, Page};
 /// Gets the information of web pages, like `Embed\Embed`.
 ///
 /// Build one with [`Embed::new`], change how it sends requests with the builder methods, and
-/// call [`get`](Self::get). With the `laravel` feature the
-/// [`EmbedServiceProvider`](crate::EmbedServiceProvider) also registers it as a singleton
-/// configured from [`EmbedConfig`], and [`embed::get`](crate::get) resolves it.
+/// call [`get`](Self::get). With the `laravel` feature the `EmbedServiceProvider` also
+/// registers it as a singleton configured from [`EmbedConfig`], and `embed::get` resolves it.
 ///
 /// ```no_run
 /// # async fn example() -> Result<(), embed::EmbedError> {

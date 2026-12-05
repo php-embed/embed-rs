@@ -5,13 +5,12 @@ mod common;
 
 use common::{embed, fake_recordings, html, json, page, public_embed};
 use embed::EmbedCode;
+use embed::http::Request;
 use embed::support::{clean, is_http, resolve_uri};
-use laravel::http::client::{self, Request};
-use laravel::testing::prelude::*;
 use serde_json::json;
 use url::Url;
 
-#[laravel::test]
+#[tokio::test]
 async fn the_embed_code_ratio_is_the_height_as_a_percentage_of_the_width() {
     let ratio = EmbedCode::new("<iframe></iframe>", Some(380), Some(120)).ratio.unwrap();
     assert!((ratio - 31.579).abs() < 0.001);
@@ -32,7 +31,7 @@ async fn the_embed_code_ratio_is_the_height_as_a_percentage_of_the_width() {
     }
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn the_embed_code_serializes_to_json() {
     let json = serde_json::to_value(EmbedCode::new("<div>test</div>", Some(640), Some(480))).unwrap();
 
@@ -42,7 +41,7 @@ async fn the_embed_code_serializes_to_json() {
     assert!((json["ratio"].as_f64().unwrap() - 75.0).abs() < 0.001);
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn the_embed_code_is_its_html_as_a_string() {
     let html = r#"<iframe src="https://example.com"></iframe>"#;
 
@@ -53,7 +52,7 @@ async fn the_embed_code_is_its_html_as_a_string() {
     assert_eq!((code.width, code.height, code.ratio), (None, None, None));
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn is_http_knows_web_urls() {
     for (url, expected) in [
         ("https://foo.com", true),
@@ -71,7 +70,7 @@ async fn is_http_knows_web_urls() {
     }
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn resolve_uri_keeps_the_base_port() {
     let base = Url::parse("http://h:8080/a/b").unwrap();
     let resolve = |uri| resolve_uri(&base, uri).unwrap().to_string();
@@ -82,7 +81,7 @@ async fn resolve_uri_keeps_the_base_port() {
     assert_eq!(resolve("https://other.example:9/z"), "https://other.example:9/z");
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn clean_keeps_a_less_than_sign_that_is_not_a_tag() {
     assert_eq!(
         clean("Brytere =&lt;250A | Shop", false).as_deref(),
@@ -99,9 +98,8 @@ async fn clean_keeps_a_less_than_sign_that_is_not_a_tag() {
     );
 }
 
-#[laravel::test(app = common::create)]
-async fn the_document_selects_and_removes_elements(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn the_document_selects_and_removes_elements() {
     let (_http, _misses) = fake_recordings();
 
     let info = embed().get("http://www.wired.com/?p=2064839").await.unwrap();
@@ -112,9 +110,8 @@ async fn the_document_selects_and_removes_elements(app: Application) {
     assert_eq!(document.select("p").nodes().len(), 0);
 }
 
-#[laravel::test(app = common::create)]
-async fn the_document_supports_selector_lists(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn the_document_supports_selector_lists() {
     let (_http, _misses) = fake_recordings();
     let selector = "[aria-hidden],[hidden],meta,style,canvas,svg,form,script,template,link,.hidden";
 
@@ -132,12 +129,10 @@ async fn the_document_supports_selector_lists(app: Application) {
     assert_eq!(document.select(selector).nodes().len(), 0);
 }
 
-#[laravel::test(app = common::create)]
-async fn an_empty_or_zero_username_does_not_build_an_author_url(app: Application) {
-    let _ = &app;
-
+#[tokio::test]
+async fn an_empty_or_zero_username_does_not_build_an_author_url() {
     for owner in ["", "0"] {
-        let _http = client::fake().with("*", move |request: &Request| {
+        let _http = common::fake().with("*", move |request: &Request| {
             if request.url().ends_with(".json") {
                 json(&json!({ "owner": owner }))
             } else {
@@ -154,9 +149,8 @@ async fn an_empty_or_zero_username_does_not_build_an_author_url(app: Application
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn several_urls_are_requested_in_parallel(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn several_urls_are_requested_in_parallel() {
     let (_http, _misses) = fake_recordings();
 
     let infos = embed()

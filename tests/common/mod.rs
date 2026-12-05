@@ -1,37 +1,59 @@
-//! Shared helpers for the package tests: the application, and the recorded responses of the
-//! PHP test suite answered through `client::fake()`, without network.
+//! Shared helpers for the package tests: the recorded responses of the PHP test suite,
+//! answered by a [`Fake`] transport, without network.
 
 #![allow(dead_code)]
 
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
+use async_trait::async_trait;
 use base64::Engine;
-use embed::{Embed, EmbedConfig, EmbedServiceProvider, UrlPolicy};
-use laravel::foundation::ApplicationBuilder;
-use laravel::http::client::{self, FakeResponse, HttpFake, Request};
-use laravel::testing::prelude::*;
+pub use embed::http::response;
+use embed::http::{Fake, FakeHandler, FakeResponse, Request, Transport};
+use embed::{Embed, EmbedError, UrlPolicy};
 use md5::{Digest, Md5};
 use serde_json::Value;
 use url::Url;
 
-pub fn configure() -> ApplicationBuilder {
-    Application::configure()
-        .for_testing(env!("CARGO_MANIFEST_DIR"))
-        .with_providers(|providers| {
-            providers.add(EmbedServiceProvider);
-        })
+thread_local! {
+    static FAKE: RefCell<Option<Fake>> = const { RefCell::new(None) };
 }
 
-pub fn create() -> Application {
-    configure().create()
+/// Answer the requests of this test with a fake, like `client::fake()` does in an
+/// application: the services built by [`embed()`] and [`public_embed()`] use it.
+pub fn fake() -> Fake {
+    let fake = Fake::new();
+    FAKE.with(|current| *current.borrow_mut() = Some(fake.clone()));
+    fake
+}
+
+/// Answer every request with this handler.
+pub fn fake_all(handler: impl Into<FakeHandler>) -> Fake {
+    fake().with("*", handler)
+}
+
+/// The transport of the test services: the fake of the current test.
+#[derive(Debug, Clone, Copy)]
+struct CurrentFake;
+
+#[async_trait]
+impl Transport for CurrentFake {
+    async fn send(&self, request: &Request) -> Result<embed::Response, EmbedError> {
+        let fake = FAKE.with(|current| current.borrow().clone());
+        let fake = fake.expect("call common::fake() before sending requests");
+
+        fake.send(request).await
+    }
 }
 
 /// The service as the PHP `PagesTestCase` builds it: every host resolves to `8.8.8.8`, so the
 /// recorded pages don't depend on live DNS.
 pub fn embed() -> Embed {
-    Embed::new(&EmbedConfig::default()).url_policy(UrlPolicy::default().with_resolver(|_| vec!["8.8.8.8".to_owned()]))
+    Embed::new()
+        .url_policy(UrlPolicy::default().with_resolver(|_| vec!["8.8.8.8".to_owned()]))
+        .transport(CurrentFake)
 }
 
 fn fixtures() -> PathBuf {
@@ -120,12 +142,12 @@ pub type Misses = Arc<Mutex<Vec<String>>>;
 ///
 /// A recording made after redirects answers with a `302` to where it ended, and the
 /// recording answers that second request, so the crawler follows the same hops.
-pub fn fake_recordings() -> (HttpFake, Misses) {
+pub fn fake_recordings() -> (Fake, Misses) {
     let redirects: Arc<Mutex<HashMap<String, Value>>> = Arc::default();
     let misses: Misses = Arc::default();
     let seen = misses.clone();
 
-    let http = client::fake().with("*", move |request: &Request| -> FakeResponse {
+    let http = fake_all(move |request: &Request| -> FakeResponse {
         let url = Url::parse(request.url()).expect("requests have valid URLs");
 
         if let Some(recording) = redirects.lock().unwrap().remove(url.as_str()) {
@@ -134,7 +156,7 @@ pub fn fake_recordings() -> (HttpFake, Misses) {
 
         let Some(recording) = cached(&url) else {
             seen.lock().unwrap().push(url.to_string());
-            return client::response().status(404);
+            return response().status(404);
         };
 
         let location = recording["headers"]["Content-Location"]
@@ -146,7 +168,7 @@ pub fn fake_recordings() -> (HttpFake, Misses) {
         match location {
             Some(location) if location != url => {
                 redirects.lock().unwrap().insert(location.to_string(), recording);
-                client::response().status(302).header("location", location.as_str())
+                response().status(302).header("location", location.as_str())
             }
             _ => respond(&recording),
         }
@@ -161,7 +183,7 @@ fn respond(recording: &Value) -> FakeResponse {
         .decode(recording["body"].as_str().unwrap_or_default())
         .unwrap_or_default();
 
-    let mut response = client::response().status(status).body(body);
+    let mut response = response().status(status).body(body);
 
     if let Some(headers) = recording["headers"].as_object() {
         for (name, values) in headers {
@@ -180,18 +202,8 @@ fn respond(recording: &Value) -> FakeResponse {
                 continue;
             }
 
-            // A fake response holds one value per header, so repeated headers are joined, as
-            // PSR-7's `getHeaderLine()` reads them.
-            let joined = values
-                .as_array()
-                .into_iter()
-                .flatten()
-                .filter_map(Value::as_str)
-                .collect::<Vec<_>>()
-                .join(", ");
-
-            if laravel::http::client::reqwest::header::HeaderValue::from_str(&joined).is_ok() {
-                response = response.header(&lower, &joined);
+            for value in values.as_array().into_iter().flatten().filter_map(Value::as_str) {
+                response = response.header(&lower, value);
             }
         }
     }
@@ -201,23 +213,25 @@ fn respond(recording: &Value) -> FakeResponse {
 
 /// The service as the PHP unit tests build it: every host resolves to the public `1.1.1.1`.
 pub fn public_embed() -> Embed {
-    Embed::new(&EmbedConfig::default()).url_policy(UrlPolicy::default().with_resolver(|_| vec!["1.1.1.1".to_owned()]))
+    Embed::new()
+        .url_policy(UrlPolicy::default().with_resolver(|_| vec!["1.1.1.1".to_owned()]))
+        .transport(CurrentFake)
 }
 
 /// An HTML response, like the `htmlClient()` of the PHP tests.
 pub fn html(body: impl Into<String>) -> FakeResponse {
-    client::response().header("content-type", "text/html").body(body.into())
+    response().header("content-type", "text/html").body(body.into())
 }
 
 /// A JSON response.
 pub fn json(body: &Value) -> FakeResponse {
-    client::response()
+    response()
         .header("content-type", "application/json")
         .body(body.to_string())
 }
 
 /// `host` plus `path` of every request the fake received, like `$client->requests`.
-pub fn paths(http: &HttpFake) -> Vec<String> {
+pub fn paths(http: &Fake) -> Vec<String> {
     http.sent()
         .iter()
         .map(|request| {
@@ -229,23 +243,21 @@ pub fn paths(http: &HttpFake) -> Vec<String> {
 
 /// Answer each path with its body, like the `embed(array $routes)` helper of the PHP tests.
 /// Paths under `/api/` are JSON, the rest HTML, and unknown paths get `missing`.
-pub fn routes(routes: &[(&str, &str)], missing: u16) -> HttpFake {
+pub fn routes(routes: &[(&str, &str)], missing: u16) -> Fake {
     let routes: HashMap<String, String> = routes
         .iter()
         .map(|(path, body)| ((*path).to_owned(), (*body).to_owned()))
         .collect();
 
-    client::fake().with("*", move |request: &Request| {
+    fake_all(move |request: &Request| {
         let path = Url::parse(request.url()).unwrap().path().to_owned();
 
         match routes.get(&path) {
-            Some(body) if path.starts_with("/api/") => client::response()
-                .header("content-type", "application/json")
-                .body(body.clone()),
-            Some(body) => client::response()
-                .header("content-type", "text/html")
-                .body(body.clone()),
-            None => client::response().status(missing),
+            Some(body) if path.starts_with("/api/") => {
+                response().header("content-type", "application/json").body(body.clone())
+            }
+            Some(body) => response().header("content-type", "text/html").body(body.clone()),
+            None => response().status(missing),
         }
     })
 }

@@ -31,7 +31,7 @@ async fn assert_blocked(policy: &UrlPolicy, url: &str, reason: BlockReason) -> E
     }
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn accepts_a_public_hostname_and_returns_every_address() {
     let ips = validate(&policy(&["8.8.8.8", "1.1.1.1"]), "https://example.com/a")
         .await
@@ -40,7 +40,7 @@ async fn accepts_a_public_hostname_and_returns_every_address() {
     assert_eq!(ips, ["8.8.8.8", "1.1.1.1"]);
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn an_underscore_in_the_hostname_is_allowed() {
     let seen = Arc::new(Mutex::new(None));
     let policy = UrlPolicy::default().with_resolver({
@@ -58,7 +58,7 @@ async fn an_underscore_in_the_hostname_is_allowed() {
     assert_eq!(seen.lock().unwrap().as_deref(), Some("my_host.example"));
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn an_internationalized_name_is_converted_before_the_lookup() {
     let seen = Arc::new(Mutex::new(None));
     let policy = UrlPolicy::default().with_resolver({
@@ -74,7 +74,7 @@ async fn an_internationalized_name_is_converted_before_the_lookup() {
     assert_eq!(seen.lock().unwrap().as_deref(), Some("xn--bcher-kva.example"));
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn mixed_public_and_private_addresses_are_blocked() {
     let error = assert_blocked(
         &policy(&["8.8.8.8", "10.0.0.1"]),
@@ -87,7 +87,7 @@ async fn mixed_public_and_private_addresses_are_blocked() {
     assert!(!error.to_string().contains("8.8.8.8"));
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn a_dns_failure_is_a_network_error() {
     let error = validate(&policy(&[]), "http://missing.test/").await.unwrap_err();
 
@@ -95,14 +95,14 @@ async fn a_dns_failure_is_a_network_error() {
     assert!(!error.is_blocked());
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn allowing_private_networks_keeps_the_resolved_addresses() {
     let policy = policy(&["10.1.2.3"]).allow_private_networks();
 
     assert_eq!(validate(&policy, "http://intranet.test/").await.unwrap(), ["10.1.2.3"]);
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn allowed_hosts_and_wildcards_skip_the_public_address_check() {
     let policy = policy(&["10.0.0.5"]).with_allowed_hosts(["wiki.corp", "*.corp"]);
 
@@ -112,7 +112,7 @@ async fn allowed_hosts_and_wildcards_skip_the_public_address_check() {
     assert_blocked(&policy, "http://evil.com/", BlockReason::NonPublicAddress).await;
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn one_allowed_address_does_not_exempt_another() {
     let mixed = policy(&["8.8.8.8", "10.0.0.1"]).with_allowed_hosts(["8.8.8.8"]);
     assert_blocked(&mixed, "http://evil.example/", BlockReason::NonPublicAddress).await;
@@ -121,7 +121,7 @@ async fn one_allowed_address_does_not_exempt_another() {
     assert_eq!(validate(&only, "http://evil.example/").await.unwrap(), ["10.0.0.1"]);
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn an_allowed_host_matches_the_unicode_name_and_its_punycode() {
     let unicode = policy(&["10.0.0.8"]).with_allowed_hosts(["Bücher.Example"]);
     assert_eq!(
@@ -136,7 +136,7 @@ async fn an_allowed_host_matches_the_unicode_name_and_its_punycode() {
     );
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn allowed_ports_use_the_scheme_default() {
     let policy = policy(&["1.1.1.1"]).with_allowed_ports([80, 443]);
 
@@ -146,7 +146,7 @@ async fn allowed_ports_use_the_scheme_default() {
     assert_eq!(validate(&policy, "http://example.com:443/").await.unwrap(), ["1.1.1.1"]);
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn literal_loopback_spellings_are_blocked_without_dns() {
     let policy = without_dns();
 
@@ -169,7 +169,7 @@ async fn literal_loopback_spellings_are_blocked_without_dns() {
     }
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn a_public_numeric_literal_does_not_use_dns() {
     let policy = without_dns();
 
@@ -180,7 +180,7 @@ async fn a_public_numeric_literal_does_not_use_dns() {
     );
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn rejected_urls() {
     for (url, reason) in [
         ("ftp://example.com/", BlockReason::Scheme),
@@ -202,7 +202,7 @@ async fn rejected_urls() {
     assert_eq!(url.host_str(), Some("example.com"));
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn the_blocked_error_carries_the_url_and_the_reason() {
     let error = validate(&UrlPolicy::default(), "http://127.0.0.1/secret")
         .await
@@ -218,7 +218,7 @@ async fn the_blocked_error_carries_the_url_and_the_reason() {
     }
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn builders_do_not_change_the_original_policy() {
     let policy = UrlPolicy::default();
     let relaxed = policy.clone().allow_private_networks();
@@ -227,7 +227,7 @@ async fn builders_do_not_change_the_original_policy() {
     assert_eq!(validate(&relaxed, "http://10.0.0.1/").await.unwrap(), ["10.0.0.1"]);
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn ip_classifier_knows_public_addresses() {
     for (ip, public) in [
         ("0.0.0.0", false),
@@ -308,7 +308,7 @@ async fn ip_classifier_knows_public_addresses() {
     }
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn ip_classifier_normalizes_alternative_spellings() {
     assert_eq!(IpClassifier::canonical("2130706433").as_deref(), Some("127.0.0.1"));
     assert_eq!(IpClassifier::canonical("127.1").as_deref(), Some("127.0.0.1"));
@@ -320,7 +320,7 @@ async fn ip_classifier_normalizes_alternative_spellings() {
     assert_eq!(IpClassifier::canonical("0x7f.example.com"), None);
 }
 
-#[laravel::test]
+#[tokio::test]
 async fn ip_classifier_treats_ipv4_mapped_as_the_same_address() {
     assert!(IpClassifier::equals("127.0.0.1", "::ffff:127.0.0.1"));
     assert!(IpClassifier::equals("8.8.8.8", "::ffff:808:808"));

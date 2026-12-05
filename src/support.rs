@@ -515,6 +515,19 @@ pub fn is_empty(values: &[&str]) -> bool {
         .any(|value| value.is_empty() || *value == "0" || *value == "undefined")
 }
 
+/// Report a failed request that Embed recovers from, as PHP passes it to the client's logger.
+///
+/// It is logged with `tracing` and, inside a Laravel Rust application, also passed to
+/// [`laravel::report`](https://laravel.com/rust/docs/errors).
+pub fn report(error: &crate::EmbedError) {
+    tracing::warn!(target: "embed", %error, "request failed");
+
+    #[cfg(feature = "laravel")]
+    if laravel::context::Context::current().is_some() {
+        laravel::report(laravel::Error::msg(error.to_string()));
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -605,18 +618,5 @@ mod tests {
         assert_eq!(numeric(" 1.5"), Some(1.5));
         assert_eq!(numeric("12px"), None);
         assert_eq!(numeric(""), None);
-    }
-}
-
-/// Report a failed request that Embed recovers from, as PHP passes it to the client's logger.
-///
-/// It is logged with `tracing` and, inside a Laravel Rust application, also passed to
-/// [`laravel::report`](https://laravel.com/rust/docs/errors).
-pub fn report(error: &crate::EmbedError) {
-    tracing::warn!(target: "embed", %error, "request failed");
-
-    #[cfg(feature = "laravel")]
-    if laravel::context::Context::current().is_some() {
-        laravel::report(laravel::Error::msg(error.to_string()));
     }
 }

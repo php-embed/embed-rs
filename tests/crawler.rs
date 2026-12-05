@@ -11,7 +11,6 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
 use embed::{BlockReason, Crawler, EmbedConfig, EmbedError, UrlPolicy};
-use laravel::testing::prelude::*;
 use server::LocalServer;
 use url::Url;
 
@@ -27,8 +26,8 @@ fn policy() -> UrlPolicy {
 
 fn config() -> EmbedConfig {
     EmbedConfig {
-        timeout: Duration::from_secs(3).into(),
-        connect_timeout: Duration::from_secs(3).into(),
+        timeout: Duration::from_secs(3),
+        connect_timeout: Duration::from_secs(3),
         ..EmbedConfig::default()
     }
 }
@@ -52,9 +51,8 @@ fn encode(value: &str) -> String {
     embed::support::rawurlencode(value)
 }
 
-#[laravel::test(app = common::create)]
-async fn an_internationalized_host_is_pinned_in_punycode(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn an_internationalized_host_is_pinned_in_punycode() {
     let server = LocalServer::start().await;
     let seen = Arc::new(std::sync::Mutex::new(String::new()));
     let policy = UrlPolicy::default()
@@ -79,9 +77,8 @@ async fn an_internationalized_host_is_pinned_in_punycode(app: Application) {
     assert_eq!(server.paths(), ["/landed"]);
 }
 
-#[laravel::test(app = common::create)]
-async fn a_pinned_host_reaches_the_local_server(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_pinned_host_reaches_the_local_server() {
     let server = LocalServer::start().await;
 
     let response = get(&crawler(), &server.url("/landed")).await.unwrap();
@@ -92,9 +89,8 @@ async fn a_pinned_host_reaches_the_local_server(app: Application) {
     assert_eq!(server.paths(), ["/landed"]);
 }
 
-#[laravel::test(app = common::create)]
-async fn a_redirect_to_loopback_is_blocked_before_it_is_requested(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_redirect_to_loopback_is_blocked_before_it_is_requested() {
     let server = LocalServer::start().await;
     let target = format!("http://127.0.0.1:{}/secret", server.port());
 
@@ -114,9 +110,8 @@ async fn a_redirect_to_loopback_is_blocked_before_it_is_requested(app: Applicati
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn a_redirect_to_a_private_name_is_blocked_without_leaking_the_address(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_redirect_to_a_private_name_is_blocked_without_leaking_the_address() {
     let server = LocalServer::start().await;
     let target = format!("http://internal.test:{}/secret", server.port());
 
@@ -129,9 +124,8 @@ async fn a_redirect_to_a_private_name_is_blocked_without_leaking_the_address(app
     assert_eq!(server.paths(), ["/go"]);
 }
 
-#[laravel::test(app = common::create)]
-async fn a_relative_redirect_keeps_the_base_port(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_relative_redirect_keeps_the_base_port() {
     let server = LocalServer::start().await;
 
     let response = get(
@@ -146,9 +140,8 @@ async fn a_relative_redirect_keeps_the_base_port(app: Application) {
     assert_eq!(server.paths(), ["/go", "/landed"]);
 }
 
-#[laravel::test(app = common::create)]
-async fn a_protocol_relative_loopback_is_blocked(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_protocol_relative_loopback_is_blocked() {
     let server = LocalServer::start().await;
 
     let error = get(
@@ -162,9 +155,8 @@ async fn a_protocol_relative_loopback_is_blocked(app: Application) {
     assert_eq!(server.paths(), ["/go"]);
 }
 
-#[laravel::test(app = common::create)]
-async fn a_redirect_to_a_forbidden_scheme_is_blocked(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_redirect_to_a_forbidden_scheme_is_blocked() {
     let server = LocalServer::start().await;
 
     for target in ["file:///etc/passwd", "gopher://127.0.0.1/secret"] {
@@ -179,9 +171,8 @@ async fn a_redirect_to_a_forbidden_scheme_is_blocked(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn an_unparsable_redirect_is_blocked(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn an_unparsable_redirect_is_blocked() {
     let server = LocalServer::start().await;
 
     let error = get(
@@ -195,9 +186,8 @@ async fn an_unparsable_redirect_is_blocked(app: Application) {
     assert_eq!(server.paths(), ["/go"]);
 }
 
-#[laravel::test(app = common::create)]
-async fn a_three_hop_chain_uses_the_final_url(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_three_hop_chain_uses_the_final_url() {
     let server = LocalServer::start().await;
 
     let response = get(&crawler(), &server.url("/chain?i=0&n=3")).await.unwrap();
@@ -209,9 +199,8 @@ async fn a_three_hop_chain_uses_the_final_url(app: Application) {
     assert_eq!(server.queries(), ["i=0&n=3", "i=1&n=3", "i=2&n=3", "i=3&n=3"]);
 }
 
-#[laravel::test(app = common::create)]
-async fn too_many_redirects_fail(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn too_many_redirects_fail() {
     let server = LocalServer::start().await;
 
     let error = get(&crawler(), &server.url("/chain?i=0&n=11")).await.unwrap_err();
@@ -226,9 +215,8 @@ async fn too_many_redirects_fail(app: Application) {
     assert_eq!(queries.len(), 11);
 }
 
-#[laravel::test(app = common::create)]
-async fn negative_max_redirects_follow_up_to_the_cap(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn negative_max_redirects_follow_up_to_the_cap() {
     let server = LocalServer::start().await;
     let crawler = Crawler::new(
         EmbedConfig {
@@ -254,15 +242,14 @@ async fn negative_max_redirects_follow_up_to_the_cap(app: Application) {
     assert_eq!(queries.len(), 51);
 }
 
-#[laravel::test(app = common::create)]
-async fn the_timeout_is_a_budget_across_redirects(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn the_timeout_is_a_budget_across_redirects() {
     let server = LocalServer::start().await;
     let next = encode("/pause?ms=700");
 
     let short = Crawler::new(
         EmbedConfig {
-            timeout: Duration::from_secs(1).into(),
+            timeout: Duration::from_secs(1),
             ..config()
         },
         policy(),
@@ -274,7 +261,7 @@ async fn the_timeout_is_a_budget_across_redirects(app: Application) {
 
     let long = Crawler::new(
         EmbedConfig {
-            timeout: Duration::from_secs(2).into(),
+            timeout: Duration::from_secs(2),
             ..config()
         },
         policy(),
@@ -282,9 +269,8 @@ async fn the_timeout_is_a_budget_across_redirects(app: Application) {
     assert_eq!(get(&long, &server.url("/pause?ms=300")).await.unwrap().status(), 200);
 }
 
-#[laravel::test(app = common::create)]
-async fn not_following_redirects_returns_the_redirect(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn not_following_redirects_returns_the_redirect() {
     let server = LocalServer::start().await;
     let crawler = Crawler::new(
         EmbedConfig {
@@ -302,9 +288,8 @@ async fn not_following_redirects_returns_the_redirect(app: Application) {
     assert_eq!(server.paths(), ["/go"]);
 }
 
-#[laravel::test(app = common::create)]
-async fn the_cookie_of_a_redirect_is_sent_on_the_next_hop(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn the_cookie_of_a_redirect_is_sent_on_the_next_hop() {
     let server = LocalServer::start().await;
 
     assert_eq!(get(&crawler(), &server.url("/set-cookie")).await.unwrap().status(), 200);
@@ -315,9 +300,8 @@ async fn the_cookie_of_a_redirect_is_sent_on_the_next_hop(app: Application) {
     assert!(rows[1].cookie.contains("consent=yes"));
 }
 
-#[laravel::test(app = common::create)]
-async fn an_explicit_referer_is_kept_across_redirects(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn an_explicit_referer_is_kept_across_redirects() {
     let server = LocalServer::start().await;
     let crawler = crawler().header("Referer", "https://www.example.com/");
 
@@ -335,9 +319,8 @@ async fn an_explicit_referer_is_kept_across_redirects(app: Application) {
     assert_eq!(rows[1].referer, "https://www.example.com/");
 }
 
-#[laravel::test(app = common::create)]
-async fn the_referer_is_the_previous_url_when_none_is_set(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn the_referer_is_the_previous_url_when_none_is_set() {
     let server = LocalServer::start().await;
     let start = server.url(&format!("/go?code=302&to={}", encode("/landed")));
 
@@ -349,9 +332,8 @@ async fn the_referer_is_the_previous_url_when_none_is_set(app: Application) {
     assert_eq!(rows[1].referer, start);
 }
 
-#[laravel::test(app = common::create)]
-async fn authorization_and_cookie_are_stripped_when_the_host_changes(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn authorization_and_cookie_are_stripped_when_the_host_changes() {
     let server = LocalServer::start().await;
     let url = Url::parse(&server.url(&format!("/to-other?port={}", server.port()))).unwrap();
 
@@ -369,9 +351,8 @@ async fn authorization_and_cookie_are_stripped_when_the_host_changes(app: Applic
     assert!(rows[1].host.contains("other.test"));
 }
 
-#[laravel::test(app = common::create)]
-async fn dns_rebinding_does_not_move_the_connection(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn dns_rebinding_does_not_move_the_connection() {
     let server = LocalServer::start().await;
     let calls = Arc::new(AtomicUsize::new(0));
     let policy = UrlPolicy::default().with_allowed_hosts(["rebind.test"]).with_resolver({
@@ -398,9 +379,8 @@ async fn dns_rebinding_does_not_move_the_connection(app: Application) {
     assert_eq!(server.paths(), ["/landed"]);
 }
 
-#[laravel::test(app = common::create)]
-async fn parallel_requests_follow_redirects(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn parallel_requests_follow_redirects() {
     let server = LocalServer::start().await;
     let urls = [
         Url::parse(&server.url("/chain?i=0&n=1")).unwrap(),
@@ -417,9 +397,8 @@ async fn parallel_requests_follow_redirects(app: Application) {
     assert!(server.paths().contains(&"/chain".to_owned()));
 }
 
-#[laravel::test(app = common::create)]
-async fn a_parallel_batch_is_rejected_before_any_request_when_one_url_is_blocked(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_parallel_batch_is_rejected_before_any_request_when_one_url_is_blocked() {
     let server = LocalServer::start().await;
     let urls = [
         Url::parse(&server.url("/landed")).unwrap(),

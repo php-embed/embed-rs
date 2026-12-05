@@ -5,9 +5,8 @@ mod common;
 
 use std::collections::BTreeMap;
 
-use common::{create, embed, expected, fake_recordings};
+use common::{embed, expected, fake_recordings};
 use embed::Extractor;
-use laravel::testing::prelude::*;
 use serde_json::{Map, Value, json};
 use url::Url;
 
@@ -231,9 +230,8 @@ fn differences(expected: &Value, actual: &Map<String, Value>) -> BTreeMap<String
     differences
 }
 
-#[laravel::test(app = create)]
-async fn pages_match_the_php_snapshots(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn pages_match_the_php_snapshots() {
     let (http, misses) = fake_recordings();
     let embed = embed();
 

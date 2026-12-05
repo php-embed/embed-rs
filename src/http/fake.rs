@@ -17,15 +17,26 @@ use crate::errors::EmbedError;
 ///
 /// ```
 /// use embed::http::{Fake, Request, response};
+/// use embed::{Embed, UrlPolicy};
 ///
-/// # async fn example() -> Result<(), embed::EmbedError> {
+/// # #[tokio::main(flavor = "current_thread")]
+/// # async fn main() -> Result<(), embed::EmbedError> {
 /// let http = Fake::new()
-///     .with("example.com/oembed*", response().header("content-type", "application/json").body(r#"{"title":"Hi"}"#))
-///     .with("*", |request: &Request| response().header("content-type", "text/html").body(format!("<title>{}</title>", request.url())));
+///     .with("*/missing", 404)
+///     .with("*", |request: &Request| {
+///         response()
+///             .header("content-type", "text/html")
+///             .body(format!("<title>{}</title>", request.uri().path()))
+///     });
 ///
-/// let info = embed::Embed::new().transport(http.clone()).get("https://example.com/").await?;
+/// let info = Embed::new()
+///     .url_policy(UrlPolicy::default().with_resolver(|_| vec!["93.184.215.14".to_owned()]))
+///     .transport(http.clone())
+///     .get("https://example.com/hola")
+///     .await?;
 ///
-/// http.assert_sent_count(1);
+/// assert_eq!(info.title(), Some("/hola"));
+/// http.assert_sent(|request| request.url() == "https://example.com/hola");
 /// # Ok(()) }
 /// ```
 #[derive(Clone, Default)]

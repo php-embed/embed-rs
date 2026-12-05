@@ -17,7 +17,7 @@
 //! # Ok(()) }
 //! ```
 //!
-//! With the `laravel` feature, install the provider in `src/app.rs` and call [`get`] as you'd
+//! With the `laravel` feature, install the provider in `src/app.rs` and call `embed::get` as you'd
 //! call `client::get`:
 //!
 //! ```ignore

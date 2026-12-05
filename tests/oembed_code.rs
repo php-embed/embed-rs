@@ -4,15 +4,14 @@ mod common;
 
 use common::{embed, fake_recordings, html, json, public_embed};
 use embed::Embed;
-use laravel::http::client::{self, HttpFake, Request};
-use laravel::testing::prelude::*;
+use embed::http::{Fake, Request};
 use serde_json::{Value, json};
 
 const SANDBOX: &str = "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox";
 
 /// A page whose oEmbed endpoint answers `oembed`.
-fn page_with_oembed(page: &'static str, endpoint_path: &'static str, oembed: Value) -> HttpFake {
-    client::fake().with("*", move |request: &Request| {
+fn page_with_oembed(page: &'static str, endpoint_path: &'static str, oembed: Value) -> Fake {
+    common::fake().with("*", move |request: &Request| {
         if url::Url::parse(request.url()).unwrap().path() == endpoint_path {
             json(&oembed)
         } else {
@@ -21,7 +20,7 @@ fn page_with_oembed(page: &'static str, endpoint_path: &'static str, oembed: Val
     })
 }
 
-fn photo(oembed: Value) -> HttpFake {
+fn photo(oembed: Value) -> Fake {
     page_with_oembed(
         r#"<!DOCTYPE html><html><head><title>Page title</title><link rel="alternate" type="application/json+oembed" href="http://public.test/oembed?url=cat"></head><body></body></html>"#,
         "/oembed",
@@ -29,9 +28,8 @@ fn photo(oembed: Value) -> HttpFake {
     )
 }
 
-#[laravel::test(app = common::create)]
-async fn a_photo_without_html_builds_an_image(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_photo_without_html_builds_an_image() {
     let _http = photo(json!({
         "type": "photo",
         "version": "1.0",
@@ -52,9 +50,8 @@ async fn a_photo_without_html_builds_an_image(app: Application) {
     assert_eq!(code.height, Some(270));
 }
 
-#[laravel::test(app = common::create)]
-async fn a_photo_without_size_omits_the_dimensions(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_photo_without_size_omits_the_dimensions() {
     let _http = photo(json!({ "type": "photo", "version": "1.0", "url": "https://media.public.test/cat.gif" }));
 
     let info = public_embed().get("http://public.test/gifs/cat").await.unwrap();
@@ -65,9 +62,8 @@ async fn a_photo_without_size_omits_the_dimensions(app: Application) {
     assert_eq!(code.height, None);
 }
 
-#[laravel::test(app = common::create)]
-async fn html_still_wins_over_the_photo_url(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn html_still_wins_over_the_photo_url() {
     let _http = photo(json!({
         "type": "photo",
         "version": "1.0",
@@ -80,9 +76,8 @@ async fn html_still_wins_over_the_photo_url(app: Application) {
     assert_eq!(info.code().unwrap().html, "<blockquote>cat</blockquote>");
 }
 
-#[laravel::test(app = common::create)]
-async fn a_non_photo_without_html_has_no_code(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_non_photo_without_html_has_no_code() {
     let _http = photo(json!({ "type": "link", "version": "1.0", "url": "https://media.public.test/cat.gif" }));
 
     let info = public_embed().get("http://public.test/gifs/cat").await.unwrap();
@@ -101,9 +96,8 @@ const RECORDED_POSTS: [(&str, &str); 2] = [
     ),
 ];
 
-#[laravel::test(app = common::create)]
-async fn a_recorded_post_with_the_setting_is_an_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_recorded_post_with_the_setting_is_an_iframe() {
     let (_http, _misses) = fake_recordings();
     let embed = embed().setting("mastodon:iframe", true);
 
@@ -122,9 +116,8 @@ async fn a_recorded_post_with_the_setting_is_an_iframe(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn a_recorded_post_without_the_setting_keeps_the_blockquote(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_recorded_post_without_the_setting_keeps_the_blockquote() {
     let (_http, _misses) = fake_recordings();
 
     for (url, embed_url) in RECORDED_POSTS {
@@ -142,7 +135,7 @@ async fn a_recorded_post_without_the_setting_keeps_the_blockquote(app: Applicati
     }
 }
 
-fn mastodon(oembed_html: &str) -> (HttpFake, Embed) {
+fn mastodon(oembed_html: &str) -> (Fake, Embed) {
     let http = page_with_oembed(
         r#"<!DOCTYPE html><html><head><title>Post</title><link rel="alternate" type="application/json+oembed" href="https://social.test/api/oembed?url=post"></head><body></body></html>"#,
         "/api/oembed",
@@ -152,9 +145,8 @@ fn mastodon(oembed_html: &str) -> (HttpFake, Embed) {
     (http, public_embed().setting("mastodon:iframe", true))
 }
 
-#[laravel::test(app = common::create)]
-async fn an_embed_url_on_another_host_is_ignored(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn an_embed_url_on_another_host_is_ignored() {
     let (_http, embed) =
         mastodon(r#"<blockquote class="mastodon-embed" data-embed-url="https://evil.test/@a/1/embed">x</blockquote>"#);
 
@@ -163,9 +155,8 @@ async fn an_embed_url_on_another_host_is_ignored(app: Application) {
     assert!(info.code().unwrap().html.starts_with("<blockquote"));
 }
 
-#[laravel::test(app = common::create)]
-async fn a_non_https_embed_url_is_ignored(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_non_https_embed_url_is_ignored() {
     let (_http, embed) =
         mastodon(r#"<blockquote class="mastodon-embed" data-embed-url="http://social.test/@a/1/embed">x</blockquote>"#);
 
@@ -174,9 +165,8 @@ async fn a_non_https_embed_url_is_ignored(app: Application) {
     assert!(info.code().unwrap().html.starts_with("<blockquote"));
 }
 
-#[laravel::test(app = common::create)]
-async fn other_oembed_html_is_untouched(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn other_oembed_html_is_untouched() {
     let (_http, embed) = mastodon(r#"<blockquote class="twitter-tweet">x</blockquote>"#);
 
     let info = embed.get("https://social.test/@a/1").await.unwrap();

@@ -1,17 +1,43 @@
-//! The package inside a Laravel Rust application: the provider, the configuration section,
-//! the `embed::get` facade, and the `embed:get` command.
+//! The `laravel` feature inside a Laravel Rust application: the provider, the configuration
+//! section, the `embed::get` facade, the `embed:get` command, and `client::fake()`.
 
-mod common;
+#[path = "common/server.rs"]
+mod server;
 
-use common::{html, page};
-use embed::{Embed, EmbedConfig, Extractor};
-use laravel::http::client;
+use std::time::Duration;
+
+use embed::{Crawler, Embed, EmbedConfig, Extractor, UrlPolicy};
+use laravel::foundation::ApplicationBuilder;
+use laravel::http::client::{self, FakeResponse};
 use laravel::testing::prelude::*;
+use server::LocalServer;
+
+fn configure() -> ApplicationBuilder {
+    Application::configure()
+        .for_testing(env!("CARGO_MANIFEST_DIR"))
+        .with_providers(|providers| {
+            providers.add(embed::EmbedServiceProvider);
+        })
+}
+
+fn create() -> Application {
+    configure().create()
+}
+
+/// An HTML response of Laravel's fake.
+fn html(body: impl Into<String>) -> FakeResponse {
+    client::response().header("content-type", "text/html").body(body.into())
+}
+
+/// A page with this markup in its `<head>`.
+fn page(head: &str) -> String {
+    format!("<!DOCTYPE html><html><head><title>Page title</title>{head}</head><body></body></html>")
+}
 
 const ARTICLE: &str = r#"<meta property="og:title" content="Hola desde Embed"><meta property="og:description" content="Una página de prueba">"#;
 
 fn tuned() -> Application {
-    common::configure()
+    configure()
         .with_env("EMBED_USER_AGENT", "LaravelEmbed/1.0")
         .with_env("EMBED_TIMEOUT", "3")
         .with_env("EMBED_MAX_REDIRECTS", "4")
@@ -22,12 +48,12 @@ fn tuned() -> Application {
         .create()
 }
 
-#[laravel::test(app = common::create)]
+#[laravel::test(app = create)]
 async fn the_configuration_has_the_php_defaults(app: Application) {
     let config = app.config().section::<EmbedConfig>();
 
     assert!(config.user_agent.contains("Firefox/73.0"));
-    assert_eq!(*config.timeout, std::time::Duration::from_secs(10));
+    assert_eq!(config.timeout, Duration::from_secs(10));
     assert_eq!(config.max_redirects, 10);
     assert!(config.follow_redirects);
     assert!(config.verify_ssl);
@@ -40,7 +66,7 @@ async fn the_configuration_reads_the_environment(app: Application) {
     let config = app.config().section::<EmbedConfig>();
 
     assert_eq!(config.user_agent, "LaravelEmbed/1.0");
-    assert_eq!(*config.timeout, std::time::Duration::from_secs(3));
+    assert_eq!(config.timeout, Duration::from_secs(3));
     assert_eq!(config.max_redirects, 4);
     assert_eq!(config.allowed_hosts, ["wiki.corp", "*.lan"]);
     assert_eq!(config.settings().str("twitch:parent"), Some("example.com"));
@@ -60,7 +86,7 @@ async fn the_configuration_reads_the_environment(app: Application) {
     );
 }
 
-#[laravel::test(app = common::create)]
+#[laravel::test(app = create)]
 async fn the_provider_registers_the_service(app: Application) {
     let _ = &app;
     let _http = client::fake().with("*", html(page(ARTICLE)));
@@ -71,7 +97,7 @@ async fn the_provider_registers_the_service(app: Application) {
     assert_eq!(info.title(), Some("Hola desde Embed"));
 }
 
-#[laravel::test(app = common::create)]
+#[laravel::test(app = create)]
 async fn the_facade_reads_a_page_like_client_get(app: Application) {
     let _ = &app;
     let http = client::fake().with("*", html(page(ARTICLE)));
@@ -109,7 +135,7 @@ async fn the_facade_uses_the_configured_user_agent(app: Application) {
     http.assert_sent(|request| request.has_header("user-agent", "LaravelEmbed/1.0"));
 }
 
-#[laravel::test(app = common::create)]
+#[laravel::test(app = create)]
 async fn the_facade_refuses_private_addresses(app: Application) {
     let _ = &app;
     let http = client::fake();
@@ -127,7 +153,7 @@ async fn the_facade_refuses_private_addresses(app: Application) {
     http.assert_nothing_sent();
 }
 
-#[laravel::test(app = common::create)]
+#[laravel::test(app = create)]
 async fn the_command_shows_a_page(app: Application) {
     let _http = client::fake().with("*", html(page(ARTICLE)));
 
@@ -170,12 +196,12 @@ impl embed::Adapter for Intranet {
 
 /// An application that replaces the package's service, as `src/app.rs` would.
 fn customized() -> Application {
-    common::configure()
+    configure()
         .with_services(|app| {
             app.singleton(async |app| {
                 let config = app.config().section::<EmbedConfig>();
 
-                Ok(Embed::new(config)
+                Ok(Embed::with_config(config)
                     .adapter("8.8.8.8", Intranet)
                     .setting("twitch:parent", "example.com"))
             });
@@ -192,4 +218,51 @@ async fn an_application_may_replace_the_service(app: Application) {
 
     assert_eq!(info.provider_name(), "Intranet");
     assert_eq!(info.setting("twitch:parent"), Some(&serde_json::json!("example.com")));
+}
+
+#[laravel::test(app = create)]
+async fn laravel_client_follows_pinned_redirects_to_a_real_server(app: Application) {
+    let _ = &app;
+    let server = LocalServer::start().await;
+    let crawler = Crawler::new(
+        EmbedConfig {
+            timeout: Duration::from_secs(3),
+            connect_timeout: Duration::from_secs(3),
+            ..EmbedConfig::default()
+        },
+        UrlPolicy::default()
+            .with_allowed_hosts(["allowed.test"])
+            .with_resolver(|_| vec!["127.0.0.1".to_owned()]),
+    );
+
+    assert!(embed::http::LaravelTransport::available());
+
+    let url = url::Url::parse(&server.url("/chain?i=0&n=2")).unwrap();
+    let response = crawler.get(&url).await.unwrap();
+
+    assert_eq!(response.text(), "done");
+    assert_eq!(server.queries(), ["i=0&n=2", "i=1&n=2", "i=2&n=2"]);
+}
+
+#[laravel::test(app = create)]
+async fn a_transport_of_its_own_wins_over_laravel_client(app: Application) {
+    let _ = &app;
+    let laravel = client::fake();
+    let own = embed::Fake::new().with(
+        "*",
+        embed::response()
+            .header("content-type", "text/html")
+            .body(page(ARTICLE)),
+    );
+
+    let info = Embed::new()
+        .url_policy(UrlPolicy::default().with_resolver(|_| vec!["8.8.8.8".to_owned()]))
+        .transport(own.clone())
+        .get("http://8.8.8.8/article")
+        .await
+        .unwrap();
+
+    assert_eq!(info.title(), Some("Hola desde Embed"));
+    own.assert_sent_count(1);
+    laravel.assert_nothing_sent();
 }

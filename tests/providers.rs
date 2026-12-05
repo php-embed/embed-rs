@@ -6,40 +6,37 @@ use std::collections::HashMap;
 
 use common::public_embed;
 use embed::Extractor;
-use laravel::http::client::{self, HttpFake, Request};
-use laravel::testing::prelude::*;
+use embed::http::{Fake, Request};
 use serde_json::json;
 use url::Url;
 
 /// Answer `host` plus `path` with a body: HTML, or the given content type.
-fn hosts(routes: &[(&str, &str, &str)]) -> HttpFake {
+fn hosts(routes: &[(&str, &str, &str)]) -> Fake {
     let routes: HashMap<String, (String, String)> = routes
         .iter()
         .map(|(route, kind, body)| ((*route).to_owned(), ((*kind).to_owned(), (*body).to_owned())))
         .collect();
 
-    client::fake().with("*", move |request: &Request| {
+    common::fake().with("*", move |request: &Request| {
         let url = Url::parse(request.url()).unwrap();
 
         match routes.get(&format!("{}{}", url.host_str().unwrap_or_default(), url.path())) {
-            Some((kind, body)) => client::response().header("content-type", kind).body(body.clone()),
-            None => client::response().status(404),
+            Some((kind, body)) => common::response().header("content-type", kind).body(body.clone()),
+            None => common::response().status(404),
         }
     })
 }
 
 /// Answer every request, redirecting first to `final` when it is another URL, like the
 /// `Content-Location` of the PHP tests.
-fn redirecting(
-    handler: impl Fn(&Url) -> (&'static str, String, Option<&'static str>) + Send + Sync + 'static,
-) -> HttpFake {
-    client::fake().with("*", move |request: &Request| {
+fn redirecting(handler: impl Fn(&Url) -> (&'static str, String, Option<&'static str>) + Send + Sync + 'static) -> Fake {
+    common::fake().with("*", move |request: &Request| {
         let url = Url::parse(request.url()).unwrap();
         let (kind, body, last) = handler(&url);
 
         match last {
-            Some(last) if last != url.as_str() => client::response().status(302).header("location", last),
-            _ => client::response().header("content-type", kind).body(body),
+            Some(last) if last != url.as_str() => common::response().status(302).header("location", last),
+            _ => common::response().header("content-type", kind).body(body),
         }
     })
 }
@@ -71,9 +68,8 @@ async fn get(url: &str) -> Extractor {
     public_embed().get(url).await.unwrap()
 }
 
-#[laravel::test(app = common::create)]
-async fn a_less_than_sign_in_the_title_is_kept(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn a_less_than_sign_in_the_title_is_kept() {
     let _http = redirecting(|_| {
         ("text/html; charset=utf-8", "<html><head><title>Tilbeh&oslash;r for brytere =&lt;250A | Effektbrytere</title></head><body></body></html>".to_owned(), None)
     });
@@ -84,9 +80,8 @@ async fn a_less_than_sign_in_the_title_is_kept(app: Application) {
     );
 }
 
-#[laravel::test(app = common::create)]
-async fn spaces_inside_an_image_url_are_kept(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn spaces_inside_an_image_url_are_kept() {
     let _http = redirecting(|_| {
         (
             "text/html; charset=utf-8",
@@ -103,9 +98,8 @@ async fn spaces_inside_an_image_url_are_kept(app: Application) {
     );
 }
 
-#[laravel::test(app = common::create)]
-async fn an_image_behind_a_redirect_is_embedded_from_the_final_url(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn an_image_behind_a_redirect_is_embedded_from_the_final_url() {
     let _http = redirecting(|_| ("image/jpeg", String::new(), Some("https://cdn.public.test/hug.jpeg")));
 
     let info = get("https://cdn.public.test/301/hug.jpeg").await;
@@ -117,10 +111,8 @@ async fn an_image_behind_a_redirect_is_embedded_from_the_final_url(app: Applicat
     );
 }
 
-#[laravel::test(app = common::create)]
-async fn twitter_uses_the_requested_status_for_oembed(app: Application) {
-    let _ = &app;
-
+#[tokio::test]
+async fn twitter_uses_the_requested_status_for_oembed() {
     for (url, last) in [
         (
             "https://x.com/pepephone/status/436461658601713664",
@@ -187,9 +179,8 @@ async fn twitter_uses_the_requested_status_for_oembed(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn youtube_picks_the_image(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn youtube_picks_the_image() {
     let hq = format!("https://i.ytimg.com/vi/{YOUTUBE_ID}/hqdefault.jpg");
     let maxres = format!("https://i.ytimg.com/vi/{YOUTUBE_ID}/maxresdefault.jpg");
 
@@ -216,9 +207,8 @@ async fn youtube_picks_the_image(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn youtube_adds_the_start_and_end_times_to_the_player(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn youtube_adds_the_start_and_end_times_to_the_player() {
     let id = YOUTUBE_ID;
 
     for (query, src, expected) in [
@@ -256,10 +246,8 @@ async fn youtube_adds_the_start_and_end_times_to_the_player(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn vimeo_uses_the_full_size_thumbnail(app: Application) {
-    let _ = &app;
-
+#[tokio::test]
+async fn vimeo_uses_the_full_size_thumbnail() {
     for (thumbnail, expected) in [
         (
             "https://i.vimeocdn.com/video/452001751-8216e0571c251a09d7a8387550942d89f7f86f6398f8ed886e639b0dd50d3c90-d_295x166?region=us",
@@ -296,9 +284,8 @@ async fn vimeo_uses_the_full_size_thumbnail(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn google_drive_builds_a_preview_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn google_drive_builds_a_preview_iframe() {
     let id = "1A2b3C4d5E6f7G8h9I0jKlMnOpQrStUvW";
 
     for (url, path) in [
@@ -335,9 +322,8 @@ async fn google_drive_builds_a_preview_iframe(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn google_drive_without_access_or_a_folder_has_no_iframe(app: Application) {
-    let _ = &app;
+#[tokio::test]
+async fn google_drive_without_access_or_a_folder_has_no_iframe() {
     let _http = hosts(&[(
         "drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0jKlMnOpQrStUvW",
         HTML,
@@ -358,10 +344,8 @@ async fn google_drive_without_access_or_a_folder_has_no_iframe(app: Application)
     );
 }
 
-#[laravel::test(app = common::create)]
-async fn the_provider_name_comes_from_the_page(app: Application) {
-    let _ = &app;
-
+#[tokio::test]
+async fn the_provider_name_comes_from_the_page() {
     for (head, expected) in [
         (r#"<meta name="application-name" content="ePortugal">"#, "ePortugal"),
         (
@@ -383,10 +367,8 @@ async fn the_provider_name_comes_from_the_page(app: Application) {
     }
 }
 
-#[laravel::test(app = common::create)]
-async fn the_provider_name_fallback_skips_www(app: Application) {
-    let _ = &app;
-
+#[tokio::test]
+async fn the_provider_name_fallback_skips_www() {
     for (url, expected) in [
         ("https://www.gov.pt/", "Gov"),
         ("https://eportugal.gov.pt/", "Eportugal"),
