@@ -18,7 +18,7 @@ type Resolver = Arc<dyn Fn(&str) -> Vec<String> + Send + Sync>;
 /// addresses it checked, so a second DNS answer can't point it somewhere else.
 ///
 /// ```
-/// use embed::UrlPolicy;
+/// use embed_kit::UrlPolicy;
 ///
 /// let policy = UrlPolicy::default()
 ///     .with_allowed_hosts(["intranet.example", "*.internal.example"])

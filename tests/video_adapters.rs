@@ -3,7 +3,7 @@
 mod common;
 
 use common::{page, public_embed, routes};
-use embed::Extractor;
+use embed_kit::Extractor;
 use serde_json::json;
 
 async fn get(url: &str) -> Extractor {

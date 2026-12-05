@@ -1,4 +1,4 @@
-//! # Embed
+//! # embed-kit
 //!
 //! Gets the information of any web page (title, description, image, embed code, author,
 //! publication date...) from its oEmbed, Open Graph, Twitter Cards, JSON-LD, and HTML. A port
@@ -7,8 +7,8 @@
 //! On its own:
 //!
 //! ```no_run
-//! # async fn example() -> Result<(), embed::EmbedError> {
-//! let info = embed::Embed::new()
+//! # async fn example() -> Result<(), embed_kit::EmbedError> {
+//! let info = embed_kit::Embed::new()
 //!     .get("https://www.youtube.com/watch?v=eiHXASgRTcA")
 //!     .await?;
 //!
@@ -17,7 +17,7 @@
 //! # Ok(()) }
 //! ```
 //!
-//! With the `laravel` feature, install the provider in `src/app.rs` and call `embed::get` as you'd
+//! With the `laravel` feature, install the provider in `src/app.rs` and call `embed_kit::get` as you'd
 //! call `client::get`:
 //!
 //! ```ignore
@@ -25,13 +25,13 @@
 //!
 //! Application::configure()
 //!     .with_providers(|providers| {
-//!         providers.add(embed::EmbedServiceProvider);
+//!         providers.add(embed_kit::EmbedServiceProvider);
 //!     });
 //! ```
 //!
 //! ```ignore
 //! # async fn example() -> laravel::Result<()> {
-//! let info = embed::get("https://www.youtube.com/watch?v=eiHXASgRTcA").await?;
+//! let info = embed_kit::get("https://www.youtube.com/watch?v=eiHXASgRTcA").await?;
 //! # Ok(()) }
 //! ```
 
@@ -79,7 +79,7 @@ pub use query_result::QueryResult;
 ///
 /// ```ignore
 /// # async fn example() -> laravel::Result<()> {
-/// let info = embed::get("https://vimeo.com/235352744").await?;
+/// let info = embed_kit::get("https://vimeo.com/235352744").await?;
 ///
 /// println!("{:?} {}", info.title(), info.provider_name());
 /// # Ok(()) }

@@ -10,9 +10,9 @@ use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
 use base64::Engine;
-pub use embed::http::response;
-use embed::http::{Fake, FakeHandler, FakeResponse, Request, Transport};
-use embed::{Embed, EmbedError, UrlPolicy};
+pub use embed_kit::http::response;
+use embed_kit::http::{Fake, FakeHandler, FakeResponse, Request, Transport};
+use embed_kit::{Embed, EmbedError, UrlPolicy};
 use md5::{Digest, Md5};
 use serde_json::Value;
 use url::Url;
@@ -40,7 +40,7 @@ struct CurrentFake;
 
 #[async_trait]
 impl Transport for CurrentFake {
-    async fn send(&self, request: &Request) -> Result<embed::Response, EmbedError> {
+    async fn send(&self, request: &Request) -> Result<embed_kit::Response, EmbedError> {
         let fake = FAKE.with(|current| current.borrow().clone());
         let fake = fake.expect("call common::fake() before sending requests");
 

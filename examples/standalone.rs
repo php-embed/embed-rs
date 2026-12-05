@@ -6,7 +6,7 @@
 
 use std::time::Duration;
 
-use embed::Embed;
+use embed_kit::Embed;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {

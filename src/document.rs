@@ -73,7 +73,7 @@ impl Document {
     /// Select the elements matching a CSS selector.
     ///
     /// ```
-    /// # use embed::Document;
+    /// # use embed_kit::Document;
     /// # let document = Document::from_html("<title>Hola</title>", "https://example.com".parse().unwrap());
     /// assert_eq!(document.select("head title").str(None).as_deref(), Some("Hola"));
     /// ```

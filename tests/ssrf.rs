@@ -3,8 +3,8 @@
 mod common;
 
 use common::{html, json, paths, public_embed};
-use embed::http::Request;
-use embed::{BlockReason, EmbedError, Source};
+use embed_kit::http::Request;
+use embed_kit::{BlockReason, EmbedError, Source};
 use serde_json::json;
 
 #[tokio::test]
@@ -142,7 +142,7 @@ async fn a_redirect_to_a_private_address_is_blocked() {
 const ALLOWED: &str = "https://allowed.example/";
 
 /// The Vimeo oEmbed endpoint returns the full data only with a Referer of an allowed domain.
-fn vimeo(oembed_status: u16) -> embed::http::Fake {
+fn vimeo(oembed_status: u16) -> embed_kit::http::Fake {
     common::fake().with("*", move |request: &Request| {
         if !request.url().contains("/api/oembed.json") {
             return html("<!DOCTYPE html><html><head><title>Vimeo</title></head><body></body></html>");

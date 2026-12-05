@@ -6,7 +6,7 @@ mod common;
 use std::collections::BTreeMap;
 
 use common::{embed, expected, fake_recordings};
-use embed::Extractor;
+use embed_kit::Extractor;
 use serde_json::{Map, Value, json};
 use url::Url;
 
@@ -145,7 +145,7 @@ fn data(info: &Extractor) -> Map<String, Value> {
     let mut data = Map::new();
     let json = info.to_json();
 
-    for name in embed::PROPERTIES {
+    for name in embed_kit::PROPERTIES {
         let camel = camel(name);
         let value = match name {
             "published_time" => json!(

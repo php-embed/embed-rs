@@ -4,8 +4,8 @@
 mod common;
 
 use common::{html, paths, public_embed};
-use embed::Source;
-use embed::json_ld::DocumentLoader;
+use embed_kit::Source;
+use embed_kit::json_ld::DocumentLoader;
 use serde_json::{Value, json};
 
 fn page(context: Value) -> String {
@@ -16,7 +16,7 @@ fn page(context: Value) -> String {
     )
 }
 
-fn published(info: &embed::Extractor) -> Option<String> {
+fn published(info: &embed_kit::Extractor) -> Option<String> {
     info.published_time()
         .map(|time| time.strftime("%Y-%m-%d %H:%M:%S").to_string())
 }

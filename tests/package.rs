@@ -1,12 +1,12 @@
 //! The `laravel` feature inside a Laravel Rust application: the provider, the configuration
-//! section, the `embed::get` facade, the `embed:get` command, and `client::fake()`.
+//! section, the `embed_kit::get` facade, the `embed:get` command, and `client::fake()`.
 
 #[path = "common/server.rs"]
 mod server;
 
 use std::time::Duration;
 
-use embed::{Crawler, Embed, EmbedConfig, Extractor, UrlPolicy};
+use embed_kit::{Crawler, Embed, EmbedConfig, Extractor, UrlPolicy};
 use laravel::foundation::ApplicationBuilder;
 use laravel::http::client::{self, FakeResponse};
 use laravel::testing::prelude::*;
@@ -16,7 +16,7 @@ fn configure() -> ApplicationBuilder {
     Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_providers(|providers| {
-            providers.add(embed::EmbedServiceProvider);
+            providers.add(embed_kit::EmbedServiceProvider);
         })
 }
 
@@ -102,7 +102,7 @@ async fn the_facade_reads_a_page_like_client_get(app: Application) {
     let _ = &app;
     let http = client::fake().with("*", html(page(ARTICLE)));
 
-    let info = embed::get("http://8.8.8.8/article").await.unwrap();
+    let info = embed_kit::get("http://8.8.8.8/article").await.unwrap();
 
     assert_eq!(info.title(), Some("Hola desde Embed"));
     assert_eq!(info.description(), Some("Una página de prueba"));
@@ -113,7 +113,7 @@ async fn the_facade_reads_a_page_like_client_get(app: Application) {
                 .is_some_and(|agent| agent.contains("Firefox/73.0"))
     });
 
-    let infos = embed::get_multi(["http://8.8.8.8/a", "http://8.8.8.8/b"])
+    let infos = embed_kit::get_multi(["http://8.8.8.8/a", "http://8.8.8.8/b"])
         .await
         .unwrap();
     assert_eq!(
@@ -130,7 +130,7 @@ async fn the_facade_uses_the_configured_user_agent(app: Application) {
     let _ = &app;
     let http = client::fake().with("*", html(page(ARTICLE)));
 
-    embed::get("http://8.8.8.8/article").await.unwrap();
+    embed_kit::get("http://8.8.8.8/article").await.unwrap();
 
     http.assert_sent(|request| request.has_header("user-agent", "LaravelEmbed/1.0"));
 }
@@ -140,13 +140,13 @@ async fn the_facade_refuses_private_addresses(app: Application) {
     let _ = &app;
     let http = client::fake();
 
-    let error = embed::get("http://127.0.0.1/secret").await.unwrap_err();
+    let error = embed_kit::get("http://127.0.0.1/secret").await.unwrap_err();
 
     assert_eq!(error.status().as_u16(), 422);
     assert!(
         error
-            .downcast_ref::<embed::EmbedError>()
-            .is_some_and(embed::EmbedError::is_blocked),
+            .downcast_ref::<embed_kit::EmbedError>()
+            .is_some_and(embed_kit::EmbedError::is_blocked),
         "{error}"
     );
     assert_eq!(error.to_string(), "The URL resolves to a non-public address.");
@@ -176,7 +176,7 @@ async fn the_futures_can_move_between_threads() {
     let embed = Embed::default();
     send(&embed.get("https://example.com/"));
     send(&embed.get_multi(["https://example.com/"]));
-    send(&embed::get("https://example.com/"));
+    send(&embed_kit::get("https://example.com/"));
 
     fn shared<T: Send + Sync>() {}
     fn movable<T: Send>() {}
@@ -188,7 +188,7 @@ async fn the_futures_can_move_between_threads() {
 
 struct Intranet;
 
-impl embed::Adapter for Intranet {
+impl embed_kit::Adapter for Intranet {
     fn provider_name(&self, _extractor: &Extractor) -> String {
         "Intranet".to_owned()
     }
@@ -214,7 +214,7 @@ async fn an_application_may_replace_the_service(app: Application) {
     let _ = &app;
     let _http = client::fake().with("*", html(page(ARTICLE)));
 
-    let info = embed::get("http://8.8.8.8/article").await.unwrap();
+    let info = embed_kit::get("http://8.8.8.8/article").await.unwrap();
 
     assert_eq!(info.provider_name(), "Intranet");
     assert_eq!(info.setting("twitch:parent"), Some(&serde_json::json!("example.com")));
@@ -235,7 +235,7 @@ async fn laravel_client_follows_pinned_redirects_to_a_real_server(app: Applicati
             .with_resolver(|_| vec!["127.0.0.1".to_owned()]),
     );
 
-    assert!(embed::http::LaravelTransport::available());
+    assert!(embed_kit::http::LaravelTransport::available());
 
     let url = url::Url::parse(&server.url("/chain?i=0&n=2")).unwrap();
     let response = crawler.get(&url).await.unwrap();
@@ -248,9 +248,9 @@ async fn laravel_client_follows_pinned_redirects_to_a_real_server(app: Applicati
 async fn a_transport_of_its_own_wins_over_laravel_client(app: Application) {
     let _ = &app;
     let laravel = client::fake();
-    let own = embed::Fake::new().with(
+    let own = embed_kit::Fake::new().with(
         "*",
-        embed::response()
+        embed_kit::response()
             .header("content-type", "text/html")
             .body(page(ARTICLE)),
     );

@@ -4,9 +4,9 @@
 mod common;
 
 use common::{embed, fake_recordings, html, json, page, public_embed};
-use embed::EmbedCode;
-use embed::http::Request;
-use embed::support::{clean, is_http, resolve_uri};
+use embed_kit::EmbedCode;
+use embed_kit::http::Request;
+use embed_kit::support::{clean, is_http, resolve_uri};
 use serde_json::json;
 use url::Url;
 

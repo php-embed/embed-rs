@@ -16,11 +16,11 @@ use crate::errors::EmbedError;
 /// order. Requests that match no pattern get an empty `200` response.
 ///
 /// ```
-/// use embed::http::{Fake, Request, response};
-/// use embed::{Embed, UrlPolicy};
+/// use embed_kit::http::{Fake, Request, response};
+/// use embed_kit::{Embed, UrlPolicy};
 ///
 /// # #[tokio::main(flavor = "current_thread")]
-/// # async fn main() -> Result<(), embed::EmbedError> {
+/// # async fn main() -> Result<(), embed_kit::EmbedError> {
 /// let http = Fake::new()
 ///     .with("*/missing", 404)
 ///     .with("*", |request: &Request| {
@@ -147,7 +147,7 @@ impl Transport for Fake {
 /// A fake response: `200` and empty unless you change it.
 ///
 /// ```
-/// let response = embed::http::response().status(404).header("content-type", "text/html").body("Not here");
+/// let response = embed_kit::http::response().status(404).header("content-type", "text/html").body("Not here");
 /// ```
 #[derive(Debug, Clone)]
 pub struct FakeResponse {

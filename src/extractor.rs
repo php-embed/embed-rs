@@ -68,8 +68,8 @@ struct Cache {
 /// Every property is detected the first time it's read, and remembered.
 ///
 /// ```no_run
-/// # async fn example() -> Result<(), embed::EmbedError> {
-/// let info = embed::Embed::new().get("https://www.youtube.com/watch?v=eiHXASgRTcA").await?;
+/// # async fn example() -> Result<(), embed_kit::EmbedError> {
+/// let info = embed_kit::Embed::new().get("https://www.youtube.com/watch?v=eiHXASgRTcA").await?;
 ///
 /// info.title();          // "Noisy kittens waiting for dinner!"
 /// info.description();    // "I've seen your kitten videos..."

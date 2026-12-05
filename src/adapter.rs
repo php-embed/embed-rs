@@ -19,7 +19,7 @@ use crate::{Api, EmbedCode, Extractor, detectors};
 /// [`detectors`], as PHP calls `parent::detect()`.
 ///
 /// ```
-/// use embed::{Adapter, Extractor, detectors};
+/// use embed_kit::{Adapter, Extractor, detectors};
 ///
 /// struct Intranet;
 ///
@@ -37,10 +37,10 @@ use crate::{Api, EmbedCode, Extractor, detectors};
 /// Register it for a host, and its subdomains, on the [`Embed`](crate::Embed) service:
 ///
 /// ```
-/// # use embed::Adapter;
+/// # use embed_kit::Adapter;
 /// # struct Intranet;
 /// # impl Adapter for Intranet {}
-/// let embed = embed::Embed::default().adapter("intranet.example", Intranet);
+/// let embed = embed_kit::Embed::default().adapter("intranet.example", Intranet);
 /// ```
 #[async_trait]
 #[allow(unused_variables)]

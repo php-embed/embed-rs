@@ -5,8 +5,8 @@ mod common;
 use std::collections::HashMap;
 
 use common::public_embed;
-use embed::Extractor;
-use embed::http::{Fake, Request};
+use embed_kit::Extractor;
+use embed_kit::http::{Fake, Request};
 use serde_json::json;
 use url::Url;
 

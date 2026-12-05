@@ -3,7 +3,7 @@
 use std::net::IpAddr;
 use std::sync::{Arc, Mutex};
 
-use embed::{BlockReason, EmbedError, IpClassifier, UrlPolicy};
+use embed_kit::{BlockReason, EmbedError, IpClassifier, UrlPolicy};
 use url::Url;
 
 fn policy(ips: &[&str]) -> UrlPolicy {

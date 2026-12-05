@@ -14,7 +14,7 @@ use crate::{Embed, EmbedConfig};
 ///
 /// Application::configure()
 ///     .with_providers(|providers| {
-///         providers.add(embed::EmbedServiceProvider);
+///         providers.add(embed_kit::EmbedServiceProvider);
 ///     });
 /// ```
 pub struct EmbedServiceProvider;

@@ -1,6 +1,6 @@
 # Changelog
 
-Todos los cambios de `embed-rs`, por día.
+Todos los cambios de `embed-kit`, por día.
 
 ## [0.1.0] - 2026-12-05
 
@@ -8,7 +8,7 @@ Primera versión: port de [php-embed/Embed](https://github.com/php-embed/Embed) 
 
 ### Añadido
 
-- El paquete `embed-rs`, que se importa como `embed`.
+- El paquete `embed-kit` (repositorio [php-embed/embed-rs](https://github.com/php-embed/embed-rs)), que se importa como `embed_kit`, con los metadatos para publicarlo en crates.io.
 - Un núcleo sin Laravel Rust, activo por defecto: `Embed::new()` y `Embed::with_config(&EmbedConfig)`, con métodos para el tiempo límite, la conexión, el `User-Agent`, las redirecciones, TLS, la política, las cabeceras y los ajustes, más `get` y `get_multi`.
 - El trait `Transport` para mandar las peticiones como quieras, con `ReqwestTransport` (por defecto, sobre `reqwest` y rustls) y `Fake` para tests sin red.
 - La feature `laravel`: `EmbedServiceProvider`, con la sección de configuración `EmbedConfig` (variables `EMBED_*`), el servicio `Embed` como singleton y el comando `embed:get`; la fachada `embed::get(url)` y `embed::get_multi(urls)`; los estados 422 y 502 de `EmbedError`; y `LaravelTransport`, que se usa solo dentro de una aplicación para que `client::fake()` intercepte las peticiones.

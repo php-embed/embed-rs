@@ -136,7 +136,7 @@ impl<T: Into<Attribute>> From<Option<T>> for Attribute {
 /// Build an HTML tag, like `Embed\html()`.
 ///
 /// ```
-/// use embed::support::html;
+/// use embed_kit::support::html;
 ///
 /// let code = html("iframe", [("src", "https://example.com/embed".into()), ("width", 640.into())], None);
 ///
@@ -520,7 +520,7 @@ pub fn is_empty(values: &[&str]) -> bool {
 /// It is logged with `tracing` and, inside a Laravel Rust application, also passed to
 /// [`laravel::report`](https://laravel.com/rust/docs/errors).
 pub fn report(error: &crate::EmbedError) {
-    tracing::warn!(target: "embed", %error, "request failed");
+    tracing::warn!(target: "embed_kit", %error, "request failed");
 
     #[cfg(feature = "laravel")]
     if laravel::context::Context::current().is_some() {

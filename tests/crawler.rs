@@ -10,7 +10,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
-use embed::{BlockReason, Crawler, EmbedConfig, EmbedError, UrlPolicy};
+use embed_kit::{BlockReason, Crawler, EmbedConfig, EmbedError, UrlPolicy};
 use server::LocalServer;
 use url::Url;
 
@@ -36,7 +36,7 @@ fn crawler() -> Crawler {
     Crawler::new(config(), policy())
 }
 
-async fn get(crawler: &Crawler, url: &str) -> Result<embed::Response, EmbedError> {
+async fn get(crawler: &Crawler, url: &str) -> Result<embed_kit::Response, EmbedError> {
     crawler.get(&Url::parse(url).unwrap()).await
 }
 
@@ -48,7 +48,7 @@ fn reason(error: &EmbedError) -> Option<BlockReason> {
 }
 
 fn encode(value: &str) -> String {
-    embed::support::rawurlencode(value)
+    embed_kit::support::rawurlencode(value)
 }
 
 #[tokio::test]

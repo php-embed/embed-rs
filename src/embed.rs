@@ -17,11 +17,11 @@ use crate::{Adapter, Extractor, Page};
 ///
 /// Build one with [`Embed::new`], change how it sends requests with the builder methods, and
 /// call [`get`](Self::get). With the `laravel` feature the `EmbedServiceProvider` also
-/// registers it as a singleton configured from [`EmbedConfig`], and `embed::get` resolves it.
+/// registers it as a singleton configured from [`EmbedConfig`], and `embed_kit::get` resolves it.
 ///
 /// ```no_run
-/// # async fn example() -> Result<(), embed::EmbedError> {
-/// let info = embed::Embed::new()
+/// # async fn example() -> Result<(), embed_kit::EmbedError> {
+/// let info = embed_kit::Embed::new()
 ///     .setting("twitch:parent", "example.com")
 ///     .get("https://www.youtube.com/watch?v=eiHXASgRTcA")
 ///     .await?;
@@ -34,7 +34,7 @@ use crate::{Adapter, Extractor, Page};
 /// To replace the Laravel Rust singleton in `src/app.rs`:
 ///
 /// ```ignore
-/// use embed::{Embed, EmbedConfig};
+/// use embed_kit::{Embed, EmbedConfig};
 /// use laravel::Application;
 ///
 /// Application::configure()
@@ -73,7 +73,7 @@ impl Embed {
     /// Set a setting for every extractor, like `setSettings()`.
     ///
     /// ```
-    /// let embed = embed::Embed::new()
+    /// let embed = embed_kit::Embed::new()
     ///     .setting("twitch:parent", "example.com")
     ///     .setting("oembed:query_parameters", serde_json::json!({ "maxwidth": 800 }));
     /// ```
@@ -117,7 +117,7 @@ impl Embed {
     /// ```
     /// use serde_json::json;
     ///
-    /// let embed = embed::Embed::new().detector("comments", |info| {
+    /// let embed = embed_kit::Embed::new().detector("comments", |info| {
     ///     json!(info.document().select("#comments .comment").nodes().len())
     /// });
     /// ```

@@ -1,17 +1,16 @@
 [package]
-name = "embed-rs"
+name = "embed-kit"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
-description = "Obtiene la información de cualquier página web (oEmbed, Open Graph, Twitter Cards, JSON-LD), en Rust o en Laravel Rust. Port de php-embed/Embed 4.8.0."
+description = "Get the information of any web page (oEmbed, Open Graph, Twitter Cards, JSON-LD, HTML), on its own or in Laravel Rust. A port of php-embed/Embed 4.8.0."
 license = "MIT"
 readme = "README.md"
-keywords = ["laravel", "oembed", "opengraph", "embed", "json-ld"]
-categories = ["web-programming"]
+repository = "https://github.com/php-embed/embed-rs"
+documentation = "https://docs.rs/embed-kit"
+keywords = ["oembed", "opengraph", "embed", "json-ld", "laravel"]
+categories = ["web-programming", "web-programming::http-client", "parser-implementations"]
 include = ["src/**", "resources/**", "examples/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
-
-[lib]
-name = "embed"
 
 [features]
 default = []

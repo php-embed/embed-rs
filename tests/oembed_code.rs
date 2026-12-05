@@ -3,8 +3,8 @@
 mod common;
 
 use common::{embed, fake_recordings, html, json, public_embed};
-use embed::Embed;
-use embed::http::{Fake, Request};
+use embed_kit::Embed;
+use embed_kit::http::{Fake, Request};
 use serde_json::{Value, json};
 
 const SANDBOX: &str = "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox";
