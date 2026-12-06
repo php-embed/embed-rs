@@ -2,6 +2,15 @@
 
 Todos los cambios de `embed-kit`, por día.
 
+## [0.1.1] - 2026-12-05
+
+### Cambiado
+
+- El README está en inglés. La autoría se atribuye a Oscar Otero y a Vítor de Oliveira.
+
+
+Todos los cambios de `embed-kit`, por día.
+
 ## [0.1.0] - 2026-12-05
 
 Primera versión: port de [php-embed/Embed](https://github.com/php-embed/Embed) 4.8.0 a Rust. Funciona solo y, con la feature `laravel`, como paquete de Laravel Rust 0.2.

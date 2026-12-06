@@ -5,6 +5,7 @@ edition = "2024"
 rust-version = "1.99"
 description = "Laravel Rust package for embed-kit: get the information of any web page (oEmbed, Open Graph, Twitter Cards, JSON-LD, HTML)."
 license = "MIT"
+authors = ["Oscar Otero <oom@oscarotero.com>", "Vítor de Oliveira <vitorjaime@gmail.com>"]
 readme = "README.md"
 repository = "https://github.com/php-embed/embed-rs"
 documentation = "https://docs.rs/laravel-embed"

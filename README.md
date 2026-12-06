@@ -1,16 +1,16 @@
-# Embed en Rust
+# Embed in Rust
 
-`embed-kit` obtiene la información de cualquier página web (título, descripción, imagen, código para incrustar, autor, fecha de publicación, idiomas, feeds...) a partir de su oEmbed, Open Graph, Twitter Cards, JSON-LD y HTML.
+`embed-kit` gets the information of any web page (title, description, image, embed code, author, publication date, languages, feeds...) from its oEmbed, Open Graph, Twitter Cards, JSON-LD and HTML.
 
-Es el port a Rust de [php-embed/Embed](https://github.com/php-embed/Embed) 4.8.0, de Óscar Otero. Funciona solo, en cualquier programa de Rust con Tokio, y también como [paquete de Laravel Rust](https://laravel.com/rust/docs/packages) con la feature `laravel`.
+It is the Rust port of [php-embed/Embed](https://github.com/php-embed/Embed) 4.8.0, by Óscar Otero and Vítor de Oliveira. It works on its own, in any Rust program with Tokio, and also as a [Laravel Rust package](https://laravel.com/rust/docs/packages) with the `laravel` feature.
 
-- Paquete de Cargo: [`embed-kit`](https://crates.io/crates/embed-kit). Se importa como `embed_kit::...`.
-- Código: [php-embed/embed-rs](https://github.com/php-embed/embed-rs). Documentación: [docs.rs/embed-kit](https://docs.rs/embed-kit).
-- Rust 1.99 o más nuevo (edición 2024). Necesita un runtime de Tokio.
-- Sin features, no depende de Laravel Rust: las peticiones salen por su propio cliente, sobre `reqwest` y rustls.
-- Con la feature `laravel` (Laravel Rust 0.2), trae su sección de configuración, su servicio en el contenedor, la fachada `embed_kit::get`, el comando `embed:get`, y las peticiones salen por el cliente HTTP de Laravel Rust, así que `client::fake()` las intercepta en tus tests.
+- Cargo package: [`embed-kit`](https://crates.io/crates/embed-kit). Imported as `embed_kit::...`.
+- Code: [php-embed/embed-rs](https://github.com/php-embed/embed-rs). Documentation: [docs.rs/embed-kit](https://docs.rs/embed-kit).
+- Rust 1.99 or newer (2024 edition). It needs a Tokio runtime.
+- With no features, it does not depend on Laravel Rust: requests go out through its own client, over `reqwest` and rustls.
+- With the `laravel` feature (Laravel Rust 0.2), it ships its configuration section, its service in the container, the `embed_kit::get` facade, the `embed:get` command, and requests go out through Laravel Rust's HTTP client, so `client::fake()` intercepts them in your tests.
 
-## Uso en Rust, sin Laravel
+## Standalone use in Rust, without Laravel
 
 ```shell
 cargo add embed-kit
@@ -30,9 +30,9 @@ async fn main() -> Result<(), embed_kit::EmbedError> {
 
     info.title();          // Option<&str>
     info.description();    // Option<&str>
-    info.url();            // &Url, la URL canónica
+    info.url();            // &Url, the canonical URL
     info.image();          // Option<&Url>
-    info.code();           // Option<&EmbedCode>, con html, width, height y ratio
+    info.code();           // Option<&EmbedCode>, with html, width, height and ratio
     info.author_name();    // Option<&str>
     info.provider_name();  // &str
     info.published_time(); // Option<&jiff::ZonedDateTime>
@@ -41,7 +41,7 @@ async fn main() -> Result<(), embed_kit::EmbedError> {
 }
 ```
 
-Varias páginas a la vez, en el mismo orden:
+Several pages at once, in the same order:
 
 ```rust,no_run
 # async fn example() -> Result<(), embed_kit::EmbedError> {
@@ -51,17 +51,17 @@ let infos = embed_kit::Embed::new()
 # Ok(()) }
 ```
 
-Hay un ejemplo completo en `examples/standalone.rs`:
+There is a complete example in `examples/standalone.rs`:
 
 ```shell
 cargo run --example standalone -- https://vimeo.com/235352744
 ```
 
-`Extractor` implementa `Serialize`, así que lo puedes pasar a JSON con `serde_json::to_string(&info)` o `info.to_json()`. Las claves van en snake_case (`author_name`, `published_time`...).
+`Extractor` implements `Serialize`, so you can turn it into JSON with `serde_json::to_string(&info)` or `info.to_json()`. Keys are in snake_case (`author_name`, `published_time`...).
 
-### Ajustes
+### Settings
 
-`Embed::new()` usa los mismos valores por defecto que PHP. Se cambian con métodos que se encadenan:
+`Embed::new()` uses the same defaults as PHP. They are changed with chainable methods:
 
 ```rust
 use std::time::Duration;
@@ -69,10 +69,10 @@ use std::time::Duration;
 use embed_kit::{Embed, UrlPolicy};
 
 let embed = Embed::new()
-    .timeout(Duration::from_secs(5))       // presupuesto total, redirecciones incluidas
+    .timeout(Duration::from_secs(5))       // total budget, redirects included
     .connect_timeout(Duration::from_secs(3))
     .user_agent("MiApp/1.0")
-    .max_redirects(5)                      // negativo es 50
+    .max_redirects(5)                      // negative is 50
     .follow_redirects(true)
     .verify_ssl(true)
     .url_policy(UrlPolicy::default().with_allowed_hosts(["*.intranet.example"]))
@@ -81,7 +81,7 @@ let embed = Embed::new()
     .setting("facebook:token", "app|token");
 ```
 
-O con un `EmbedConfig` completo, que también trae la política y los tokens:
+Or with a complete `EmbedConfig`, which also carries the policy and the tokens:
 
 ```rust
 use std::time::Duration;
@@ -98,9 +98,9 @@ let config = EmbedConfig {
 let embed = Embed::with_config(&config);
 ```
 
-### Tests sin red
+### Tests without the network
 
-`embed_kit::Fake` responde las peticiones sin salir a la red y guarda las que recibió, como `client::fake()` en Laravel Rust. Los patrones aceptan `*` y se prueban en orden:
+`embed_kit::Fake` answers requests without going to the network and records the ones it received, like `client::fake()` in Laravel Rust. Patterns accept `*` and are tried in order:
 
 ```rust,no_run
 use embed_kit::http::{Fake, Request, response};
@@ -126,11 +126,11 @@ http.assert_sent(|request| request.url() == "https://example.com/hola");
 # Ok(()) }
 ```
 
-Para mandar las peticiones de otra manera, implementa el trait `embed_kit::Transport` (como el cliente PSR-18 que recibía el `Crawler` de PHP) y pásalo con `Embed::transport(...)`. Recibe una sola petición, con las direcciones ya comprobadas por la política; las redirecciones las sigue el `Crawler`.
+To send requests in another way, implement the `embed_kit::Transport` trait (like the PSR-18 client that PHP's `Crawler` accepted) and pass it with `Embed::transport(...)`. It receives a single request, with the addresses already checked by the policy; redirects are followed by the `Crawler`.
 
-### Los datos de cada fuente
+### Data from each source
 
-Además de las propiedades ya resueltas, puedes leer cada fuente directamente:
+Besides the already resolved properties, you can read each source directly:
 
 ```rust,no_run
 use embed_kit::Source;
@@ -138,34 +138,34 @@ use embed_kit::Source;
 # async fn example() -> Result<(), embed_kit::EmbedError> {
 let info = embed_kit::Embed::new().get("https://www.youtube.com/watch?v=eiHXASgRTcA").await?;
 
-info.metas().str("og:title");                  // Open Graph, Twitter Cards y metas
+info.metas().str("og:title");                  // Open Graph, Twitter Cards and metas
 info.oembed().str("author_name");              // oEmbed
 info.oembed().int("width");
-info.linked_data().str("author.name");         // JSON-LD, con rutas separadas por punto
-info.document().select("article p").str(None); // el HTML, con selectores CSS
-info.api().str("title");                       // la API propia del sitio, si tiene adaptador
-info.get("providerName");                      // cualquier propiedad por nombre, como JSON
+info.linked_data().str("author.name");         // JSON-LD, with dot-separated paths
+info.document().select("article p").str(None); // the HTML, with CSS selectors
+info.api().str("title");                       // the site's own API, if it has an adapter
+info.get("providerName");                      // any property by name, as JSON
 # Ok(()) }
 ```
 
-## Uso en Laravel Rust
+## Use in Laravel Rust
 
-Desde la carpeta de tu aplicación, añade el paquete con la feature `laravel`:
+From your application's directory, add the package with the `laravel` feature:
 
 ```shell
 cargo add embed-kit --features laravel
 ```
 
-Queda así en tu `Cargo.toml`:
+That leaves this in your `Cargo.toml`:
 
 ```toml
 [dependencies]
 embed-kit = { version = "0.1", features = ["laravel"] }
 ```
 
-Para probar una copia local del repositorio, usa `embed-kit = { path = "../embed-rs", features = ["laravel"] }`.
+To try a local copy of the repository, use `embed-kit = { path = "../embed-rs", features = ["laravel"] }`.
 
-Después registra el proveedor en `src/app.rs`:
+Then register the provider in `src/app.rs`:
 
 ```rust,ignore
 use laravel::Application;
@@ -176,27 +176,27 @@ Application::configure()
     })
 ```
 
-El proveedor añade:
+The provider adds:
 
-| Qué | Dónde |
+| What | Where |
 | --- | --- |
-| La sección de configuración `EmbedConfig`, leída de variables `EMBED_*` | `app.config().section::<EmbedConfig>()` o `Section<EmbedConfig>` |
-| El servicio `Embed` como singleton | `Inject<Embed>` en handlers, `laravel::resolve::<Embed>()` en cualquier parte |
-| La fachada | `embed_kit::get(url)` y `embed_kit::get_multi(urls)` |
-| El comando | `laravel embed:get <url> [--json]` |
+| The `EmbedConfig` configuration section, read from `EMBED_*` variables | `app.config().section::<EmbedConfig>()` or `Section<EmbedConfig>` |
+| The `Embed` service as a singleton | `Inject<Embed>` in handlers, `laravel::resolve::<Embed>()` anywhere |
+| The facade | `embed_kit::get(url)` and `embed_kit::get_multi(urls)` |
+| The command | `laravel embed:get <url> [--json]` |
 
-No hace falta activar ninguna feature de `laravel-rust`: Cargo une las del paquete con las de tu aplicación.
+You do not need to enable any `laravel-rust` features: Cargo unifies the package's features with those of your application.
 
-### La fachada
+### The facade
 
-Igual que `client::get`, en un handler, un comando o una tarea:
+Same as `client::get`, from a handler, a command, or a task:
 
 ```rust,ignore
 let info = embed_kit::get("https://www.youtube.com/watch?v=eiHXASgRTcA").await?;
 let infos = embed_kit::get_multi(["https://vimeo.com/235352744", "https://github.com/oscarotero"]).await?;
 ```
 
-### En un handler
+### In a handler
 
 ```rust,ignore
 use laravel::prelude::*;
@@ -208,7 +208,7 @@ pub async fn preview(embed: Inject<embed_kit::Embed>) -> laravel::Result<Json<se
 }
 ```
 
-### Desde la consola
+### From the console
 
 ```shell
 laravel embed:get https://vimeo.com/235352744
@@ -217,7 +217,7 @@ laravel embed:get https://vimeo.com/235352744 --json
 
 ### Tests
 
-Dentro de la aplicación, las peticiones salen por el cliente HTTP de Laravel Rust, así que `client::fake()` las responde como a cualquier otra:
+Inside the application, requests go out through Laravel Rust's HTTP client, so `client::fake()` answers them like any other request:
 
 ```rust,ignore
 #[laravel::test]
@@ -231,34 +231,34 @@ async fn shows_the_preview(app: Application) {
 }
 ```
 
-Fuera de una aplicación (sin contexto de Laravel Rust), el mismo paquete usa su propio cliente. Un transporte puesto con `Embed::transport(...)` siempre gana.
+Outside an application (with no Laravel Rust context), the same package uses its own client. A transport set with `Embed::transport(...)` always wins.
 
-### Configuración
+### Configuration
 
-Todas las variables son opcionales.
+Every variable is optional.
 
-| Variable | Por defecto | Equivale en PHP a |
+| Variable | Default | PHP equivalent |
 | --- | --- | --- |
-| `EMBED_USER_AGENT` | Firefox 73 en macOS | `user_agent` |
-| `EMBED_TIMEOUT` | 10 segundos | `timeout` (presupuesto total, redirecciones incluidas) |
-| `EMBED_CONNECT_TIMEOUT` | 10 segundos | `connect_timeout` |
-| `EMBED_MAX_REDIRECTS` | 10 (negativo es 50) | `max_redirs` |
+| `EMBED_USER_AGENT` | Firefox 73 on macOS | `user_agent` |
+| `EMBED_TIMEOUT` | 10 seconds | `timeout` (total budget, redirects included) |
+| `EMBED_CONNECT_TIMEOUT` | 10 seconds | `connect_timeout` |
+| `EMBED_MAX_REDIRECTS` | 10 (negative is 50) | `max_redirs` |
 | `EMBED_FOLLOW_REDIRECTS` | `true` | `follow_location` |
-| `EMBED_VERIFY_SSL` | `true` | `ssl_verify_host` y `ssl_verify_peer` |
+| `EMBED_VERIFY_SSL` | `true` | `ssl_verify_host` and `ssl_verify_peer` |
 | `EMBED_ALLOW_PRIVATE_NETWORKS` | `false` | `UrlPolicy::allowPrivateNetworks()` |
-| `EMBED_ALLOWED_HOSTS` | ninguno, separados por coma | `UrlPolicy::withAllowedHosts()` |
-| `EMBED_ALLOWED_PORTS` | cualquiera, separados por coma | `UrlPolicy::withAllowedPorts()` |
-| `EMBED_FACEBOOK_TOKEN` | ninguno | `facebook:token` |
-| `EMBED_INSTAGRAM_TOKEN` | ninguno | `instagram:token` |
-| `EMBED_TWITTER_TOKEN` | ninguno | `twitter:token` |
-| `EMBED_TWITCH_PARENT` | ninguno | `twitch:parent` |
+| `EMBED_ALLOWED_HOSTS` | none, comma separated | `UrlPolicy::withAllowedHosts()` |
+| `EMBED_ALLOWED_PORTS` | any, comma separated | `UrlPolicy::withAllowedPorts()` |
+| `EMBED_FACEBOOK_TOKEN` | none | `facebook:token` |
+| `EMBED_INSTAGRAM_TOKEN` | none | `instagram:token` |
+| `EMBED_TWITTER_TOKEN` | none | `twitter:token` |
+| `EMBED_TWITCH_PARENT` | none | `twitch:parent` |
 | `EMBED_MASTODON_IFRAME` | `false` | `mastodon:iframe` |
 
-También puedes cambiar la sección en `src/app.rs` con `config.section_mut::<EmbedConfig>()`. Sin la feature, `EmbedConfig` es una estructura normal y no lee el entorno.
+You can also change the section in `src/app.rs` with `config.section_mut::<EmbedConfig>()`. Without the feature, `EmbedConfig` is a plain struct and does not read the environment.
 
-### Cambiar el servicio
+### Replacing the service
 
-Para añadir un adaptador, un detector o ajustes que no salen del entorno, registra tu propio `Embed`. Los servicios de tu aplicación se registran después de los del paquete, así que el tuyo reemplaza al suyo, y la fachada lo usa:
+To add an adapter, a detector, or settings that do not come from the environment, register your own `Embed`. Your application's services are registered after the package's, so yours replaces it, and the facade uses it:
 
 ```rust,ignore
 use embed_kit::{Embed, EmbedConfig};
@@ -279,9 +279,9 @@ Application::configure()
     })
 ```
 
-## Adaptadores y detectores propios
+## Custom adapters and detectors
 
-Un adaptador implementa solo lo que cambia; el resto usa la detección genérica:
+An adapter implements only what changes; the rest uses the generic detection:
 
 ```rust
 use embed_kit::{Adapter, Extractor, detectors};
@@ -299,7 +299,7 @@ impl Adapter for Intranet {
 }
 ```
 
-Y un detector propio devuelve un valor JSON:
+And a custom detector returns a JSON value:
 
 ```rust
 use serde_json::json;
@@ -309,29 +309,29 @@ let embed = embed_kit::Embed::new().detector("comments", |info| {
 });
 ```
 
-## Seguridad (SSRF)
+## Security (SSRF)
 
-Como en Embed 4.8, por defecto solo se piden URLs `http` y `https` cuyo host resuelve a direcciones públicas. La política (`UrlPolicy`) se aplica antes de cada petición y de cada redirección, y la conexión queda fijada a las direcciones comprobadas, así que una segunda respuesta de DNS no la puede mover a la red interna. También bloquea credenciales en la URL, puertos no permitidos, las formas raras de escribir `127.0.0.1` (`2130706433`, `0x7f.1`, `[::ffff:7f00:1]`...) y quita `Authorization` y `Cookie` cuando una redirección cambia de host.
+As in Embed 4.8, by default only `http` and `https` URLs whose host resolves to public addresses are requested. The policy (`UrlPolicy`) is applied before every request and every redirect, and the connection is pinned to the checked addresses, so a second DNS answer cannot move it to the internal network. It also blocks credentials in the URL, ports that are not allowed, unusual spellings of `127.0.0.1` (`2130706433`, `0x7f.1`, `[::ffff:7f00:1]`...) and strips `Authorization` and `Cookie` when a redirect changes host.
 
-Un bloqueo es `EmbedError::Blocked` y un fallo de red es `EmbedError::Network`. Con la feature `laravel`, devueltos con `?` desde un handler responden 422 y 502.
+A block is `EmbedError::Blocked` and a network failure is `EmbedError::Network`. With the `laravel` feature, returned with `?` from a handler they respond 422 and 502.
 
-La política es la misma con cualquier transporte: el núcleo con `reqwest`, el cliente de Laravel Rust o uno tuyo reciben las direcciones ya comprobadas y no vuelven a resolver el host.
+The policy is the same with any transport: the core with `reqwest`, Laravel Rust's client, or one of your own, receive the already checked addresses and do not resolve the host again.
 
-## Adaptadores incluidos
+## Bundled adapters
 
-Los mismos 24 de PHP, en el mismo orden, para 26 hosts (y sus subdominios): slides.com, pinterest.com, flickr.com, snipplr.com, play.cadenaser.com, ideone.com, gist.github.com, github.com, wikipedia.org, archive.org, facebook.com, instagram.com, imageshack.com, youtube.com, vimeo.com, twitch.tv, kick.com, bandcamp.com, twitter.com y x.com, bilibili.com, youku.com y tudou.com, music.163.com, v.qq.com y drive.google.com.
+The same 24 as in PHP, in the same order, for 26 hosts (and their subdomains): slides.com, pinterest.com, flickr.com, snipplr.com, play.cadenaser.com, ideone.com, gist.github.com, github.com, wikipedia.org, archive.org, facebook.com, instagram.com, imageshack.com, youtube.com, vimeo.com, twitch.tv, kick.com, bandcamp.com, twitter.com and x.com, bilibili.com, youku.com and tudou.com, music.163.com, v.qq.com and drive.google.com.
 
-## Equivalencias PHP → Rust
+## PHP → Rust equivalents
 
 | PHP | Rust |
 | --- | --- |
-| `$embed = new Embed();` | `Embed::new()`, `Embed::with_config(&config)`; en Laravel Rust, `Inject<Embed>` o `laravel::resolve::<Embed>()` |
-| `$embed->get($url)` | `embed.get(url).await?`; en Laravel Rust, también `embed_kit::get(url).await?` |
-| `$embed->getMulti($a, $b)` | `embed.get_multi([a, b]).await?` o `embed_kit::get_multi([a, b]).await?` |
-| `$embed->setSettings([...])` | `Embed::setting(key, value)`, `Embed::settings(Settings)` o, en Laravel Rust, variables `EMBED_*` |
+| `$embed = new Embed();` | `Embed::new()`, `Embed::with_config(&config)`; in Laravel Rust, `Inject<Embed>` or `laravel::resolve::<Embed>()` |
+| `$embed->get($url)` | `embed.get(url).await?`; in Laravel Rust, also `embed_kit::get(url).await?` |
+| `$embed->getMulti($a, $b)` | `embed.get_multi([a, b]).await?` or `embed_kit::get_multi([a, b]).await?` |
+| `$embed->setSettings([...])` | `Embed::setting(key, value)`, `Embed::settings(Settings)` or, in Laravel Rust, `EMBED_*` variables |
 | `$info->title` | `info.title()` |
 | `$info->authorName` | `info.author_name()` |
-| `$info->publishedTime` (`DateTime`) | `info.published_time()` (`jiff::ZonedDateTime`, el mismo tipo que `laravel::time::ZonedDateTime`) |
+| `$info->publishedTime` (`DateTime`) | `info.published_time()` (`jiff::ZonedDateTime`, the same type as `laravel::time::ZonedDateTime`) |
 | `$info->code->html` | `info.code().map(\|code\| &code.html)` |
 | `(string) $info->url` | `info.url().as_str()` |
 | `$info->getMetas()->str('og:title')` | `info.metas().str("og:title")` |
@@ -343,33 +343,33 @@ Los mismos 24 de PHP, en el mismo orden, para 26 hosts (y sus subdominios): slid
 | `$extractor->addDetector('x', ...)` | `Embed::detector("x", \|info\| json!(...))` |
 | `$factory->addAdapter('host', Clase::class)` | `Embed::adapter("host", MiAdaptador)` |
 | `$crawler->addDefaultHeaders([...])` | `Embed::header(name, value)` |
-| `$crawler->setUrlPolicy($policy)` | `Embed::url_policy(policy)` o `EMBED_ALLOWED_*` |
+| `$crawler->setUrlPolicy($policy)` | `Embed::url_policy(policy)` or `EMBED_ALLOWED_*` |
 | `new Crawler($psr18Client)` | `Embed::transport(MiTransporte)` |
-| `['timeout' => 5, 'follow_location' => false]` | `Embed::new().timeout(...).follow_redirects(false)` o `EmbedConfig { .. }` |
+| `['timeout' => 5, 'follow_location' => false]` | `Embed::new().timeout(...).follow_redirects(false)` or `EmbedConfig { .. }` |
 | `UrlPolicy::default()->withAllowedHosts('a', '*.b')` | `UrlPolicy::default().with_allowed_hosts(["a", "*.b"])` |
 | `BlockedRequestException` | `EmbedError::Blocked { reason, .. }` (422) |
 | `NetworkException` | `EmbedError::Network { .. }` (502) |
-| `Embed\Http\FileClient` en tests | `embed_kit::Fake`, o `client::fake()` de Laravel Rust |
+| `Embed\Http\FileClient` in tests | `embed_kit::Fake`, or Laravel Rust's `client::fake()` |
 
-## Diferencias conocidas
+## Known differences
 
-El port reproduce los snapshots de la suite de PHP: de las 87 páginas grabadas, 84 dan exactamente el mismo resultado, campo por campo. Las diferencias que quedan vienen de las bibliotecas de base, no de Embed, y están listadas en `tests/pages.rs`:
+The port reproduces the snapshots of the PHP suite: of the 87 recorded pages, 84 give exactly the same result, field by field. The remaining differences come from the underlying libraries, not from Embed, and are listed in `tests/pages.rs`:
 
-- **El HTML se lee con html5ever** (el parser HTML5 de los navegadores) en lugar de libxml (HTML4). En una página de Tumblr con un segundo `<html lang="en">`, Rust lee el idioma y PHP no; en una página de Pinterest de 457 KB, libxml pierde el `<link>` de oEmbed y el JSON-LD del final del `<body>`, y Rust los encuentra. libxml también corta un `<script>` en la primera `</` de una cadena JavaScript. Para parecerse a libxml, el documento se lee sin scripts: el contenido de `<noscript>` es HTML (así se encuentra un `<meta http-equiv="refresh">` dentro de él), y el `<title>` cuenta aunque haya quedado fuera de `<head>`.
-- **Las codificaciones son las de WHATWG** (`encoding_rs`) y no las de `mbstring`: en Shift_JIS, `0x8160` es `～` (U+FF5E) y no `〜` (U+301C).
-- **`Document::select` usa selectores CSS**, no XPath.
-- **Las cookies viven solo durante una cadena de redirecciones**; no hay `cookies_path` en disco.
-- **No se usan proxies del entorno** (`http_proxy`), porque la conexión va fijada a la dirección comprobada.
-- **`EMBED_VERIFY_SSL` es un único interruptor** en lugar de `ssl_verify_host` y `ssl_verify_peer`. No hay códigos de error de cURL (6, 28, 47): los errores son `EmbedError`.
-- **Si falla la petición de oEmbed o de la API de un sitio**, el resultado queda vacío y el error se informa con `tracing` (y con `laravel::report` dentro de una aplicación Laravel Rust), como hacía PHP sin lanzar la excepción.
-- **Una fecha que sale de la ruta** (`/2024/05/01/...`) queda a medianoche UTC; PHP le ponía la hora del momento.
-- **Una URL sin ruta se escribe con `/` final** (`https://example.com/`), como hace el crate `url`.
-- **Un detector propio devuelve un `serde_json::Value`**. Si se llama como una propiedad (`title`, `image`...) y el valor encaja en su tipo, la reemplaza.
-- **`Adapter::api` recibe un `Page`** (URL, URL pedida, estado y ajustes) y no el extractor, porque el HTML parseado no se puede compartir entre hilos mientras espera la petición. Por lo mismo, `Extractor` es `Send` pero no `Sync`.
-- **Una redirección por `<meta refresh>` a algo que no es http** se ignora en lugar de fallar, y una URL con `\` se lee como la leería un navegador (`http://a.com\@b` va a `a.com`).
-- **Solo `GET`**: Embed no necesita otros métodos, así que no se portó el cambio de `POST` a `GET` en las redirecciones del cliente cURL.
-- **Nombre de la biblioteca**: el paquete es `embed-kit` y se importa como `embed_kit`. Si prefieres escribir `embed::...`, renómbralo en tu `Cargo.toml` con `embed = { package = "embed-kit", version = "0.1" }`. `laravel-rust` tiene un módulo `laravel::embed` y una macro `laravel::embed!`, para incrustar archivos en el binario, que no tienen nada que ver con este paquete.
-- **Sin `cookies_path` ni cliente PSR-18**: el equivalente de pasar otro cliente a `Crawler` es implementar el trait `Transport` y dárselo con `Embed::transport(...)`.
+- **HTML is read with html5ever** (the browsers' HTML5 parser) instead of libxml (HTML4). On a Tumblr page with a second `<html lang="en">`, Rust reads the language and PHP does not; on a 457 KB Pinterest page, libxml misses the oEmbed `<link>` and the JSON-LD at the end of the `<body>`, and Rust finds them. libxml also cuts a `<script>` at the first `</` in a JavaScript string. To behave closer to libxml, the document is read without scripts: the content of `<noscript>` is HTML (so a `<meta http-equiv="refresh">` inside it is found), and `<title>` counts even if it ended up outside `<head>`.
+- **Encodings are the WHATWG ones** (`encoding_rs`) and not `mbstring`'s: in Shift_JIS, `0x8160` is `～` (U+FF5E) and not `〜` (U+301C).
+- **`Document::select` uses CSS selectors**, not XPath.
+- **Cookies live only for the duration of a redirect chain**; there is no on-disk `cookies_path`.
+- **Environment proxies are not used** (`http_proxy`), because the connection is pinned to the checked address.
+- **`EMBED_VERIFY_SSL` is a single switch** instead of `ssl_verify_host` and `ssl_verify_peer`. There are no cURL error codes (6, 28, 47): errors are `EmbedError`.
+- **If the oEmbed request or a site's API request fails**, the result is left empty and the error is reported with `tracing` (and with `laravel::report` inside a Laravel Rust application), as PHP did without throwing the exception.
+- **A date taken from the path** (`/2024/05/01/...`) is midnight UTC; PHP set it to the time of the moment.
+- **A URL with no path is written with a trailing `/`** (`https://example.com/`), as the `url` crate does.
+- **A custom detector returns a `serde_json::Value`**. If it is called as a property (`title`, `image`...) and the value fits that type, it replaces it.
+- **`Adapter::api` receives a `Page`** (URL, requested URL, status and settings) and not the extractor, because the parsed HTML cannot be shared across threads while it waits for the request. For the same reason, `Extractor` is `Send` but not `Sync`.
+- **A `<meta refresh>` redirect to something that is not http** is ignored instead of failing, and a URL with `\` is read as a browser would read it (`http://a.com\@b` goes to `a.com`).
+- **GET only**: Embed does not need other methods, so the cURL client's change from `POST` to `GET` on redirects was not ported.
+- **Library name**: the package is `embed-kit` and is imported as `embed_kit`. If you prefer to write `embed::...`, rename it in your `Cargo.toml` with `embed = { package = "embed-kit", version = "0.1" }`. `laravel-rust` has an `laravel::embed` module and an `laravel::embed!` macro, to embed files in the binary, that have nothing to do with this package.
+- **No `cookies_path` and no PSR-18 client**: the equivalent of passing another client to `Crawler` is to implement the `Transport` trait and give it with `Embed::transport(...)`.
 
 ## Tests
 
@@ -378,8 +378,13 @@ cargo test
 cargo test --features laravel
 ```
 
-Los tests no usan la red: las páginas se sirven con `embed_kit::Fake` desde las grabaciones de la suite de PHP (`tests/fixtures/cache`) y se comparan con sus resultados (`tests/fixtures/expected`). Las pruebas del cliente HTTP (redirecciones, cookies, `Referer`, tiempo límite, DNS rebinding) usan un servidor local en `127.0.0.1`. Con `--features laravel` se suman las del paquete en una aplicación Laravel Rust (`tests/package.rs`): proveedor, configuración, fachada, comando, `client::fake()` y el cliente de Laravel contra el servidor local.
+The tests do not use the network: pages are served with `embed_kit::Fake` from the recordings of the PHP suite (`tests/fixtures/cache`) and compared with their results (`tests/fixtures/expected`). The HTTP client tests (redirects, cookies, `Referer`, timeout, DNS rebinding) use a local server on `127.0.0.1`. With `--features laravel`, the package tests in a Laravel Rust application are added (`tests/package.rs`): provider, configuration, facade, command, `client::fake()` and Laravel's client against the local server.
 
-## Licencia
+## Authors
 
-MIT, como el original. Embed es de [Óscar Otero](https://oscarotero.com); este port mantiene su licencia y su autoría (ver `LICENSE`).
+- [Oscar Otero](https://oscarotero.com)
+- [Vítor de Oliveira](mailto:vitorjaime@gmail.com)
+
+## License
+
+MIT, like the original. See [LICENSE](LICENSE).

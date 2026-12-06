@@ -5,6 +5,7 @@ edition = "2024"
 rust-version = "1.99"
 description = "Get the information of any web page (oEmbed, Open Graph, Twitter Cards, JSON-LD, HTML), on its own or in Laravel Rust. A port of php-embed/Embed 4.8.0."
 license = "MIT"
+authors = ["Oscar Otero <oom@oscarotero.com>", "Vítor de Oliveira <vitorjaime@gmail.com>"]
 readme = "README.md"
 repository = "https://github.com/php-embed/embed-rs"
 documentation = "https://docs.rs/embed-kit"

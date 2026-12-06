@@ -118,6 +118,11 @@ Every variable is optional. The names and defaults are the same as in `embed-kit
 
 You can also change the section in `src/app.rs` with `config.section_mut::<EmbedConfig>()`.
 
+## Authors
+
+- [Oscar Otero](https://oscarotero.com)
+- [Vítor de Oliveira](mailto:vitorjaime@gmail.com)
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
