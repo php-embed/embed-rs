@@ -1,6 +1,6 @@
 [package]
 name = "embed-kit"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99"
 description = "Get the information of any web page (oEmbed, Open Graph, Twitter Cards, JSON-LD, HTML), on its own or in Laravel Rust. A port of php-embed/Embed 4.8.0."

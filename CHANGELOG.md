@@ -2,7 +2,7 @@
 
 Todos los cambios de `embed-kit`, por día.
 
-## [0.1.1] - 2026-12-05
+## [0.1.1] - 2026-12-06
 
 ### Cambiado
 
