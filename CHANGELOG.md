@@ -2,6 +2,12 @@
 
 Todos los cambios de `embed-kit`, por día.
 
+## [0.1.2] - 2026-12-06
+
+### Corregido
+
+- Se quitó una línea repetida del CHANGELOG. No hay cambios de código.
+
 ## [0.1.1] - 2026-12-06
 
 ### Cambiado

@@ -1,6 +1,6 @@
 [package]
 name = "laravel-embed"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.99"
 description = "Laravel Rust package for embed-kit: get the information of any web page (oEmbed, Open Graph, Twitter Cards, JSON-LD, HTML)."
@@ -17,7 +17,7 @@ include = ["src/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
 name = "laravel_embed"
 
 [dependencies]
-embed-kit = { version = "0.1.1", path = "..", features = ["laravel"] }
+embed-kit = { version = "0.1.2", path = "..", features = ["laravel"] }
 
 [package.metadata.docs.rs]
 all-features = true
