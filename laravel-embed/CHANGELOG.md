@@ -8,9 +8,6 @@ Todos los cambios de `laravel-embed`, por día.
 
 - El README incluye la sección de autores: Oscar Otero y Vítor de Oliveira.
 
-
-Todos los cambios de `laravel-embed`, por día.
-
 ## [0.1.0] - 2026-12-05
 
 Primera versión: envoltorio fino de [embed-kit](https://crates.io/crates/embed-kit) 0.1 con la feature `laravel`, para instalarlo en una aplicación de Laravel Rust con `cargo add laravel-embed`.
