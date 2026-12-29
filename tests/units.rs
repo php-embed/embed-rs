@@ -82,6 +82,41 @@ async fn resolve_uri_keeps_the_base_port() {
 }
 
 #[tokio::test]
+async fn resolve_uri_follows_rfc_3986_examples() {
+    // RFC 3986, section 5.4. The fragment is always removed.
+    let base = Url::parse("http://a/b/c/d;p?q").unwrap();
+
+    for (uri, expected) in [
+        ("g", "http://a/b/c/g"),
+        ("./g", "http://a/b/c/g"),
+        ("g/", "http://a/b/c/g/"),
+        ("/g", "http://a/g"),
+        ("//g", "http://g/"),
+        ("?y", "http://a/b/c/d;p?y"),
+        ("g?y", "http://a/b/c/g?y"),
+        ("#s", "http://a/b/c/d;p?q"),
+        ("g?y#s", "http://a/b/c/g?y"),
+        ("", "http://a/b/c/d;p?q"),
+        (".", "http://a/b/c/"),
+        ("./", "http://a/b/c/"),
+        ("..", "http://a/b/"),
+        ("../", "http://a/b/"),
+        ("../g", "http://a/b/g"),
+        ("../..", "http://a/"),
+        ("../../", "http://a/"),
+        ("../../g", "http://a/g"),
+        ("../../../g", "http://a/g"),
+        ("g.", "http://a/b/c/g."),
+        ("..g", "http://a/b/c/..g"),
+        ("./g/.", "http://a/b/c/g/"),
+        ("g/../h", "http://a/b/c/h"),
+        ("http://x?y", "http://x/?y"),
+    ] {
+        assert_eq!(resolve_uri(&base, uri).unwrap().as_str(), expected, "{uri:?}");
+    }
+}
+
+#[tokio::test]
 async fn clean_keeps_a_less_than_sign_that_is_not_a_tag() {
     assert_eq!(
         clean("Brytere =&lt;250A | Shop", false).as_deref(),

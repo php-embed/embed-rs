@@ -2,6 +2,12 @@
 
 Todos los cambios de `embed-kit`, por día.
 
+## [0.1.3] - 2026-12-29
+
+### Fixed
+
+- Relative URLs with only a query (`?page=2`) or a fragment are resolved against the page instead of the root of the site, and relative URLs ending in `/` keep the trailing slash, as in php-embed/Embed 4.8.2.
+
 ## [0.1.2] - 2026-12-06
 
 ### Corregido

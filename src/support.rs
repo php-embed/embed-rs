@@ -231,7 +231,18 @@ pub fn resolve_uri(base: &Url, uri: &str) -> Option<Url> {
         None => (None, rest),
     };
 
-    let mut path = clean_path(&resolve_path(base.path(), path));
+    // Only a query or a fragment: it refers to the base document.
+    let same_document = authority.is_none() && path.is_empty();
+    let mut path = clean_path(&if same_document {
+        base.path().to_owned()
+    } else {
+        resolve_path(base.path(), path)
+    });
+    let query = if same_document && query.is_none_or(str::is_empty) {
+        base.query()
+    } else {
+        query
+    };
     if !path.starts_with('/') {
         path.insert(0, '/');
     }
@@ -289,7 +300,15 @@ pub fn resolve_path(base: &str, path: &str) -> String {
         }
     }
 
-    absolutes.join("/")
+    let mut resolved = absolutes.join("/");
+    let last = path.rsplit('/').next().unwrap_or("");
+
+    // A path ending in "/", "/." or "/.." is a directory: keep its trailing slash.
+    if !absolutes.is_empty() && matches!(last, "" | "." | "..") {
+        resolved.push('/');
+    }
+
+    resolved
 }
 
 /// Collapse repeated slashes and drop `;jsessionid=`, like `Embed\cleanPath()`.

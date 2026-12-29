@@ -2,6 +2,12 @@
 
 Todos los cambios de `laravel-embed`, por día.
 
+## [0.1.3] - 2026-12-29
+
+### Fixed
+
+- Uses embed-kit 0.1.3, which fixes the resolution of relative URLs: query-only and fragment-only URLs refer to the current page, and URLs ending in `/` keep the trailing slash.
+
 ## [0.1.2] - 2026-12-06
 
 ### Corregido
